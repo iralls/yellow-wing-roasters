@@ -151,7 +151,7 @@ history:
 ### Roast Level (`roast_level`)
 Use integer numbers `1` through `5` (defined in `_data/roast_levels.yml`):
 * `1`: City (Light)
-* `2`: City+ (Light-Medium)
+* `2`: City+ (Medium-Light)
 * `3`: Full City (Medium)
 * `4`: Full City+ (Medium-Dark)
 * `5`: Vienna (Dark)

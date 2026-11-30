@@ -4,9 +4,9 @@
   layman: "Light"
   dots: 1
 2:
-  name: "City+ (light-medium)"
+  name: "City+ (medium-light)"
   specialty: "City+"
-  layman: "Light-Medium"
+  layman: "Medium-Light"
   dots: 2
 3:
   name: "Full City (medium)"
