@@ -1,0 +1,62 @@
+---
+layout: default
+---
+{% assign default_bag_size = site.data.bag_sizes | where: "default", true | map: "id" | first %}
+{% assign raw_items = site[page.collection] | sort: "order" %}
+
+<main class="ywr-wrap">
+  <header class="ywr-shop-head">
+    <h1>{{ page.title }}</h1>
+    {% if page.kicker %}<p class="ywr-kicker">{{ page.kicker }}</p>{% endif %}
+  </header>
+
+  <section class="ywr-series">
+    {% assign idx = 0 %}
+    {% for item in raw_items %}
+      {% if item.published == false %}{% continue %}{% endif %}
+      {% if page.exclude_statuses contains item.status %}{% continue %}{% endif %}
+      {% assign idx = idx | plus: 1 %}
+      {% assign mod = idx | modulo: 2 %}
+
+      {% assign rl_info = nil %}
+      {% if item.roast_level and site.data.roast_levels[item.roast_level] %}
+        {% assign rl_info = site.data.roast_levels[item.roast_level] %}
+      {% endif %}
+      {% assign meta_label = item.roast_label | default: item.shop_meta | default: page.default_meta %}
+      {% assign sub_copy = item.tasting_notes | default: item.shop_notes | default: item.subtitle | default: item.intro %}
+
+      {% capture price_html %}
+        {% if item.price[default_bag_size] %}
+          {% assign base_p = item.price[default_bag_size] %}
+          {% assign temp_p = item.temporary_price[default_bag_size] %}
+          {% if temp_p %}
+            <s>${{ base_p }}</s> <strong>${{ temp_p }}</strong>{{ page.price_suffix }}
+          {% else %}
+            ${{ base_p }}{{ page.price_suffix }}
+          {% endif %}
+        {% else %}
+          {% assign first_char = item.price | slice: 0, 1 %}
+          {% assign p_str = item.price | append: "" %}
+          {% if p_str == "" %}
+          {% elsif first_char == "$" or p_str contains " " %}
+            {{ item.price }}{{ page.price_suffix }}
+          {% else %}
+            ${{ item.price }}{{ page.price_suffix }}
+          {% endif %}
+        {% endif %}
+      {% endcapture %}
+
+      <a href="{{ item.url | relative_url }}" class="ywr-piece{% if mod == 0 %} ywr-piece--alt{% endif %}">
+        <div class="ywr-piece__frame">
+          <img src="{{ '/images/' | append: item.mascot_file | relative_url }}" alt="{{ item.mascot_alt | default: item.title | escape }}" loading="lazy">
+        </div>
+        <div class="ywr-piece__meta">
+          <div class="ywr-num">{% if idx < 10 %}0{% endif %}{{ idx }}{% if rl_info %} &middot; {{ rl_info.layman }} Roast{% elsif meta_label %} &middot; {{ meta_label }}{% endif %}</div>
+          <h2>{{ item.title }}</h2>
+          {% if sub_copy %}<p>{{ sub_copy }}</p>{% endif %}
+          <span>{{ price_html | strip }}</span>
+        </div>
+      </a>
+    {% endfor %}
+  </section>
+</main>

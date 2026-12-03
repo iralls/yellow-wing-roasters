@@ -5,6 +5,7 @@ email: chirp@yellowwingroasters.com
 description: "Wake up with a chirp"
 baseurl: ""
 url: "https://yellowwingroasters.com"
+production_url: "https://www.yellowwingroasters.com"
 subscription_api_url: "https://script.google.com/macros/s/AKfycbxIh-6wDtqAvNRKGXuDXZS8OFP7ffKGYaCYUu7X98zJKZMeQuvX4crE0QAqsNOqYhU/exec"
 discount_codes_api_url: "https://script.google.com/macros/s/AKfycbyLa8yr6s5eiPAgwnaMIhetJKGBHsyRxLIETRiMQzWdEFU9KqWK2mLTJPccZ_i1Z5S8/exec"
 order_api_url: "https://script.google.com/macros/s/AKfycbxJc5qiMnjizmsiyFMZ9hDZbxJdNglVbqbYARhufnOHDIn8OX8hhY_kipqZ30K2EOY/exec"
@@ -163,12 +164,12 @@ defaults:
       path: ""
       type: flights
     values:
-      layout: default
+      layout: menu-item
   - scope:
       path: ""
       type: custom
     values:
-      layout: default
+      layout: menu-item
       category: custom
   - scope:
       path: ""

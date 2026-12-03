@@ -2,6 +2,17 @@
  * Yellow Wing Roasters - Order Email Dispatcher
  */
 
+function formatOrderItemsHtml_(itemsStr) {
+  if (!itemsStr) return "";
+  var escaped = String(itemsStr)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+  return escaped.replace(/,\s+(?=\d+x\s)/g, "<br>").replace(/\r?\n/g, "<br>");
+}
+
 /**
  * Sends initial order confirmation email containing the customer's secure magic link.
  */
@@ -10,9 +21,10 @@ function sendOrderConfirmationEmail(orderData) {
   template.orderId = orderData.orderId;
   template.manageToken = orderData.manageToken;
   template.customerEmail = orderData.customerEmail;
-  template.items = orderData.items;
+  template.items = formatOrderItemsHtml_(orderData.items);
   template.cost = orderData.cost;
   template.deliveryMethod = orderData.deliveryMethod;
+  template.discount = orderData.discount || "";
 
   var htmlBody = template.evaluate().getContent();
 
@@ -141,7 +153,7 @@ function sendStatusEmailForRow(sheet, rowIdx) {
   template.orderId = orderId;
   template.manageToken = manageToken;
   template.customerEmail = customerEmail;
-  template.items = items;
+  template.items = formatOrderItemsHtml_(items);
   template.cost = cost;
   template.deliveryMethod = deliveryMethod;
   template.status = status;

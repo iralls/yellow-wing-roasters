@@ -1,7 +1,8 @@
 ---
-layout: category
+layout: collection
 title: Custom
+kicker: "Collaborative Roasting"
+collection: custom
+default_meta: "Custom"
 permalink: /custom/
-category: custom
-intro: "Bespoke blends, custom roast levels, and personal roasting tailored to your exact taste."
 ---

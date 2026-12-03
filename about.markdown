@@ -1,5 +1,5 @@
 ---
-layout: menu-item
+layout: info
 title: About Us
 mascot_file: albatross-family-transparent.png
 mascot_alt: "Yellow Wing Roasters albatross family"

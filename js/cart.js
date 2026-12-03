@@ -71,7 +71,20 @@
 
     function getCart() {
       try {
-        return JSON.parse(localStorage.getItem('ywr_cart')) || {};
+        var parsed = JSON.parse(localStorage.getItem('ywr_cart'));
+        if (!parsed || typeof parsed !== 'object') return {};
+        if (Array.isArray(parsed)) {
+          var obj = {};
+          parsed.forEach(function (it) {
+            if (it && typeof it === 'object') {
+              var id = it.id || generateCartItemId(it);
+              it.id = id;
+              obj[id] = it;
+            }
+          });
+          return obj;
+        }
+        return parsed;
       } catch (e) {
         console.error('getCart: Failed to parse localStorage ywr_cart:', e);
         return {};
@@ -92,21 +105,6 @@
       var isSub = (item.type === 'subscription');
 
       var cart = getCart();
-      var cartTypes = new Set(Object.values(cart).map(function (it) {
-        return it.type === 'subscription' ? 'subscription' : 'roast';
-      }));
-      var hasExistingSub = cartTypes.has('subscription');
-      var hasExistingOneTime = cartTypes.has('roast');
-
-      if (isSub && hasExistingOneTime) {
-        var ok = window.confirm('Your cart currently contains one-time items. Subscriptions are billed and delivered separately. Would you like to replace your cart with this subscription?');
-        if (!ok) return false;
-        cart = {};
-      } else if (!isSub && hasExistingSub) {
-        var ok = window.confirm('Your cart currently contains a subscription. One-time items cannot be combined with subscriptions. Would you like to replace your cart with this item?');
-        if (!ok) return false;
-        cart = {};
-      }
 
       if (isSub) {
         // At most one subscription per roast/type: replace existing subscription for this slug

@@ -1,0 +1,101 @@
+brand:
+  feather: "/images/audubon-feather-transparent.png"
+  top: "Yellow Wing"
+  bottom: "Roasters"
+
+nav:
+  - label: "Home"
+    url: "/"
+  - label: "Coffees"
+    url: "/shop/"
+  - label: "Subscriptions"
+    url: "/subscriptions/"
+  - label: "About"
+    url: "/about/"
+
+cart:
+  label: "Cart"
+  url: "/cart/"
+
+home:
+  hero:
+    heading: "Wake up with a chirp"
+    copy: "Small-batch coffee delivered free to your door, with flexible subscriptions and custom, collaborative roasting"
+    cta_label: "Shop Coffees"
+    cta_url: "/shop/"
+    image: "/images/audubon-feather-transparent.png"
+    image_alt: "Yellow Wing Roasters Feather"
+  approach:
+    kicker: "Our Approach"
+    copy: "We roast every bag in small batches only after you order, and deliver locally for free."
+    link_label: "About Us →"
+    link_url: "/about/"
+  subscriptions:
+    kicker: "Monthly"
+    heading: "Yellow Wing Subscriptions"
+    copy: "Curated clubs like The Migrator and Wingshot Collective, or your favorite daily roast on autopilot — free local delivery, pause anytime."
+    cta_label: "Explore Subscriptions"
+    cta_url: "/subscriptions/"
+    image: "/images/audubon-delivery-box-transparent.png"
+    image_alt: "Yellow Wing Subscriptions"
+  flights:
+    kicker: "Samplers"
+    heading: "Tasting Flights"
+    copy: "Compare four coffees side by side — choose our curated Aviary set or Peck Your Own fresh sample packs."
+    image: "/images/audubon-peck-your-own-transparent.png"
+    image_alt: "Yellow Wing Tasting Flights"
+    actions:
+      - label: "Peck Your Own"
+        url: "/flights/peck-your-own/"
+        ghost: false
+      - label: "The Aviary"
+        url: "/flights/the-aviary/"
+        ghost: true
+  spotlight_slug: "ethiopia-yirgacheffe"
+  custom:
+    kicker: "Collaborative"
+    heading: "Custom Roasting"
+    image: "/images/build-a-bird-transparent.png"
+    image_alt: "Custom Roasting"
+    cta_label: "Explore Custom →"
+    cta_url: "/custom/"
+    notes:
+      - title: "Build Your Own Blend"
+        copy: "Combine up to three green origins with your own roast levels and ratios."
+      - title: "Roasted to Order"
+        copy: "Every batch is fired after your order arrives for peak clarity and sweetness."
+      - title: "Free Local Delivery"
+        copy: "Dropped straight at your door with zero shipping fees."
+
+footer:
+  explore:
+    heading: "Explore"
+    links:
+      - label: "Coffees"
+        url: "/shop/"
+      - label: "Subscriptions"
+        url: "/subscriptions/"
+      - label: "Tasting Flights"
+        url: "/flights/"
+      - label: "Custom Roasting"
+        url: "/custom/"
+      - label: "Gifts"
+        url: "/gift/"
+      - label: "Coffee Archive"
+        url: "/archive/"
+  info:
+    heading: "Info & Orders"
+    links:
+      - label: "About Us"
+        url: "/about/"
+      - label: "Partner Roasts"
+        url: "/partners/"
+      - label: "Manage Order"
+        url: "/order/manage/"
+      - label: "Manage Subscription"
+        url: "/subscriptions/manage/"
+  updates:
+    heading: "Updates"
+    description: "Join Pigeon Post for fresh roast drops & restocks."
+    instagram_url: "https://www.instagram.com/yellowwingroasters/"
+    instagram_handle: "@yellowwingroasters"

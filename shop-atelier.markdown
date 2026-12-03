@@ -441,7 +441,7 @@ permalink: /shop-atelier/
         <img src="{{ '/images/american-robin-transparent.png' | relative_url }}" alt="Roast preview" id="atl-preview-img" class="atl-preview-img">
       </div>
       <h4 class="atl-preview-title" id="atl-preview-title">Early Bird</h4>
-      <p class="atl-preview-sub" id="atl-preview-sub">Light-Medium Roast &bull; $10</p>
+      <p class="atl-preview-sub" id="atl-preview-sub">Medium-Light Roast &bull; $10</p>
     </aside>
   </div>
 </div>

@@ -1,5 +1,5 @@
 ---
-layout: menu-item
+layout: info
 title: Manage Order
 subtitle: Customer Services
 category: order

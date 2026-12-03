@@ -1,5 +1,5 @@
 ---
-layout: menu-item
+layout: info
 title: Digital Gift Card
 subtitle: Prepaid Instant Voucher
 descriptor: prepaid instant digital code delivered via email
@@ -19,7 +19,7 @@ intro: "Send a fresh coffee experience directly to their inbox. Digital gift car
     <select id="gift-amount-select" class="hst-select">
       <option value="15">$15.00</option>
       <option value="25">$25.00</option>
-      <option value="45" selected>$45.00 (Recommended)</option>
+      <option value="45" selected>$45.00</option>
       <option value="60">$60.00</option>
       <option value="90">$90.00</option>
     </select>

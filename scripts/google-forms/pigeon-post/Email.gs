@@ -8,7 +8,7 @@
 function buildRoastDotsHtml(dotsCount) {
   var html = "";
   for (var i = 1; i <= 5; i++) {
-    var color = i <= dotsCount ? "#9c6d12" : "#dfd6c9";
+    var color = i <= dotsCount ? "#1d1d1b" : "#e8e4db";
     html += '<span style="color: ' + color + '; font-size: 12px; margin: 0 2px;">&#9679;</span>';
   }
   return html;

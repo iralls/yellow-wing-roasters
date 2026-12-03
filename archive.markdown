@@ -2,83 +2,80 @@
 layout: default
 title: Coffee Archive
 permalink: /archive/
-subtitle: >-
-  Past single-origin releases and seasonal roasts that have flown south.
+subtitle: "Past single-origin releases and seasonal roasts that have flown south."
 ---
 
-<div class="menu-listing-wrap">
-  <!-- ── Header ── -->
-  <header class="menu-header">
-    <h1 class="menu-title">Coffee Archive</h1>
-    {% if page.subtitle %}
-      <p class="menu-subtitle">{{ page.subtitle }}</p>
-    {% endif %}
+<main class="ywr-wrap">
+  <header class="ywr-shop-head">
+    <h1>Coffee Archive</h1>
+    <p style="color:var(--ywr-muted); max-width:46ch; margin:0.85rem auto 0;">{{ page.subtitle }}</p>
   </header>
 
-  <!-- ── 1. Archived Single Origins ── -->
-  {% assign archived_single_origins = site.roasts | where: "category", "single origin" | where: "status", "archived" | sort: "order" %}
-  {% if archived_single_origins.size > 0 %}
-  <section class="menu-section">
-    <h2 class="menu-section-title">Single Origins &mdash; Archived</h2>
+  <section class="ywr-series">
+    {% assign idx = 0 %}
 
+    {% assign archived_single_origins = site.roasts | where: "category", "single origin" | where: "status", "archived" | sort: "order" %}
     {% for r in archived_single_origins %}
-      {% include menu-listing-item.html roast=r %}
+      {% assign idx = idx | plus: 1 %}
+      {% assign mod = idx | modulo: 2 %}
+      <a href="{{ r.url | relative_url }}" class="ywr-piece{% if mod == 0 %} ywr-piece--alt{% endif %}">
+        <div class="ywr-piece__frame">
+          <img src="{{ '/images/' | append: r.mascot_file | relative_url }}" alt="{{ r.title | escape }}" loading="lazy">
+        </div>
+        <div class="ywr-piece__meta">
+          <div class="ywr-num">{% if idx < 10 %}0{% endif %}{{ idx }} &middot; Archived Single Origin</div>
+          <h2>{{ r.title }}</h2>
+          <p>{{ r.tasting_notes }}</p>
+          <span>View Archive &rarr;</span>
+        </div>
+      </a>
     {% endfor %}
-  </section>
-  {% endif %}
 
-  <!-- ── 2. Past Rotating Lots ── -->
-  {% assign rotating_roasts = site.roasts | where: "category", "single origin" | where: "rotating", true | sort: "order" %}
-  {% assign has_past_rotating = false %}
-  {% for r in rotating_roasts %}
-    {% if r.history.size > 1 %}
-      {% assign has_past_rotating = true %}
-    {% endif %}
-  {% endfor %}
-  {% if has_past_rotating %}
-  <section class="menu-section">
-    <h2 class="menu-section-title">Rotating Single Origins &mdash; Past Lots</h2>
-
+    {% assign rotating_roasts = site.roasts | where: "category", "single origin" | where: "rotating", true | sort: "order" %}
     {% for r in rotating_roasts %}
       {% for entry in r.history offset:1 %}
         {% assign comp = entry.components.first %}
+        {% assign idx = idx | plus: 1 %}
+        {% assign mod = idx | modulo: 2 %}
         {% if comp.slug %}
           {% assign lot_url = "/roasts/" | append: comp.slug | append: "/" %}
-          {% assign lot_meta = "Archived Lot &rarr;" %}
         {% else %}
           {% assign lot_url = r.url %}
-          {% assign lot_meta = "View Current Lot &rarr;" %}
         {% endif %}
         {% assign lot_date = entry.date | append: "-01" | date: "%b %Y" %}
-        {% include menu-listing-item.html
-          url=lot_url
-          title=comp.name
-          subtitle=r.title
-          price=lot_date
-          notes=entry.description
-          meta=lot_meta
-        %}
+        <a href="{{ lot_url | relative_url }}" class="ywr-piece{% if mod == 0 %} ywr-piece--alt{% endif %}">
+          <div class="ywr-piece__frame">
+            <img src="{{ '/images/' | append: r.mascot_file | relative_url }}" alt="{{ comp.name | escape }}" loading="lazy">
+          </div>
+          <div class="ywr-piece__meta">
+            <div class="ywr-num">{% if idx < 10 %}0{% endif %}{{ idx }} &middot; {{ lot_date }} &middot; {{ r.title }}</div>
+            <h2>{{ comp.name }}</h2>
+            <p>{{ entry.description }}</p>
+            <span>Inspect Lot &rarr;</span>
+          </div>
+        </a>
       {% endfor %}
     {% endfor %}
-  </section>
-  {% endif %}
 
-  <!-- ── 3. Flown South Seasonals ── -->
-  {% assign flown_seasonals = site.roasts | where: "category", "seasonal" | where: "status", "flown_south" | sort: "order" %}
-  {% if flown_seasonals.size > 0 %}
-  <section class="menu-section">
-    <h2 class="menu-section-title">Seasonal Roasts &mdash; Flown South</h2>
-
+    {% assign flown_seasonals = site.roasts | where: "category", "seasonal" | where: "status", "flown_south" | sort: "order" %}
     {% for r in flown_seasonals %}
-      {% include menu-listing-item.html roast=r %}
+      {% assign idx = idx | plus: 1 %}
+      {% assign mod = idx | modulo: 2 %}
+      <a href="{{ r.url | relative_url }}" class="ywr-piece{% if mod == 0 %} ywr-piece--alt{% endif %}">
+        <div class="ywr-piece__frame">
+          <img src="{{ '/images/' | append: r.mascot_file | relative_url }}" alt="{{ r.title | escape }}" loading="lazy">
+        </div>
+        <div class="ywr-piece__meta">
+          <div class="ywr-num">{% if idx < 10 %}0{% endif %}{{ idx }} &middot; Flown South</div>
+          <h2>{{ r.title }}</h2>
+          <p>{{ r.tasting_notes }}</p>
+          <span>View Roast &rarr;</span>
+        </div>
+      </a>
     {% endfor %}
   </section>
-  {% endif %}
 
-  <div class="menu-footer-callout">
-    <p>
-      Want a heads-up if a seasonal roast returns?
-      <a href="{{ '/pigeon-post/' | relative_url }}">Join Pigeon Post &rarr;</a>
-    </p>
+  <div style="text-align:center; margin-top:4rem; color:var(--ywr-muted); font-size:0.94rem;">
+    Want a heads-up if a seasonal roast returns? <a href="{{ '/pigeon-post/' | relative_url }}" style="color:var(--ywr-ink); text-decoration:underline; text-underline-offset:3px;">Join Pigeon Post &rarr;</a>
   </div>
-</div>
+</main>

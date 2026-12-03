@@ -4,128 +4,97 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% seo %}
-  <meta name="theme-color" content="#2c1e14">
   <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon.png' | relative_url }}">
-  <link rel="apple-touch-icon" href="{{ '/images/favicon.png' | relative_url }}">
-  <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
-  
-  <!-- Preload Self-Hosted Figtree Font -->
   <link rel="preload" href="{{ '/fonts/figtree-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  
-  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if page.custom_css %}
     <link rel="stylesheet" href="{{ '/css/pages/' | append: page.custom_css | relative_url }}?v={{ site.time | date: '%s' }}">
   {% endif %}
+  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
-<body{% if page.layout == 'index' or page.hide_header %} class="home-layout"{% endif %}>
-  <div class="site-wrap">
-    {% unless page.hide_header or page.layout == 'index' %}
-    <header class="site-header" id="site-header">
-      <div class="header-inner">
-        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav-links">
-          <span class="nav-toggle-line"></span>
-          <span class="nav-toggle-line"></span>
-          <span class="nav-toggle-line"></span>
-        </button>
-        <nav class="nav-links" id="site-nav-links">
-          <a href="{{ '/shop/' | relative_url }}" class="nav-link">Shop</a>
-          <a href="{{ '/subscriptions/' | relative_url }}" class="nav-link">Subscriptions</a>
-          <a href="{{ '/about/' | relative_url }}" class="nav-link">About</a>
-          <a href="{{ '/cart/' | relative_url }}" class="nav-link nav-link-cart">
-            <span>Cart</span>
-            <span class="cart-count-badge" id="mobile-nav-cart-count">0</span>
-          </a>
-        </nav>
-        <a href="{{ '/' | relative_url }}" class="brand-wordmark">
-          <span class="brand-name">Yellow Wing</span>
-          <span class="brand-sub">Roasters</span>
-        </a>
-        <div class="header-actions">
-          <a href="{{ '/cart/' | relative_url }}" class="cart-btn" aria-label="Cart">
-            <span>Cart</span>
-            <span class="cart-count-badge" id="header-cart-count">0</span>
-          </a>
-        </div>
-      </div>
-    </header>
-    <script>
-      (function () {
-        const header = document.getElementById('site-header');
-        const toggle = document.getElementById('nav-toggle');
-
-        function setNavOpen(open) {
-          header.classList.toggle('nav-open', open);
-          toggle.setAttribute('aria-expanded', String(open));
-        }
-
-        toggle.addEventListener('click', function () {
-          setNavOpen(!header.classList.contains('nav-open'));
-        });
-
-        document.addEventListener('click', function (e) {
-          if (header.classList.contains('nav-open') && !header.contains(e.target)) {
-            setNavOpen(false);
-          }
-        });
-
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && header.classList.contains('nav-open')) {
-            setNavOpen(false);
-          }
-        });
-
-        const countEls = [
-          document.getElementById('header-cart-count'),
-          document.getElementById('mobile-nav-cart-count')
-        ];
-
-        function updateNavCartCount() {
-          const raw = localStorage.getItem('ywr_cart');
-          let total = 0;
-          if (raw) {
-            let items = [];
-            try {
-              const parsed = JSON.parse(raw);
-              items = Array.isArray(parsed) ? parsed : Object.values(parsed);
-            } catch (e) {
-              items = [];
-            }
-            total = items.reduce((sum, it) => sum + (it.qty || 1), 0);
-          }
-          for (const el of countEls) {
-            el.textContent = total;
-            el.classList.toggle('has-items', total > 0);
-          }
-        }
-
-        updateNavCartCount();
-        window.addEventListener('cart:updated', updateNavCartCount);
-        window.addEventListener('ywr-cart-changed', updateNavCartCount);
-        window.addEventListener('storage', updateNavCartCount);
-      })();
-    </script>
-    {% endunless %}
-
-    <main id="main-content" class="main-content">
-      {{ content }}
-    </main>
-
-    {% unless page.hide_footer or page.layout == 'index' %}
-    <footer class="site-footer">
-      <a href="{{ '/' | relative_url }}" class="footer-feather-link" aria-label="Yellow Wing Roasters Home">
-        <img src="{{ '/images/audubon-feather-transparent.png' | relative_url }}" alt="Yellow Wing Roasters" class="footer-feather-icon" width="231" height="800" loading="lazy" decoding="async">
+<body>
+  {% assign cfg = site.data.site %}
+  <header class="ywr-header">
+    <div class="ywr-header__inner">
+      <a href="{{ '/' | relative_url }}" class="ywr-logo ywr-header__logo">
+        <img src="{{ cfg.brand.feather | relative_url }}" alt="{{ site.title }}">
+        <span class="ywr-logo__text">
+          <span class="ywr-logo__top">{{ cfg.brand.top }}</span>
+          <span class="ywr-logo__bottom">{{ cfg.brand.bottom }}</span>
+        </span>
       </a>
-      <nav class="footer-nav" aria-label="Footer Navigation">
-        <a href="{{ '/shop/' | relative_url }}" class="footer-nav-link">Shop</a>
-        <span class="footer-nav-sep" aria-hidden="true">•</span>
-        <a href="{{ '/subscriptions/' | relative_url }}" class="footer-nav-link">Subscriptions</a>
-        <span class="footer-nav-sep" aria-hidden="true">•</span>
-        <a href="{{ '/about/' | relative_url }}" class="footer-nav-link">About Us</a>
-        <span class="footer-nav-sep" aria-hidden="true">•</span>
-        <a href="{{ '/cart/' | relative_url }}" class="footer-nav-link">Cart</a>
+      <div class="ywr-header__right">
+        <div class="ywr-nav">
+          <a href="{{ cfg.cart.url | relative_url }}"{% if page.url == cfg.cart.url %} class="is-active"{% endif %}>{{ cfg.cart.label }} (<span id="ywr-cart-count">0</span>)</a>
+        </div>
+        <button type="button" class="ywr-menu-btn" id="ywrMenuToggle" aria-label="Menu" aria-expanded="false" aria-controls="ywrHeaderNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="ywr-nav ywr-header__nav" id="ywrHeaderNav" aria-label="Primary Navigation">
+        {% for item in cfg.nav %}
+          <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="is-active"{% endif %}>{{ item.label }}</a>
+        {% endfor %}
       </nav>
-    </footer>
-    {% endunless %}
-  </div>
+    </div>
+  </header>
+
+  {{ content }}
+
+  <footer class="ywr-footer">
+    <div class="ywr-footer__inner">
+      <div class="ywr-footer__links">
+        <p class="ywr-kicker">{{ cfg.footer.explore.heading }}</p>
+        {% for link in cfg.footer.explore.links %}
+          <a href="{{ link.url | relative_url }}">{{ link.label }}</a>
+        {% endfor %}
+      </div>
+      <div class="ywr-footer__links">
+        <p class="ywr-kicker">{{ cfg.footer.info.heading }}</p>
+        {% for link in cfg.footer.info.links %}
+          <a href="{{ link.url | relative_url }}">{{ link.label }}</a>
+        {% endfor %}
+      </div>
+      <div>
+        <p class="ywr-kicker">{{ cfg.footer.updates.heading }}</p>
+        <p style="margin:0 0 0.9rem; font-size:0.9rem; line-height:1.6;">{{ cfg.footer.updates.description }}</p>
+        <form action="{{ site.google_forms.pigeon_post.url }}" method="POST" class="ywr-pigeon-form" id="pigeon-post-form">
+          <input id="pigeon-post-email" type="email" name="{{ site.google_forms.pigeon_post.entries.email }}" placeholder="your@email.com" aria-label="Email address" autocomplete="email" required class="ywr-pigeon-input">
+          <button type="submit" class="ywr-pigeon-btn" id="pigeon-post-submit">Sign Up</button>
+        </form>
+        <div class="ywr-pigeon-status" id="pigeon-post-status" role="status" aria-live="polite"></div>
+        <a href="{{ cfg.footer.updates.instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="{{ cfg.footer.updates.instagram_handle }}" class="ywr-social-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ '/js/cart.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="{{ '/js/form-submit.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof initYWRCart === 'function') {
+        initYWRCart({
+          ROASTS_URL: {{ '/shop/' | relative_url | jsonify }},
+          ORDER_URL: {{ '/cart/' | relative_url | jsonify }},
+          IMAGES_BASE: {{ '/images/' | relative_url | jsonify }}
+        });
+      }
+      if (typeof initPigeonPostForm === 'function') initPigeonPostForm();
+      var mBtn = document.getElementById('ywrMenuToggle');
+      var mNav = document.getElementById('ywrHeaderNav');
+      if (mBtn && mNav) {
+        mBtn.addEventListener('click', function () {
+          var open = mNav.classList.toggle('is-open');
+          mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+      document.querySelectorAll('.hst-drawer-head').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.parentElement.classList.toggle('open');
+        });
+      });
+    });
+  </script>
 </body>
 </html>

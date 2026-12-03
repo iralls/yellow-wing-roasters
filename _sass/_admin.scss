@@ -4,17 +4,17 @@
    ============================================================================= */
 
 :root {
-  --admin-font: 'Figtree', var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  --admin-font: var(--ywr-font, 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   --admin-mono: 'SF Mono', Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --admin-text: #2c1e14;
-  --admin-text-muted: #6e5e54;
-  --admin-dark: #302010;
-  --admin-gold: #f0c838;
-  --admin-accent: #9c6d12;
-  --admin-border: #e8decb;
-  --admin-border-light: #f0e8dc;
+  --admin-text: var(--ywr-ink, #1d1d1b);
+  --admin-text-muted: var(--ywr-muted, #7a7974);
+  --admin-dark: var(--ywr-ink, #1d1d1b);
+  --admin-gold: var(--ywr-ink, #1d1d1b);
+  --admin-accent: var(--ywr-muted, #7a7974);
+  --admin-border: var(--ywr-surface2, #e8e4db);
+  --admin-border-light: var(--ywr-rule, rgba(29, 29, 27, 0.09));
   --admin-bg-card: #ffffff;
-  --admin-bg-alt: #faf7f2;
+  --admin-bg-alt: var(--ywr-surface, #f6f3ef);
 }
 
 .ywr-atelier-preview {
@@ -28,12 +28,13 @@
 
 /* ── Header Banner ────────────────────────────────────────── */
 .atelier-header {
-  margin-top: 0.5rem;
+  margin-top: 0;
   margin-bottom: 2rem;
+  padding-top: 2rem;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  border-bottom: 2px solid var(--admin-dark);
+  border-bottom: 1px solid var(--admin-border-light);
   padding-bottom: 1.25rem;
   flex-wrap: wrap;
   gap: 1.25rem;
@@ -63,9 +64,9 @@
 
 .atelier-title {
   font-family: var(--admin-font);
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: -0.015em;
   color: var(--admin-dark);
   margin: 0;
   line-height: 1.15;
@@ -92,16 +93,16 @@
   background: var(--admin-dark);
   color: #ffffff;
   border: 1px solid var(--admin-dark);
-  border-radius: 999px;
-  padding: 0.45rem 1.1rem;
+  border-radius: 0;
+  padding: 0.55rem 1.15rem;
   font-family: var(--admin-font);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.18s ease;
-  white-space: nowrap;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .atelier-btn-action:hover {
@@ -130,14 +131,14 @@
 
 .atelier-btn-danger {
   background: #fef2f2;
-  color: #b91c1c;
+  color: #a63a2b;
   border: 1px solid #fecaca;
 }
 
 .atelier-btn-danger:hover {
-  background: #b91c1c;
+  background: #a63a2b;
   color: #ffffff;
-  border-color: #b91c1c;
+  border-color: #a63a2b;
 }
 
 /* ── Passcode Gate View ───────────────────────────────────── */
@@ -147,7 +148,7 @@
   padding: 2.5rem 2rem;
   background: var(--admin-bg-card);
   border: 1px solid var(--admin-border);
-  border-radius: 14px;
+  border-radius: 0;
   text-align: center;
   box-shadow: 0 10px 30px rgba(44, 30, 20, 0.06);
 }
@@ -175,8 +176,8 @@
   font-size: 1rem;
   color: var(--admin-text);
   background: #ffffff;
-  border: 1px solid #d4c6b4;
-  border-radius: 999px;
+  border: 1px solid #e8e4db;
+  border-radius: 0;
   padding: 0.75rem 1.25rem;
   text-align: center;
   outline: none;
@@ -195,7 +196,7 @@
   padding: 0.75rem 1.5rem;
   font-size: 0.92rem;
   font-weight: 600;
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 /* ── Domain Switcher Tabs ─────────────────────────────────── */
@@ -210,8 +211,8 @@
 
 .atelier-domain-tab {
   background: #f6f3eb;
-  border: 1px solid #e2d7c5;
-  border-radius: 999px;
+  border: 1px solid #e8e4db;
+  border-radius: 0;
   padding: 0.48rem 0.95rem;
   font-family: var(--admin-font);
   font-size: 0.84rem;
@@ -228,8 +229,8 @@
 
 .atelier-domain-tab:hover {
   color: var(--admin-dark);
-  background: #eee7da;
-  border-color: #cbbaa8;
+  background: #f6f3ef;
+  border-color: #e8e4db;
 }
 
 .atelier-domain-tab.is-active {
@@ -248,10 +249,10 @@
 .atelier-tab-count {
   font-size: 0.72rem;
   font-weight: 700;
-  background: #e5ded2;
+  background: #e8e4db;
   color: var(--admin-dark);
   padding: 0.1rem 0.45rem;
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--admin-mono);
   transition: all 0.15s ease;
   line-height: 1.2;
@@ -268,7 +269,7 @@
 .atelier-kpi-card {
   background: var(--admin-bg-card);
   border: 1px solid var(--admin-border);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 1.1rem 1.25rem;
   box-shadow: 0 4px 14px rgba(44, 30, 20, 0.03);
   position: relative;
@@ -286,7 +287,7 @@
   background: #d4a359;
 }
 
-.atelier-kpi-card--green::before { background: #059669; }
+.atelier-kpi-card--green::before { background: #3f5e4d; }
 .atelier-kpi-card--roast::before { background: #92400e; }
 .atelier-kpi-card--gold::before  { background: var(--admin-gold); }
 
@@ -328,7 +329,7 @@
 .atelier-query-deck {
   background: var(--admin-bg-card);
   border: 1px solid var(--admin-border);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 1.15rem 1.35rem;
   box-shadow: 0 4px 18px rgba(44, 30, 20, 0.04);
   margin-bottom: 1.5rem;
@@ -359,10 +360,10 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 0.25rem 0.6rem;
-  border-radius: 6px;
+  border-radius: 0;
   background: #f7f3ec;
-  color: #6a5749;
-  border: 1px solid #e5dacd;
+  color: #7a7974;
+  border: 1px solid #e8e4db;
 }
 
 .atelier-filter-pills {
@@ -373,10 +374,10 @@
 
 .atelier-pill {
   background: #faf8f5;
-  border: 1px solid #decbbb;
-  color: #554439;
+  border: 1px solid #e8e4db;
+  color: #1d1d1b;
   padding: 0.35rem 0.85rem;
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--admin-font);
   font-size: 0.78rem;
   font-weight: 600;
@@ -403,8 +404,8 @@
   display: flex;
   align-items: center;
   background: #faf8f5;
-  border: 1px solid #d8cbba;
-  border-radius: 999px;
+  border: 1px solid #e8e4db;
+  border-radius: 0;
   padding: 0.4rem 1rem;
   min-width: 17rem;
   transition: all 0.2s ease;
@@ -427,7 +428,7 @@
 }
 
 .atelier-search-box input::placeholder {
-  color: #9c8a7c;
+  color: #7a7974;
 }
 
 /* ── Workspace & Table Card ───────────────────────────────── */
@@ -463,7 +464,7 @@
 .atelier-table-card {
   background: var(--admin-bg-card);
   border: 1px solid var(--admin-border);
-  border-radius: 12px;
+  border-radius: 0;
   box-shadow: 0 4px 18px rgba(44, 30, 20, 0.04);
   overflow: hidden;
 }
@@ -490,9 +491,9 @@
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--admin-text-muted);
-  background: #efe8de;
+  background: #f6f3ef;
   padding: 0.2rem 0.65rem;
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 .atelier-table-wrap,
@@ -521,7 +522,7 @@
   color: var(--admin-text-muted);
   background: var(--admin-bg-alt);
   padding: 0.75rem 0.95rem;
-  border-bottom: 2px solid #e0d4c5;
+  border-bottom: 2px solid #e8e4db;
   white-space: nowrap;
   user-select: none;
   transition: color 0.15s ease, background 0.15s ease;
@@ -535,7 +536,7 @@
 .atelier-th-sortable:hover,
 .roast-admin-th-sortable:hover {
   color: var(--admin-dark);
-  background: #f1eae0;
+  background: #f6f3ef;
 }
 
 .atelier-table td,
@@ -559,7 +560,7 @@
 
 .atelier-table tbody tr.is-selected td,
 .roast-admin-table tbody tr.is-selected td {
-  background: #f4ede0 !important;
+  background: #f6f3ef !important;
 }
 
 .atelier-table tfoot td,
@@ -605,7 +606,7 @@ td.mono,
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 0.28rem 0.75rem;
-  border-radius: 999px;
+  border-radius: 0;
   white-space: nowrap;
 }
 
@@ -613,16 +614,16 @@ td.mono,
   content: "";
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 0;
   display: inline-block;
 }
 
 .atelier-status-badge--received {
   background: #f4fbf7;
-  color: #166534;
-  border: 1px solid #bbf7d0;
+  color: #3f5e4d;
+  border: 1px solid rgba(63, 94, 77, 0.35);
 }
-.atelier-status-badge--received::before { background: #16a34a; }
+.atelier-status-badge--received::before { background: #3f5e4d; }
 
 .atelier-status-badge--delayed {
   background: #fffbeb;
@@ -639,11 +640,11 @@ td.mono,
 .atelier-status-badge--roasted::before { background: #0284c7; }
 
 .atelier-status-badge--ready {
-  background: #ecfdf5;
-  color: #047857;
-  border: 1px solid #a7f3d0;
+  background: rgba(63, 94, 77, 0.08);
+  color: #3f5e4d;
+  border: 1px solid rgba(63, 94, 77, 0.35);
 }
-.atelier-status-badge--ready::before { background: #059669; }
+.atelier-status-badge--ready::before { background: #3f5e4d; }
 
 .atelier-status-badge--delivered {
   background: #f8fafc;
@@ -654,10 +655,10 @@ td.mono,
 
 .atelier-status-badge--cancelled {
   background: #fef2f2;
-  color: #b91c1c;
+  color: #a63a2b;
   border: 1px solid #fecaca;
 }
-.atelier-status-badge--cancelled::before { background: #dc2626; }
+.atelier-status-badge--cancelled::before { background: #a63a2b; }
 
 /* Green bean stock badges */
 .stock-badge {
@@ -665,7 +666,7 @@ td.mono,
   align-items: center;
   gap: 0.3rem;
   padding: 0.2rem 0.5rem;
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--admin-font);
   font-size: 0.68rem;
   font-weight: 700;
@@ -674,9 +675,9 @@ td.mono,
 }
 
 .stock-badge--in-stock {
-  background: #ecfdf5;
-  color: #047857;
-  border: 1px solid #a7f3d0;
+  background: rgba(63, 94, 77, 0.08);
+  color: #3f5e4d;
+  border: 1px solid rgba(63, 94, 77, 0.35);
 }
 
 .stock-badge--low {
@@ -687,7 +688,7 @@ td.mono,
 
 .stock-badge--depleted {
   background: #fef2f2;
-  color: #b91c1c;
+  color: #a63a2b;
   border: 1px solid #fecaca;
 }
 
@@ -698,9 +699,9 @@ td.mono,
   font-weight: 600;
   font-size: 0.72rem;
   color: var(--admin-dark);
-  background: #f4ece2;
-  border: 1px solid #decbbb;
-  border-radius: 4px;
+  background: #f6f3ef;
+  border: 1px solid #e8e4db;
+  border-radius: 0;
   padding: 0.08rem 0.4rem;
 }
 
@@ -738,7 +739,7 @@ td.mono,
   color: #92400e;
   background: #fef3c7;
   border: 1px solid #fde68a;
-  border-radius: 4px;
+  border-radius: 0;
   padding: 0.06rem 0.35rem;
 }
 
@@ -752,7 +753,7 @@ td.mono,
   color: var(--admin-text-muted);
   background: #f4ede3;
   padding: 0.08rem 0.42rem;
-  border-radius: 4px;
+  border-radius: 0;
   white-space: nowrap;
 }
 
@@ -774,7 +775,7 @@ td.mono,
 .atelier-inspector {
   background: var(--admin-bg-card);
   border: 1px solid var(--admin-border);
-  border-radius: 12px;
+  border-radius: 0;
   box-shadow: 0 4px 18px rgba(44, 30, 20, 0.04);
   padding: 1.5rem;
   position: sticky;
@@ -838,8 +839,8 @@ td.mono,
   font-size: 0.88rem;
   color: var(--admin-text);
   background: #fdfbf7;
-  border: 1px solid #d4c6b4;
-  border-radius: 8px;
+  border: 1px solid #e8e4db;
+  border-radius: 0;
   padding: 0.55rem 0.85rem;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -881,10 +882,10 @@ td.mono,
 .atelier-notice-pill {
   font-size: 0.78rem;
   padding: 0.45rem 0.75rem;
-  border-radius: 8px;
+  border-radius: 0;
   background: #f5efe6;
   color: var(--admin-text-muted);
-  border: 1px solid #e5dac9;
+  border: 1px solid #e8e4db;
   margin: 0.65rem 0;
 }
 
@@ -899,28 +900,28 @@ td.mono,
   font-size: 0.82rem;
   font-weight: 700;
   padding: 0.6rem 0.85rem;
-  border-radius: 8px;
+  border-radius: 0;
   margin-top: 0.75rem;
 }
 
 .atelier-feedback.is-success,
 .atelier-feedback--success {
-  background: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+  background: rgba(63, 94, 77, 0.08);
+  color: #3f5e4d;
+  border: 1px solid rgba(63, 94, 77, 0.35);
 }
 
 .atelier-feedback.is-error,
 .atelier-feedback--error {
   background: #fef2f2;
-  color: #991b1b;
+  color: #a63a2b;
   border: 1px solid #fecaca;
 }
 
 .atelier-inspector-box {
   background: var(--admin-bg-alt);
   border: 1px solid var(--admin-border);
-  border-radius: 10px;
+  border-radius: 0;
   padding: 1rem;
   margin-top: 1rem;
 }
@@ -933,7 +934,7 @@ td.mono,
   letter-spacing: 0.08em;
   color: var(--admin-dark);
   margin-bottom: 0.75rem;
-  border-bottom: 1px solid #e5dac9;
+  border-bottom: 1px solid #e8e4db;
   padding-bottom: 0.4rem;
 }
 
@@ -962,7 +963,7 @@ td.mono,
   padding: 0.95rem 1.5rem;
   background: #fdfbf7;
   border: 1px solid var(--admin-border);
-  border-radius: 10px;
+  border-radius: 0;
   font-size: 0.88rem;
   font-weight: 500;
   color: var(--admin-text-muted);
@@ -972,9 +973,9 @@ td.mono,
 .atelier-spinner {
   width: 1.25rem;
   height: 1.25rem;
-  border: 2px solid #e2d7c5;
+  border: 2px solid #e8e4db;
   border-top-color: var(--admin-accent);
-  border-radius: 50%;
+  border-radius: 0;
   animation: atelier-spin 0.7s linear infinite;
   display: inline-block;
   flex-shrink: 0;
@@ -994,7 +995,7 @@ td.mono,
   color: var(--admin-accent);
   background: #fef9ee;
   border: 1px solid #f2e2be;
-  border-radius: 999px;
+  border-radius: 0;
   padding: 0.25rem 0.65rem;
   animation: atelier-pulse 1.4s ease-in-out infinite;
 }
@@ -1074,7 +1075,7 @@ tbody tr.roast-admin-row--under-2lb:hover td {
   max-width: 32rem;
   background: #f6f2ea;
   padding: 0.35rem;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid var(--admin-border);
 }
 
@@ -1084,7 +1085,7 @@ tbody tr.roast-admin-row--under-2lb:hover td {
   font-family: var(--admin-font);
   font-size: 0.82rem;
   font-weight: 600;
-  border-radius: 999px;
+  border-radius: 0;
   border: none;
   background: transparent;
   color: var(--admin-text-muted);
@@ -1154,7 +1155,7 @@ tbody tr.roast-admin-row--under-2lb:hover td {
   overflow-y: auto;
   background: #ffffff;
   border: 1px solid var(--admin-border);
-  border-radius: 8px;
+  border-radius: 0;
   box-shadow: 0 10px 26px rgba(44, 30, 20, 0.14);
   padding: 0.25rem;
 }
@@ -1168,7 +1169,7 @@ tbody tr.roast-admin-row--under-2lb:hover td {
   text-align: left;
   background: transparent;
   border: none;
-  border-radius: 6px;
+  border-radius: 0;
   padding: 0.45rem 0.65rem;
   cursor: pointer;
   font-family: var(--admin-font);
@@ -1181,7 +1182,7 @@ tbody tr.roast-admin-row--under-2lb:hover td {
 }
 
 .atelier-searchable-option.is-selected {
-  background: #efe5d5;
+  background: #f6f3ef;
   font-weight: 700;
 }
 
@@ -1209,9 +1210,9 @@ tbody tr.roast-admin-row--under-2lb:hover td {
   flex-shrink: 0;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #7c5210;
+  color: #1d1d1b;
   background: #f8eed9;
-  border-radius: 999px;
+  border-radius: 0;
   padding: 0.15rem 0.5rem;
 }
 
@@ -1228,7 +1229,7 @@ tbody tr.roast-admin-row--under-2lb:hover td {
   pointer-events: none;
   background: var(--admin-bg-card);
   border: 1px solid var(--admin-border);
-  border-radius: 10px;
+  border-radius: 0;
   box-shadow: 0 10px 28px rgba(44, 30, 20, 0.16);
   padding: 0.65rem 0.85rem;
   min-width: 230px;
@@ -1274,7 +1275,7 @@ tbody tr.roast-admin-row--under-2lb:hover td {
   color: var(--admin-text-muted);
   background: #f4ede3;
   padding: 0.08rem 0.42rem;
-  border-radius: 4px;
+  border-radius: 0;
   margin-bottom: 0.45rem;
 }
 

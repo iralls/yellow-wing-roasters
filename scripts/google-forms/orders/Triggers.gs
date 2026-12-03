@@ -49,6 +49,9 @@ function onFormSubmit(e) {
   var items = requireField(e.namedValues, ["Items", "Order Items", "Item"], "onFormSubmit");
   var cost = requireField(e.namedValues, ["Total", "Price", "Cost", "Order Total"], "onFormSubmit");
   var deliveryMethod = getField(e.namedValues, ["Delivery Method", "Delivery"]) || "Pickup";
+  var notes = getField(e.namedValues, ["Notes", "Special Instructions", "Order Notes"]) || "";
+  var discountMatch = notes.match(/\[DISCOUNT:\s*([^\]]+)\]/i);
+  var discount = discountMatch ? discountMatch[1].trim() : "";
 
   console.log("Order placed: #" + orderId + " by " + customerEmail + " (" + cost + ") with token " + manageToken);
 
@@ -59,7 +62,8 @@ function onFormSubmit(e) {
     customerEmail: customerEmail,
     items: items,
     cost: cost,
-    deliveryMethod: deliveryMethod
+    deliveryMethod: deliveryMethod,
+    discount: discount
   });
 }
 

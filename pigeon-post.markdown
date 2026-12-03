@@ -1,5 +1,5 @@
 ---
-layout: menu-item
+layout: info
 title: Pigeon Post
 descriptor: Newsletter & Dispatches
 mascot_file: audubon-pigeon-post-transparent.png

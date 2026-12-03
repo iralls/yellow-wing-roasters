@@ -32,5 +32,5 @@ history:
 description: >-
   A clean, smooth blend crafted from two washed coffees with warm, subdued spices and rich cocoa.
 fun_fact: >-
-  Blue jays frequently mimic the sharp "kee-aah" call of the red-shouldered hawk to scatter other birds away from backyard feeders.
+  Red-shouldered hawks often return to the exact same nest territory year after year, lining their stick nests with fresh green sprigs of pine or hemlock.
 ---

@@ -1,5 +1,5 @@
 ---
-layout: menu-item
+layout: info
 title: Order Received
 slug: thanks
 descriptor: Confirmation
@@ -23,9 +23,9 @@ intro: "Thanks for your order! We'll email you back shortly to confirm your batc
   <span id="copy-status" class="gift-ready-status"></span>
 </div>
 
-<div class="hst-actions-row hst-actions-row--mb">
-  <a href="{{ '/shop/' | relative_url }}" class="action-pill-btn btn-primary-pill">Browse Coffees</a>
-  <a href="{{ '/order/manage/' | relative_url }}" class="action-pill-btn btn-secondary-pill">Manage Order</a>
+<div class="ywr-actions" style="justify-content:center; margin-bottom:2rem;">
+  <a href="{{ '/shop/' | relative_url }}" class="ywr-btn">Browse Coffees</a>
+  <a href="{{ '/order/manage/' | relative_url }}" class="ywr-btn ywr-btn--ghost">Manage Order</a>
 </div>
 
 <div class="hst-drawers">

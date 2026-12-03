@@ -1,5 +1,5 @@
 ---
-layout: menu-item
+layout: info
 title: Feedback
 slug: feedback
 descriptor: Customer Thoughts

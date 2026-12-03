@@ -1,0 +1,101 @@
+---
+layout: default
+---
+{% assign h = site.data.site.home %}
+{% assign spotlight = site.roasts | where: "slug", h.spotlight_slug | first %}
+
+<main>
+  <div class="ywr-band-wrap">
+    <section class="ywr-hero-inner ywr-hero">
+      <div>
+        <h1>{{ h.hero.heading }}</h1>
+        <p>{{ h.hero.copy }}</p>
+        <div class="ywr-actions">
+          <a href="{{ h.hero.cta_url | relative_url }}" class="ywr-btn">{{ h.hero.cta_label }}</a>
+        </div>
+      </div>
+      <div class="ywr-hero-art">
+        <img src="{{ h.hero.image | relative_url }}" alt="{{ h.hero.image_alt }}">
+      </div>
+    </section>
+  </div>
+
+  <div class="ywr-band-wrap">
+    <section class="ywr-approach">
+      <p class="ywr-kicker">{{ h.approach.kicker }}</p>
+      <p>{{ h.approach.copy }}</p>
+      <div class="ywr-approach-links">
+        <a href="{{ h.approach.link_url | relative_url }}">{{ h.approach.link_label }}</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="ywr-band-wrap ywr-band-wrap--tint">
+    <section class="ywr-band">
+      <div class="ywr-band-media">
+        <img src="{{ h.subscriptions.image | relative_url }}" alt="{{ h.subscriptions.image_alt }}">
+      </div>
+      <div class="ywr-band-copy">
+        <p class="ywr-kicker">{{ h.subscriptions.kicker }}</p>
+        <h2>{{ h.subscriptions.heading }}</h2>
+        <p>{{ h.subscriptions.copy }}</p>
+        <a href="{{ h.subscriptions.cta_url | relative_url }}" class="ywr-btn">{{ h.subscriptions.cta_label }}</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="ywr-band-wrap">
+    <section class="ywr-band ywr-band--flip">
+      <div class="ywr-band-media">
+        <img src="{{ h.flights.image | relative_url }}" alt="{{ h.flights.image_alt }}">
+      </div>
+      <div class="ywr-band-copy">
+        <p class="ywr-kicker">{{ h.flights.kicker }}</p>
+        <h2>{{ h.flights.heading }}</h2>
+        <p>{{ h.flights.copy }}</p>
+        <div class="ywr-actions">
+          {% for act in h.flights.actions %}
+            <a href="{{ act.url | relative_url }}" class="ywr-btn{% if act.ghost %} ywr-btn--ghost{% endif %}">{{ act.label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  {% if spotlight %}
+  <div class="ywr-band-wrap ywr-band-wrap--tint">
+    <section class="ywr-band">
+      <div class="ywr-band-media">
+        <img src="{{ '/images/' | append: spotlight.mascot_file | relative_url }}" alt="{{ spotlight.title | escape }}">
+      </div>
+      <div class="ywr-band-copy">
+        <p class="ywr-kicker">Spotlight</p>
+        <h2>{{ spotlight.title }}</h2>
+        <p>{{ spotlight.intro | default: spotlight.description }}</p>
+        <a href="{{ spotlight.url | relative_url }}" class="ywr-btn">Shop {{ spotlight.title }}</a>
+      </div>
+    </section>
+  </div>
+  {% endif %}
+
+  <div class="ywr-band-wrap" style="border-bottom:none;">
+    <section class="ywr-band ywr-band--flip">
+      <div class="ywr-band-media">
+        <img src="{{ h.custom.image | relative_url }}" alt="{{ h.custom.image_alt }}">
+      </div>
+      <div class="ywr-band-copy">
+        <p class="ywr-kicker">{{ h.custom.kicker }}</p>
+        <h2>{{ h.custom.heading }}</h2>
+        {% for note in h.custom.notes %}
+          <div class="ywr-note">
+            <h3>{{ note.title }}</h3>
+            <p>{{ note.copy }}</p>
+          </div>
+        {% endfor %}
+        <div class="ywr-actions" style="margin-top:1.75rem;">
+          <a href="{{ h.custom.cta_url | relative_url }}" class="ywr-btn ywr-btn--ghost">{{ h.custom.cta_label }}</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate social media and Instagram images for Yellow Wing Roasters.
-Uses high-resolution Audubon feather cutout and local Montserrat / Lora fonts.
+Uses high-resolution Audubon feather cutout and local Figtree font.
 
 Outputs:
   - images/social/instagram-avatar-cream.png       (1080x1080, 1:1, circle safe-zone)
@@ -18,18 +18,17 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 # Brand color palette
-BG_CREAM = (250, 248, 245)       # #faf8f5 (site cream background)
-BG_DARK = (44, 30, 20)           # #2c1e14 (espresso roast dark)
-COLOR_GOLD_LIGHT = (235, 175, 25) # Warm gold legible on cream
-COLOR_GOLD_DARK = (240, 200, 56)  # #f0c838 site gold on dark background
-COLOR_DARK = (44, 30, 20)        # #2c1e14
-COLOR_MUTED = (138, 112, 96)     # #8a7060
-COLOR_LIGHT_TEXT = (240, 240, 240)
-COLOR_MUTED_LIGHT = (200, 190, 180)
+BG_CREAM = (252, 251, 250)       # #fcfbfa (--ywr-bg)
+BG_DARK = (29, 29, 27)           # #1d1d1b (--ywr-ink)
+COLOR_GOLD_LIGHT = (240, 200, 56)  # #f0c838 (matches site Yellow Wing)
+COLOR_GOLD_DARK = (240, 200, 56)   # #f0c838 gold on dark background
+COLOR_DARK = (29, 29, 27)        # #1d1d1b
+COLOR_MUTED = (122, 121, 116)    # #7a7974 (--ywr-muted)
+COLOR_LIGHT_TEXT = (252, 251, 250)
+COLOR_MUTED_LIGHT = (180, 179, 174)
 
-# Local font paths
-FONT_MONTSERRAT = "fonts/montserrat-latin.woff2"
-FONT_LORA = "fonts/lora-italic-latin.woff2"
+# Local font path
+FONT_FIGTREE = "fonts/figtree-latin.woff2"
 
 # Output directory
 OUTPUT_DIR = "images/social"
@@ -46,13 +45,14 @@ def get_feather_source():
     raise FileNotFoundError("Could not locate audubon-feather-transparent.png")
 
 def get_fonts(title_size, sub_size, tag_size):
-    f_title = ImageFont.truetype(FONT_MONTSERRAT, title_size)
-    f_title.set_variation_by_axes([500])  # Montserrat Medium / 500 (matches .brand-header-name)
-    
-    f_sub = ImageFont.truetype(FONT_MONTSERRAT, sub_size)
-    f_sub.set_variation_by_axes([500])    # Montserrat Medium / 500 (matches .brand-header-sub)
-    
-    f_tag = ImageFont.truetype(FONT_LORA, tag_size)
+    f_title = ImageFont.truetype(FONT_FIGTREE, title_size)
+    f_title.set_variation_by_axes([400])
+
+    f_sub = ImageFont.truetype(FONT_FIGTREE, sub_size)
+    f_sub.set_variation_by_axes([500])
+
+    f_tag = ImageFont.truetype(FONT_FIGTREE, tag_size)
+    f_tag.set_variation_by_axes([400])
     return f_title, f_sub, f_tag
 
 def render_spaced_text(draw, text, cx, y, font, fill, tracking=0):

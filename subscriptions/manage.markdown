@@ -1,5 +1,5 @@
 ---
-layout: menu-item
+layout: info
 title: Manage Subscription
 subtitle: Member Portal
 category: subscription

@@ -12,7 +12,6 @@ intro: 'Our four "nest" blends, ranging from bright and floral to dark and smoky
 notes: "Four blends, one box"
 descriptor: "a sample pack of our most popular blends"
 shop_notes: "Four 8oz signature blend bags: Early Bird, Feather Soot, Chimney Sweep, Lil' Sipper"
-shop_meta: "4 x 8oz"
 custom_css: flights.css
 ---
 

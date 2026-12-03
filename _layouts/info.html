@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<main class="ctd-wrap">
+  {% if page.mascot_file %}
+    <div class="ctd-plate">
+      <img src="{{ '/images/' | append: page.mascot_file | relative_url }}" alt="{{ page.mascot_alt | default: page.title | escape }}">
+    </div>
+  {% endif %}
+
+  <h1 class="ctd-title">{{ page.title }}</h1>
+  {% if page.back_url or page.kicker %}
+    <p class="ywr-kicker">
+      {% if page.back_url %}<a href="{{ page.back_url | relative_url }}" style="text-decoration:none;">&larr; {{ page.back_label | default: "Back" }}</a>{% if page.kicker %} &middot; {% endif %}{% endif %}{{ page.kicker }}
+    </p>
+  {% endif %}
+  {% if page.price_label %}<div class="ctd-price" id="maInfoPrice">{{ page.price_label }}</div>{% endif %}
+  {% if page.intro %}<p class="ctd-intro">{{ page.intro }}</p>{% endif %}
+
+  {{ content }}
+
+  {% if page.sections %}
+    <section class="ctd-notes">
+      {% for sec in page.sections %}
+        <div>
+          <h2>{{ sec.heading }}</h2>
+          {% if sec.body %}<p>{{ sec.body }}</p>{% endif %}
+          {% if sec.bullets %}
+            <ul>
+              {% for b in sec.bullets %}
+                <li><strong style="color:var(--ywr-ink);">{{ b.title }}</strong> &mdash; {{ b.copy }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+</main>

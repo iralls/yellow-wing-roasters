@@ -5,11 +5,7 @@
   <!-- Header Branding Lockup -->
   <header class="atelier-header">
     <div class="atelier-brand-lockup">
-      <img src="{{ '/images/audubon-feather-transparent.png' | relative_url }}" alt="Yellow Wing Roasters" class="atelier-bird-logo">
-      <div>
-        <div class="atelier-title-tag">Owner Command Atelier &bull; Live Google Sheets Data</div>
-        <h1 class="atelier-title">{{ include.title | default: "Roastery Management Console" }}</h1>
-      </div>
+      <h1 class="atelier-title">{{ include.title | default: "Roastery Management Console" }}</h1>
     </div>
     <div class="atelier-header-actions">
       <button type="button" id="atelier-refresh-btn" class="atelier-btn-action atelier-btn-outline" title="Refresh live Google Sheets data">&#8635; Refresh</button>
@@ -25,7 +21,7 @@
     <form id="atelier-gate-form">
       <input type="password" id="atelier-passcode-input" class="order-admin-input atelier-gate-input" placeholder="Enter owner passcode..." required autofocus>
       <button type="submit" class="atelier-btn-action atelier-gate-btn">Unlock Console</button>
-      <div id="atelier-gate-error" style="display: none; color: #b91c1c; font-size: 0.85rem; font-weight: 700; margin-top: 0.85rem;"></div>
+      <div id="atelier-gate-error" style="display: none; color: var(--ywr-sale, #a63a2b); font-size: 0.85rem; font-weight: 500; margin-top: 0.85rem;"></div>
     </form>
   </div>
 

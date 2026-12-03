@@ -87,7 +87,7 @@
       if (appliedDiscount && roastSubtotal > 0) {
         if (appliedDiscount.type === 'percent') {
           discountValue = Math.round(roastSubtotal * (appliedDiscount.value / 100) * 100) / 100;
-        } else if (appliedDiscount.type === 'flat') {
+        } else if (appliedDiscount.type === 'flat' || appliedDiscount.type === 'fixed') {
           discountValue = Math.min(roastSubtotal, appliedDiscount.value);
         }
       }
@@ -364,12 +364,6 @@
           thumb.appendChild(ph);
         }
 
-        if (!item.isSubscription) {
-          var badge = document.createElement('span');
-          badge.className = 'order-cart-card-badge';
-          badge.textContent = item.qty;
-          thumb.appendChild(badge);
-        }
         card.appendChild(thumb);
 
         // Info
@@ -378,7 +372,7 @@
 
         var title = document.createElement('div');
         title.className = 'order-cart-card-title';
-        title.textContent = item.data.label;
+        title.textContent = (item.qty > 1 ? item.qty + ' × ' : '') + item.data.label;
         info.appendChild(title);
 
         var meta = document.createElement('div');
@@ -481,7 +475,10 @@
 
         var totalRow = document.createElement('div');
         totalRow.className = 'order-cart-summary-row order-cart-summary-row--total';
-        totalRow.innerHTML = '<span class="order-cart-total-label">Total</span><span class="order-cart-total-value">$' + grandTotal.toFixed(2) + '</span>';
+        var totalHtml = discountValue > 0
+          ? '<s>$' + subtotal.toFixed(2) + '</s> <strong class="order-cart-total-sale">$' + grandTotal.toFixed(2) + '</strong>'
+          : '$' + grandTotal.toFixed(2);
+        totalRow.innerHTML = '<span class="order-cart-total-label">Total</span><span class="order-cart-total-value">' + totalHtml + '</span>';
         totalsWrap.appendChild(totalRow);
 
         totalsEl.appendChild(totalsWrap);

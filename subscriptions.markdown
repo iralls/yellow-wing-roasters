@@ -1,60 +1,8 @@
 ---
-layout: default
+layout: collection
 title: Subscriptions
+kicker: "Every Four Weeks · Pause or Cancel Anytime"
+collection: subscriptions
+price_suffix: "/mo"
 permalink: /subscriptions/
-subtitle: >-
-  Roasted to order and delivered every four weeks.<br>
-  Pause, resume, or cancel anytime.
 ---
-
-<div class="menu-listing-wrap">
-  <!-- ── Header ── -->
-  <header class="menu-header">
-    <h1 class="menu-title">Subscriptions</h1>
-    {% if page.subtitle %}
-      <p class="menu-subtitle">{{ page.subtitle }}</p>
-    {% endif %}
-  </header>
-
-  <!-- ── 1. Curated Roaster's Choice Clubs ── -->
-  {% assign default_bag_size = site.data.bag_sizes | where: "default", true | map: "id" | first %}
-  {% assign all_subs = site.subscriptions | sort: "order" %}
-  <section class="menu-section">
-    <h2 class="menu-section-title">Curated Roaster's Choice Clubs</h2>
-
-    {% for sub in all_subs %}
-      {% if sub.order <= 3 %}
-        {% capture sub_price %}${{ sub.price[default_bag_size] }} / mo{% endcapture %}
-        {% capture sub_meta %}{{ sub.sizes[0] }} {{ sub.frequencies[0] }}{% endcapture %}
-        {% include menu-listing-item.html url=sub.url title=sub.title price=sub_price notes=sub.subtitle meta=sub_meta %}
-      {% endif %}
-    {% endfor %}
-  </section>
-
-  <!-- ── 2. The Roastery Lab & Test Batches ── -->
-  <section class="menu-section">
-    <h2 class="menu-section-title">The Roastery Lab &amp; Experimental Tiers</h2>
-
-    {% for sub in all_subs %}
-      {% if sub.order > 3 %}
-        {% capture sub_price %}${{ sub.price[default_bag_size] }} / mo{% endcapture %}
-        {% capture sub_meta %}{{ sub.sizes[0] }} {{ sub.frequencies[0] }}{% endcapture %}
-        {% include menu-listing-item.html url=sub.url title=sub.title price=sub_price notes=sub.subtitle meta=sub_meta %}
-      {% endif %}
-    {% endfor %}
-  </section>
-
-  <!-- ── 3. Individual Roast Subscriptions ── -->
-  <section class="menu-section">
-    <h2 class="menu-section-title">All Catalog Roasts &bull; Individual Subscriptions</h2>
-
-    {% include menu-listing-item.html url="/shop/" title="Signature Blends &amp; Single Origins" price="Subscribe on Page" notes="Have a favorite house roast? Every coffee in our regular lineup can be ordered as a recurring subscription directly from its individual roast page." meta="View Coffee Catalog &rarr;" %}
-  </section>
-
-  <!-- ── 4. Subscriber Services & Management ── -->
-  <section class="menu-section">
-    <h2 class="menu-section-title">Membership Services &amp; Account</h2>
-
-    {% include menu-listing-item.html url="/subscriptions/manage/" title="Manage Existing Subscription" price="Self-Service" notes="Secure magic link lookup to pause, resume, change grind, or cancel anytime" meta="Member Portal" %}
-  </section>
-</div>

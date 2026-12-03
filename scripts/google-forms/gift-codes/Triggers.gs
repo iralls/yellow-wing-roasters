@@ -11,7 +11,7 @@ function handleFormSubmit(e) {
   }
 
   var rawAmount = getFieldByPattern(e.namedValues, /gift\s*code\s*amount|gift\s*card\s*amount|gift\s*card\s*value|amount/i);
-  var rawCode = getFieldByPattern(e.namedValues, /gift\s*code|gift\s*card\s*code|code/i);
+  var rawCode = getFieldByPattern(e.namedValues, /^(?!.*(?:amount|value)).*(?:gift\s*code|gift\s*card\s*code|code)/i);
 
   if (!rawCode) {
     throw new Error("handleFormSubmit: Gift Code is missing from form submission namedValues: " + JSON.stringify(e.namedValues));

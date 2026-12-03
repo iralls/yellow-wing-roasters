@@ -44,11 +44,10 @@ migrating_soon:
 mid_molt:
   badge: "Mid-Molt"
   orderable: true
-  subscribable: false
+  subscribable: true
   dim_card: false
   banner_text: "We're currently dialing in this blend! Ordering is open as we refine each batch, though component origins and composition may be in flux."
   overlay_text: "Dialing in this profile with each batch"
-  sub_footnote: "Subscriptions unavailable while this roast profile is mid-molt."
 
 low_stock:
   badge: "Final Peckings"

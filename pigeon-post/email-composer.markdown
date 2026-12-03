@@ -28,6 +28,15 @@ custom_css: email-composer.css
         <button type="button" role="radio" aria-checked="false" class="pp-mode-btn" data-mode="welcome">
           Welcome
         </button>
+        <button type="button" role="radio" aria-checked="false" class="pp-mode-btn" data-mode="holiday_gifts">
+          Holiday Gifts
+        </button>
+        <button type="button" role="radio" aria-checked="false" class="pp-mode-btn" data-mode="holiday_promo">
+          Holiday Promo
+        </button>
+        <button type="button" role="radio" aria-checked="false" class="pp-mode-btn" data-mode="happy_holidays">
+          Happy Holidays
+        </button>
       </div>
     </div>
 
@@ -91,8 +100,9 @@ custom_css: email-composer.css
 <script src="{{ '/js/pigeon-post-email.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
+    {% assign email_site_url = site.production_url | default: "https://www.yellowwingroasters.com" %}
     initPigeonPostEmailComposer({
-    siteUrl: {{ site.url | jsonify }},
+    siteUrl: {{ email_site_url | jsonify }},
     siteTitle: {{ site.title | jsonify }},
     roasterEmail: {{ site.email | jsonify }},
     statuses: {{ site.data.statuses | jsonify }},
@@ -120,8 +130,8 @@ custom_css: email-composer.css
           brewingMethod: {{ r.brewing_method | jsonify }},
           certification: {{ r.certification | jsonify }},
           mascotName: {{ mascot_name | jsonify }},
-          mascotUrl: {{ site.url | append: '/images/' | append: r.mascot_file | jsonify }},
-          roastUrl: {{ site.url | append: r.url | jsonify }},
+          mascotUrl: {{ email_site_url | append: '/images/' | append: r.mascot_file | jsonify }},
+          roastUrl: {{ email_site_url | append: r.url | jsonify }},
           description: {{ r.description | strip | jsonify }}
         }{% unless forloop.last %},{% endunless %}
       {% endfor %}
@@ -136,8 +146,8 @@ custom_css: email-composer.css
           category: {{ c.category | jsonify }},
           overlayNotes: {{ c.overlay_notes | capitalize | jsonify }},
           intro: {{ c.intro | strip | jsonify }},
-          mascotUrl: {{ site.url | append: '/images/' | append: c.mascot_file | jsonify }},
-          customUrl: {{ site.url | append: c.url | jsonify }}
+          mascotUrl: {{ email_site_url | append: '/images/' | append: c.mascot_file | jsonify }},
+          customUrl: {{ email_site_url | append: c.url | jsonify }}
         }{% unless forloop.last %},{% endunless %}
       {% endfor %}
     }

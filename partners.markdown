@@ -1,5 +1,5 @@
 ---
-layout: menu-item
+layout: info
 title: Partner Roasts
 slug: partners
 descriptor: Community & Collaborations
