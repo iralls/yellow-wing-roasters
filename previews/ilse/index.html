@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Ilse Coffee Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --surface2: #faf4e8;
+      --ink: #262b2c;
+      --muted: #646464;
+      --rule: #d1d1d1;
+      --accent: #eb6e31;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+    @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap');
+    .il-announce { background: #faf4e8; color: #262b2c; text-align: center; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.55rem 1rem; border-bottom: 1px solid #ece2cc; }
+    .il-hero {
+      background: #faf4e8;
+      border-bottom: 1px solid #ece2cc;
+      padding: clamp(3rem, 7vw, 5.5rem) clamp(20px, 4vw, 56px);
+    }
+    .il-hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 860px) { .il-hero-inner { grid-template-columns: 1.15fr 0.85fr; } }
+    .il-hero h1 {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.5rem, 5vw, 4.25rem);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: #262b2c;
+      margin: 0 0 1.1rem;
+    }
+    .il-hero p { color: #646464; font-size: 1.05rem; line-height: 1.65; max-width: 44ch; margin: 0 0 1.85rem; }
+    .il-hero-art {
+      background: #ece2cc;
+      aspect-ratio: 4 / 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+    }
+    .il-hero-art img { max-height: 320px; object-fit: contain; }
+    .il-wrap { max-width: 1320px; margin: 0 auto; padding: clamp(3.5rem, 6vw, 5.5rem) clamp(20px, 4vw, 56px); }
+    .il-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #d1d1d1; padding-bottom: 0.85rem; margin-bottom: 2rem; }
+    .il-head h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 3vw, 2.25rem); margin: 0; color: #262b2c; }
+    .il-head a { color: #a64110; font-size: 0.85rem; font-weight: 600; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; }
+    .il-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    @media (max-width: 767px) { .il-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+    .il-card { text-decoration: none; color: inherit; display: flex; flex-direction: column; text-align: center; }
+    .il-card__media { background: #f7f7f7; aspect-ratio: 2 / 3; display: flex; align-items: center; justify-content: center; padding: 1.75rem; margin-bottom: 0.9rem; overflow: hidden; }
+    .il-card__media img { max-height: 75%; object-fit: contain; transition: transform 0.25s ease; }
+    .il-card:hover .il-card__media img { transform: scale(1.04); }
+    .il-card__top { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; margin-bottom: 0.25rem; }
+    .il-card__top h3 { font-family: var(--font-display); font-size: 1.12rem; font-weight: 400; color: #262b2c; margin: 0; }
+    .il-card__price { font-size: 0.92rem; font-weight: 500; color: #262b2c; white-space: nowrap; order: 3; margin-top: 0.2rem; }
+    .il-card__price s { color: #8a8a8a; font-weight: 400; margin-right: 0.25rem; }
+    .il-card__price strong { color: #bf3333; font-weight: 600; }
+    .il-card__notes { font-size: 0.86rem; color: #646464; font-style: italic; margin: 0 0 0.25rem; line-height: 1.45; }
+    .il-card__meta { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #a64110; font-weight: 600; }
+    .il-sub-band { background: #faf4e8; border-top: 1px solid #ece2cc; padding: clamp(3rem, 6vw, 4.5rem) clamp(20px, 4vw, 56px); }
+    .il-sub-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; }
+    .il-approach { padding: clamp(3.5rem, 7vw, 5.5rem) 24px; text-align: center; border-bottom: 1px solid #ece2cc; }
+    .il-approach p { color: #646464; max-width: 56ch; margin: 0 auto 1.5rem; line-height: 1.8; font-size: 1.04rem; }
+    .il-spot { display: grid; grid-template-columns: 1fr; border-top: 1px solid #d1d1d1; }
+    @media (min-width: 820px) { .il-spot { grid-template-columns: 1fr 1fr; min-height: 50vh; } }
+    .il-spot__media { background: #f7f7f7; display: flex; align-items: center; justify-content: center; padding: 3rem; }
+    .il-spot__media img { max-height: 320px; object-fit: contain; }
+    .il-spot__copy { padding: clamp(3rem, 6vw, 5rem) clamp(24px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/ilse/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/ilse/" class="is-active">Home</a>
+          <a href="/previews/ilse/shop/">Shop</a>
+          <a href="/previews/ilse/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+    <div class="il-announce">Freshly roasted in small batches &middot; Free local delivery</div>
+    <main>
+      <section class="il-hero">
+        <div class="il-hero-inner">
+          <div>
+            <p class="yw-kicker" style="color:#a64110;">Yellow Wing Roasters</p>
+            <h1>Every cup can take you somewhere beautiful.</h1>
+            <p>Small-batch single origins and signature blends, roasted fresh to order and delivered locally for free.</p>
+            <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+              <a href="/previews/ilse/shop/" class="yw-btn" style="background:#262b2c; border-color:#262b2c;">Shop All Coffees</a>
+              <a href="/previews/ilse/subscriptions/" class="yw-btn yw-btn--ghost" style="border-color:#262b2c; color:#262b2c;">Subscriptions</a>
+            </div>
+          </div>
+          <div class="il-hero-art">
+            <img src="/images/audubon-feather-transparent.png" alt="Yellow Wing Roasters Feather">
+          </div>
+        </div>
+      </section>
+
+      <section class="il-approach">
+        <p class="yw-kicker" style="color:#a64110;">Our Approach</p>
+        <p>We strive to tell the story of every lot we roast with depth, transparency, and clarity &mdash; roasted to order in small batches with free local delivery.</p>
+        <a href="/about/" style="color:#262b2c; font-weight:600; text-decoration:underline; text-underline-offset:4px; font-size:0.86rem; text-transform:uppercase; letter-spacing:0.08em;">About Us</a>
+      </section>
+
+      <section class="il-wrap">
+        <div class="il-head">
+          <h2>Featured Coffees</h2>
+          <a href="/previews/ilse/shop/">View All &rarr;</a>
+        </div>
+        <div class="il-grid">
+          
+        <a href="/previews/ilse/roasts/early-bird/" class="il-card">
+          <div class="il-card__media">
+            <img src="/images/american-robin-transparent.png" alt="Early Bird" loading="lazy">
+          </div>
+          <div class="il-card__top">
+            <h3>Early Bird</h3>
+            <span class="il-card__price"><s>$12</s> <strong>$10</strong></span>
+          </div>
+          <p class="il-card__notes">milk chocolate, caramel, smooth body</p>
+          <span class="il-card__meta">Medium-Light Roast</span>
+        </a>
+        <a href="/previews/ilse/roasts/feather-soot/" class="il-card">
+          <div class="il-card__media">
+            <img src="/images/audubon-canary-transparent.png" alt="Feather Soot" loading="lazy">
+          </div>
+          <div class="il-card__top">
+            <h3>Feather Soot</h3>
+            <span class="il-card__price">$12</span>
+          </div>
+          <p class="il-card__notes">creamy, sweet milk chocolate</p>
+          <span class="il-card__meta">Dark Roast</span>
+        </a>
+        <a href="/previews/ilse/roasts/chimney-sweep/" class="il-card">
+          <div class="il-card__media">
+            <img src="/images/audubon-chimney-swift-2-transparent.png" alt="Chimney Sweep" loading="lazy">
+          </div>
+          <div class="il-card__top">
+            <h3>Chimney Sweep</h3>
+            <span class="il-card__price">$12</span>
+          </div>
+          <p class="il-card__notes">dark chocolate, stone fruit, brown sugar</p>
+          <span class="il-card__meta">Medium Roast</span>
+        </a>
+        <a href="/previews/ilse/roasts/lil-sipper/" class="il-card">
+          <div class="il-card__media">
+            <img src="/images/audubon-hummingbird-transparent.png" alt="Lil&#x27; Sipper" loading="lazy">
+          </div>
+          <div class="il-card__top">
+            <h3>Lil&#x27; Sipper</h3>
+            <span class="il-card__price"><s>$12</s> <strong>$10</strong></span>
+          </div>
+          <p class="il-card__notes">peach, brown sugar</p>
+          <span class="il-card__meta">Light Roast</span>
+        </a>
+        </div>
+      </section>
+
+      <section class="il-spot">
+        <div class="il-spot__media">
+          <img src="/images/common-grackle-transparent.png" alt="Ethiopia Yirgacheffe">
+        </div>
+        <div class="il-spot__copy">
+          <p class="yw-kicker" style="color:#a64110;">Spotlight</p>
+          <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(1.8rem,3.2vw,2.6rem); margin:0 0 0.85rem; color:#262b2c;">Ethiopia Yirgacheffe</h2>
+          <p style="color:#646464; line-height:1.7; max-width:44ch; margin:0 0 1.75rem;">A light, crisp, and easy-drinking cup with a floral jasmine aroma, bright lemon notes, and a smooth finish with a hint of cocoa and warm spice.</p>
+          <a href="/previews/ilse/roasts/ethiopia-yirgacheffe/" class="yw-btn" style="background:#262b2c; border-color:#262b2c;">Shop Ethiopia Yirgacheffe</a>
+        </div>
+      </section>
+
+      <section class="il-sub-band">
+        <div class="il-sub-inner">
+          <div>
+            <p class="yw-kicker" style="color:#a64110;">Every Four Weeks</p>
+            <h2 style="font-family:var(--font-display); font-weight:400; font-size:clamp(1.75rem,3vw,2.5rem); margin:0 0 0.5rem; color:#262b2c;">Curated Coffee Subscriptions</h2>
+            <p style="margin:0; color:#646464; max-width:52ch;">Roasted to order and delivered every four weeks. Pause, resume, or cancel anytime.</p>
+          </div>
+          <a href="/previews/ilse/subscriptions/" class="yw-btn" style="background:#eb6e31; border-color:#eb6e31; color:#ffffff;">Explore Subscriptions</a>
+        </div>
+      </section>
+    </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Ilse Coffee Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/ilse/">Homepage</a>
+          <a href="/previews/ilse/shop/">Shop Coffees</a>
+          <a href="/previews/ilse/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/ilse/roasts/early-bird/">Early Bird</a><a href="/previews/ilse/roasts/feather-soot/">Feather Soot</a><a href="/previews/ilse/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/ilse/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/ilse/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+</body>
+</html>

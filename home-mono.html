@@ -1,0 +1,318 @@
+---
+layout: null
+title: Yellow Wing Roasters — Neo-Brutalist Mono Ledger Preview
+permalink: /home-mono/
+---
+{%- assign default_bag_size = site.data.bag_sizes | where: "default", true | map: "id" | first -%}
+{%- assign active_roasts = site.roasts | where_exp: "item", "item.status != 'flown_south'" | where_exp: "item", "item.status != 'archived'" | sort: "order" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon.png' | relative_url }}">
+  <style>
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('{{ "/fonts/figtree-latin.woff2" | relative_url }}') format('woff2');
+    }
+
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #6b6b6b;
+      --line: #111111;
+      --soft: #f5f5f3;
+      --sans: 'Figtree', -apple-system, sans-serif;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .mn-page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem clamp(16px, 4vw, 48px) 4rem;
+    }
+
+    /* ── Top Bar ── */
+    .mn-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--line);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .mn-logo {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .mn-nav {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .mn-nav a:hover { text-decoration: underline; }
+
+    /* ── Title Strip ── */
+    .mn-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: end;
+    }
+
+    @media (min-width: 760px) {
+      .mn-hero { grid-template-columns: 1.4fr 0.6fr; }
+    }
+
+    .mn-hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .mn-hero p {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ── Controls Bar (Filter + Bag Size) ── */
+    .mn-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--line);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .mn-tabs {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .mn-pill {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .mn-pill[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* ── Ledger Table ── */
+    .mn-ledger {
+      width: 100%;
+    }
+
+    .mn-row {
+      display: grid;
+      grid-template-columns: 56px 1.6fr 1.6fr auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem 0.5rem;
+      border-bottom: 1px solid #d9d9d5;
+      transition: background 0.12s ease;
+    }
+
+    .mn-row:hover {
+      background: var(--soft);
+    }
+
+    .mn-row[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 680px) {
+      .mn-row {
+        grid-template-columns: 48px 1fr auto;
+      }
+      .mn-row__notes {
+        display: none;
+      }
+    }
+
+    .mn-thumb {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .mn-row__title {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .mn-row__cat {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .mn-row__notes {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .mn-row__price {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .mn-foot {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="mn-page">
+    <header class="mn-bar">
+      <a href="{{ '/' | relative_url }}" class="mn-logo">YWR // GUILFORD.CT</a>
+      <nav class="mn-nav" aria-label="Primary Navigation">
+        <a href="{{ '/shop/' | relative_url }}">Shop</a>
+        <a href="{{ '/subscriptions/' | relative_url }}">Subscriptions</a>
+        <a href="{{ '/flights/peck-your-own/' | relative_url }}">Flights</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/cart/' | relative_url }}">Cart</a>
+      </nav>
+    </header>
+
+    <section class="mn-hero">
+      <h1>{{ site.slogan }}</h1>
+      <p>
+        ROASTED TO ORDER.<br>
+        LOCAL HAND DELIVERY: {{ site.local_delivery_towns | join: ", " | upcase }}.
+      </p>
+    </section>
+
+    <div class="mn-controls">
+      <div class="mn-tabs" role="group" aria-label="Filter by category">
+        <button type="button" class="mn-pill" data-cat="all" aria-pressed="true">All ({{ active_roasts | size }})</button>
+        <button type="button" class="mn-pill" data-cat="single origin" aria-pressed="false">Single Origin</button>
+        <button type="button" class="mn-pill" data-cat="blend" aria-pressed="false">Blend</button>
+        <button type="button" class="mn-pill" data-cat="seasonal" aria-pressed="false">Seasonal</button>
+      </div>
+
+      <div class="mn-tabs" role="group" aria-label="Bag size">
+        {% for size in site.data.bag_sizes %}
+          <button
+            type="button"
+            class="mn-pill"
+            data-size="{{ size.id }}"
+            aria-pressed="{% if size.id == default_bag_size %}true{% else %}false{% endif %}">
+            {{ size.label }}
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <section class="mn-ledger" id="monoLedger">
+      {% for roast in active_roasts %}
+        <a
+          href="{{ roast.url | relative_url }}"
+          class="mn-row"
+          data-category="{{ roast.category | downcase }}"
+          {% for size in site.data.bag_sizes %}
+            data-price-{{ size.id }}="{{ roast.price[size.id] }}"
+          {% endfor %}>
+          <img class="mn-thumb" src="{{ '/images/' | append: roast.mascot_file | relative_url }}" alt="{{ roast.title }}" loading="lazy" decoding="async">
+          <div>
+            <div class="mn-row__title">{{ roast.title }}</div>
+            <div class="mn-row__cat">{{ roast.category }} &middot; L{{ roast.roast_level }}</div>
+          </div>
+          <div class="mn-row__notes">{{ roast.tasting_notes }}</div>
+          <div class="mn-row__price" data-price-display>${{ roast.price[default_bag_size] }}</div>
+        </a>
+      {% endfor %}
+    </section>
+
+    <footer class="mn-foot">
+      <span>YELLOW WING ROASTERS &middot; {{ site.email | upcase }}</span>
+      <span><a href="{{ '/shop/' | relative_url }}">FULL STOREFRONT &rarr;</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const rows = Array.from(document.querySelectorAll('#monoLedger .mn-row'));
+      const catButtons = Array.from(document.querySelectorAll('[data-cat]'));
+      const sizeButtons = Array.from(document.querySelectorAll('[data-size]'));
+
+      catButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.cat;
+          catButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          rows.forEach((row) => {
+            row.hidden = cat !== 'all' && row.dataset.category !== cat;
+          });
+        });
+      });
+
+      sizeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const size = btn.dataset.size;
+          sizeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          rows.forEach((row) => {
+            const price = row.getAttribute('data-price-' + size);
+            row.querySelector('[data-price-display]').textContent = '$' + price;
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

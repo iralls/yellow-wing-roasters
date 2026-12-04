@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Home v5 Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #fcfbfa;
+      --surface: #f6f3ef;
+      --surface2: #ede7de;
+      --ink: #2c1e14;
+      --muted: #6e5e54;
+      --rule: rgba(44, 30, 20, 0.14);
+      --accent: #9c6d12;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+        .sm-shop-head { padding: 3.5rem 0 2rem; border-bottom: 1px solid var(--rule); }
+        .sm-shop-head h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 4.5vw, 3.4rem); font-weight: 500; margin: 0; }
+        .sm-shop-row { display: grid; grid-template-columns: 96px 1fr auto; gap: 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+        .sm-shop-row:hover h2 { text-decoration: underline; }
+        .sm-shop-img { background: var(--surface); aspect-ratio: 1 / 1; display:flex; align-items:center; justify-content:center; padding:0.75rem; }
+        .sm-shop-img img { max-height: 72px; object-fit: contain; }
+        
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/home-v5/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/home-v5/">Home</a>
+          <a href="/previews/home-v5/shop/" class="is-active">Shop</a>
+          <a href="/previews/home-v5/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+        <main class="yw-wrap">
+          <header class="sm-shop-head">
+            <p class="yw-kicker">Roasted to Order · 12oz Starting Prices</p>
+            <h1>Shop Coffees</h1>
+          </header>
+          <section>
+            <a href="/previews/home-v5/roasts/early-bird/" class="sm-shop-row">
+              <div class="sm-shop-img"><img src="/images/american-robin-transparent.png" alt="Early Bird" loading="lazy"></div>
+              <div>
+                <div class="yw-kicker" style="margin-bottom:0.2rem;">Blend &middot; Medium-Light Roast</div>
+                <h2 style="font-family:var(--font-display); font-size:1.35rem; font-weight:500; margin:0 0 0.25rem;">Early Bird</h2>
+                <p style="margin:0; color:var(--muted); font-size:0.92rem;">milk chocolate, caramel, smooth body</p>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:0.95rem;"><s>$12</s> <strong>$10</strong></div>
+            </a>
+            <a href="/previews/home-v5/roasts/feather-soot/" class="sm-shop-row">
+              <div class="sm-shop-img"><img src="/images/audubon-canary-transparent.png" alt="Feather Soot" loading="lazy"></div>
+              <div>
+                <div class="yw-kicker" style="margin-bottom:0.2rem;">Blend &middot; Dark Roast</div>
+                <h2 style="font-family:var(--font-display); font-size:1.35rem; font-weight:500; margin:0 0 0.25rem;">Feather Soot</h2>
+                <p style="margin:0; color:var(--muted); font-size:0.92rem;">creamy, sweet milk chocolate</p>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:0.95rem;">$12</div>
+            </a>
+            <a href="/previews/home-v5/roasts/chimney-sweep/" class="sm-shop-row">
+              <div class="sm-shop-img"><img src="/images/audubon-chimney-swift-2-transparent.png" alt="Chimney Sweep" loading="lazy"></div>
+              <div>
+                <div class="yw-kicker" style="margin-bottom:0.2rem;">Blend &middot; Medium Roast</div>
+                <h2 style="font-family:var(--font-display); font-size:1.35rem; font-weight:500; margin:0 0 0.25rem;">Chimney Sweep</h2>
+                <p style="margin:0; color:var(--muted); font-size:0.92rem;">dark chocolate, stone fruit, brown sugar</p>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:0.95rem;">$12</div>
+            </a>
+            <a href="/previews/home-v5/roasts/lil-sipper/" class="sm-shop-row">
+              <div class="sm-shop-img"><img src="/images/audubon-hummingbird-transparent.png" alt="Lil&#x27; Sipper" loading="lazy"></div>
+              <div>
+                <div class="yw-kicker" style="margin-bottom:0.2rem;">Blend &middot; Light Roast</div>
+                <h2 style="font-family:var(--font-display); font-size:1.35rem; font-weight:500; margin:0 0 0.25rem;">Lil&#x27; Sipper</h2>
+                <p style="margin:0; color:var(--muted); font-size:0.92rem;">peach, brown sugar</p>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:0.95rem;"><s>$12</s> <strong>$10</strong></div>
+            </a>
+            <a href="/previews/home-v5/roasts/brazil-faz-santa-ines/" class="sm-shop-row">
+              <div class="sm-shop-img"><img src="/images/black-capped-chickadee-transparent.png" alt="Brazil Faz Santa Ines" loading="lazy"></div>
+              <div>
+                <div class="yw-kicker" style="margin-bottom:0.2rem;">Single Origin &middot; Medium Roast</div>
+                <h2 style="font-family:var(--font-display); font-size:1.35rem; font-weight:500; margin:0 0 0.25rem;">Brazil Faz Santa Ines</h2>
+                <p style="margin:0; color:var(--muted); font-size:0.92rem;">dark berry, cocoa, sweet finish</p>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:0.95rem;">$12</div>
+            </a>
+            <a href="/previews/home-v5/roasts/colombia-supremo/" class="sm-shop-row">
+              <div class="sm-shop-img"><img src="/images/audubon-bluebird-transparent.png" alt="Colombia Supremo" loading="lazy"></div>
+              <div>
+                <div class="yw-kicker" style="margin-bottom:0.2rem;">Single Origin &middot; Medium-Light Roast</div>
+                <h2 style="font-family:var(--font-display); font-size:1.35rem; font-weight:500; margin:0 0 0.25rem;">Colombia Supremo</h2>
+                <p style="margin:0; color:var(--muted); font-size:0.92rem;">cocoa, peach, apricot, sweet finish</p>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:0.95rem;">$12</div>
+            </a>
+            <a href="/previews/home-v5/roasts/guatemala-antigua/" class="sm-shop-row">
+              <div class="sm-shop-img"><img src="/images/audubon-osprey-transparent.png" alt="Guatemala Antigua" loading="lazy"></div>
+              <div>
+                <div class="yw-kicker" style="margin-bottom:0.2rem;">Single Origin &middot; Medium Roast</div>
+                <h2 style="font-family:var(--font-display); font-size:1.35rem; font-weight:500; margin:0 0 0.25rem;">Guatemala Antigua</h2>
+                <p style="margin:0; color:var(--muted); font-size:0.92rem;">dark chocolate, toasted nut, caramel</p>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:0.95rem;">$12</div>
+            </a>
+            <a href="/previews/home-v5/roasts/sumatra-mandheling/" class="sm-shop-row">
+              <div class="sm-shop-img"><img src="/images/audubon-grey-catbird-transparent.png" alt="Sumatra Mandheling Fair Trade Organic" loading="lazy"></div>
+              <div>
+                <div class="yw-kicker" style="margin-bottom:0.2rem;">Single Origin &middot; Dark Roast</div>
+                <h2 style="font-family:var(--font-display); font-size:1.35rem; font-weight:500; margin:0 0 0.25rem;">Sumatra Mandheling Fair Trade Organic</h2>
+                <p style="margin:0; color:var(--muted); font-size:0.92rem;">earthy, smoky, hazelnut, cedar</p>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:0.95rem;">$12</div>
+            </a>
+            <a href="/previews/home-v5/roasts/peru-fair-trade-organic/" class="sm-shop-row">
+              <div class="sm-shop-img"><img src="/images/audubon-killdeer-transparent.png" alt="Peru Fair Trade Organic" loading="lazy"></div>
+              <div>
+                <div class="yw-kicker" style="margin-bottom:0.2rem;">Single Origin &middot; Medium Roast</div>
+                <h2 style="font-family:var(--font-display); font-size:1.35rem; font-weight:500; margin:0 0 0.25rem;">Peru Fair Trade Organic</h2>
+                <p style="margin:0; color:var(--muted); font-size:0.92rem;">dark chocolate, red apple, berry</p>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:0.95rem;">$12</div>
+            </a>
+            <a href="/previews/home-v5/roasts/ethiopia-yirgacheffe/" class="sm-shop-row">
+              <div class="sm-shop-img"><img src="/images/common-grackle-transparent.png" alt="Ethiopia Yirgacheffe" loading="lazy"></div>
+              <div>
+                <div class="yw-kicker" style="margin-bottom:0.2rem;">Single Origin &middot; Light Roast</div>
+                <h2 style="font-family:var(--font-display); font-size:1.35rem; font-weight:500; margin:0 0 0.25rem;">Ethiopia Yirgacheffe</h2>
+                <p style="margin:0; color:var(--muted); font-size:0.92rem;">jasmine, lemon, light cocoa, warm spice</p>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:0.95rem;">$12</div>
+            </a></section>
+        </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Home v5 Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/home-v5/">Homepage</a>
+          <a href="/previews/home-v5/shop/">Shop Coffees</a>
+          <a href="/previews/home-v5/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/home-v5/roasts/early-bird/">Early Bird</a><a href="/previews/home-v5/roasts/feather-soot/">Feather Soot</a><a href="/previews/home-v5/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/home-v5/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/home-v5/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+</body>
+</html>

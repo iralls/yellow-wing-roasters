@@ -1,0 +1,438 @@
+---
+layout: null
+title: Yellow Wing Roasters — Sey Stark Gallery Preview
+permalink: /home-sey-minimal/
+---
+{%- assign default_bag_size = site.data.bag_sizes | where: "default", true | map: "id" | first -%}
+{%- assign active_roasts = site.roasts | where_exp: "item", "item.status != 'flown_south'" | where_exp: "item", "item.status != 'archived'" | sort: "order" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon.png' | relative_url }}">
+  <style>
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('{{ "/fonts/figtree-latin.woff2" | relative_url }}') format('woff2');
+    }
+
+    :root {
+      --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --bg: #ffffff;
+      --ink: #141210;
+      --muted: #6b655e;
+      --line: #e5e2dc;
+      --surface: #faf8f5;
+      --accent: #9c6d12;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ── Header ── */
+    .sm-header {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sm-header__inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 5vw, 80px);
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sm-brand {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .sm-nav {
+      display: flex;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .sm-nav a {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .sm-nav a:hover {
+      color: var(--accent);
+    }
+
+    /* ── Container ── */
+    .sm-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 5vw, 80px);
+    }
+
+    .sm-kicker {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 1rem;
+    }
+
+    .sm-btn {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.9rem 1.9rem;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sm-btn:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* ── 1. Ruled 50/50 Hero ── */
+    .sm-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (min-width: 960px) {
+      .sm-hero {
+        grid-template-columns: 1fr 1.15fr;
+      }
+    }
+
+    .sm-hero__left {
+      padding: clamp(3rem, 6vw, 5.5rem) clamp(0px, 2vw, 3rem) clamp(3rem, 6vw, 5.5rem) 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .sm-hero__title {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.02;
+      margin: 0 0 1.5rem;
+    }
+
+    .sm-hero__desc {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 28rem;
+      margin: 0 0 2.25rem;
+    }
+
+    .sm-hero__right {
+      background: var(--surface);
+      padding: clamp(2.5rem, 5vw, 4.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 440px;
+    }
+
+    @media (min-width: 960px) {
+      .sm-hero__right {
+        border-left: 1px solid var(--line);
+      }
+    }
+
+    .sm-hero__right img {
+      max-height: 460px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* ── 2. Ruled Large-Image + Menu Index Section ── */
+    .sm-band {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (min-width: 960px) {
+      .sm-band {
+        grid-template-columns: 1.15fr 1fr;
+      }
+    }
+
+    .sm-band__media {
+      background: var(--surface);
+      padding: clamp(2.5rem, 5vw, 4.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+    }
+
+    .sm-band__media img {
+      max-height: 360px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sm-band__body {
+      padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(2.5rem, 5vw, 4.5rem) clamp(0px, 3vw, 4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (min-width: 960px) {
+      .sm-band__media {
+        border-right: 1px solid var(--line);
+      }
+
+      .sm-band--flip .sm-band__media {
+        order: 2;
+        border-right: none;
+        border-left: 1px solid var(--line);
+      }
+
+      .sm-band--flip .sm-band__body {
+        order: 1;
+        padding: clamp(2.5rem, 5vw, 4.5rem) clamp(0px, 3vw, 4rem) clamp(2.5rem, 5vw, 4.5rem) 0;
+      }
+    }
+
+    .sm-band__heading {
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      font-weight: 400;
+      margin: 0 0 1rem;
+    }
+
+    .sm-band__copy {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0 0 1.75rem;
+    }
+
+    /* ── Ruled Roast List inside Band ── */
+    .sm-list {
+      border-top: 1px solid var(--line);
+      margin-bottom: 2rem;
+    }
+
+    .sm-list__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--line);
+      text-decoration: none;
+      transition: padding-left 0.15s ease;
+    }
+
+    .sm-list__row:hover {
+      padding-left: 0.4rem;
+    }
+
+    .sm-list__name {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .sm-list__notes {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .sm-list__price {
+      font-size: 0.88rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ── Footer ── */
+    .sm-footer {
+      padding: 3rem 0 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .sm-footer p {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .sm-inline-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .sm-inline-form input[type="email"] {
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--line);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      min-width: 220px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sm-header">
+    <div class="sm-header__inner">
+      <a href="{{ '/' | relative_url }}" class="sm-brand">Yellow Wing</a>
+      <nav class="sm-nav" aria-label="Primary Navigation">
+        <a href="{{ '/shop/' | relative_url }}">Shop</a>
+        <a href="{{ '/subscriptions/' | relative_url }}">Subscriptions</a>
+        <a href="{{ '/flights/peck-your-own/' | relative_url }}">Flights</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/cart/' | relative_url }}">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sm-wrap">
+    <!-- ── 1. Ruled Hero ── -->
+    <section class="sm-hero">
+      <div class="sm-hero__left">
+        <p class="sm-kicker">Small-Batch Coffee &middot; Guilford, CT</p>
+        <h1 class="sm-hero__title">{{ site.slogan }}</h1>
+        <p class="sm-hero__desc">
+          Roasted to order on the Connecticut shoreline. Signature house blends and seasonal single origins, delivered fresh.
+        </p>
+        <a href="{{ '/shop/' | relative_url }}" class="sm-btn">Shop Coffees</a>
+      </div>
+      <div class="sm-hero__right">
+        <img src="{{ '/images/audubon-feather-transparent.png' | relative_url }}" alt="Yellow Wing Roasters Feather" fetchpriority="high" decoding="async">
+      </div>
+    </section>
+
+    <!-- ── 2. Current Menu & Large Plate ── -->
+    {% assign first_roast = active_roasts | first %}
+    <section class="sm-band">
+      <div class="sm-band__media">
+        <img src="{{ '/images/' | append: first_roast.mascot_file | relative_url }}" alt="{{ first_roast.title }}" loading="lazy" decoding="async">
+      </div>
+      <div class="sm-band__body">
+        <p class="sm-kicker">Freshly Roasted</p>
+        <h2 class="sm-band__heading">Current Offerings</h2>
+        <div class="sm-list">
+          {% for roast in active_roasts limit: 5 %}
+            <a href="{{ roast.url | relative_url }}" class="sm-list__row">
+              <div>
+                <div class="sm-list__name">{{ roast.title }}</div>
+                <div class="sm-list__notes">{{ roast.tasting_notes | capitalize }}</div>
+              </div>
+              <div class="sm-list__price">${{ roast.price[default_bag_size] }}</div>
+            </a>
+          {% endfor %}
+        </div>
+        <div>
+          <a href="{{ '/shop/' | relative_url }}" class="sm-btn">Full Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3. Subscriptions Band ── -->
+    <section class="sm-band sm-band--flip">
+      <div class="sm-band__media">
+        <img src="{{ '/images/audubon-delivery-box-transparent.png' | relative_url }}" alt="Yellow Wing Subscriptions" loading="lazy" decoding="async">
+      </div>
+      <div class="sm-band__body">
+        <p class="sm-kicker">Recurring Delivery</p>
+        <h2 class="sm-band__heading">Subscriptions</h2>
+        <p class="sm-band__copy">
+          Delivered every four weeks, roasted to order. Choose a curated Roaster&rsquo;s Choice club or your favorite daily blend.
+        </p>
+        <div>
+          <a href="{{ '/subscriptions/' | relative_url }}" class="sm-btn">Explore Subscriptions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 4. Pigeon Post & Local Delivery Band ── -->
+    <section class="sm-band">
+      <div class="sm-band__media">
+        <img src="{{ '/images/audubon-pigeon-post-transparent.png' | relative_url }}" alt="Pigeon Post" loading="lazy" decoding="async">
+      </div>
+      <div class="sm-band__body">
+        <p class="sm-kicker">Dispatches &amp; Delivery</p>
+        <h2 class="sm-band__heading">Pigeon Post</h2>
+        <p class="sm-band__copy">
+          Free local hand delivery in {{ site.local_delivery_towns | join: ", " }}. Join Pigeon Post for fresh drop announcements.
+        </p>
+        <form action="{{ site.google_forms.pigeon_post.url }}" method="POST" target="_blank" class="sm-inline-form">
+          <input type="email" name="{{ site.google_forms.pigeon_post.entries.email }}" placeholder="EMAIL ADDRESS" aria-label="Email address" required>
+          <button type="submit" class="sm-btn">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="sm-footer">
+      <p>
+        Yellow Wing Roasters &middot; Guilford, CT<br>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      </p>
+      <p>
+        <a href="{{ '/about/' | relative_url }}">About</a> &middot;
+        <a href="{{ '/partners/' | relative_url }}">Partners</a> &middot;
+        <a href="{{ '/archive/' | relative_url }}">Archive</a> &middot;
+        <a href="https://www.instagram.com/yellowwingroasters/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </p>
+    </footer>
+  </main>
+
+</body>
+</html>

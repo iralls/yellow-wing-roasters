@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscriptions — Home v7 Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #fcfbfa;
+      --surface: #f6f3ef;
+      --surface2: #ede7de;
+      --ink: #2c1e14;
+      --muted: #6e5e54;
+      --rule: rgba(44, 30, 20, 0.2);
+      --accent: #9c6d12;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+    .v7-head { background:#f0c838; color:#302010; padding:2.5rem clamp(20px,4vw,48px); border-bottom:1px solid #2c1e14; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1.5rem; }
+    .v7-head h1 { font-size:clamp(2rem,4.5vw,3.4rem); font-weight:700; margin:0; letter-spacing:-0.02em; }
+    .v7-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); border-left:1px solid #2c1e14; }
+    .v7-cell { border-right:1px solid #2c1e14; border-bottom:1px solid #2c1e14; padding:1.5rem; text-decoration:none; background:#fcfbfa; display:flex; flex-direction:column; }
+    .v7-cell:hover { background:#f6f3ef; }
+    .v7-cell__top { display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.72rem; color:var(--accent); margin-bottom:1rem; text-transform:uppercase; }
+    .v7-cell__img { height:180px; display:flex; align-items:center; justify-content:center; margin-bottom:1rem; }
+    .v7-cell__img img { max-height:160px; object-fit:contain; }
+    .v7-cell h3 { font-size:1.1rem; font-weight:600; margin:0 0 0.25rem; }
+    .v7-cell p { margin:0; font-size:0.86rem; color:var(--muted); font-family:var(--font-italic); }
+    
+  </style>
+</head>
+<body>
+  
+  
+  
+    <main>
+      <section class="v7-head">
+        <div>
+          <p class="yw-kicker" style="color:#302010;"><a href="/previews/home-v7/" style="text-decoration:none;">Yellow Wing Roasters</a> &middot; Every Four Weeks &middot; Pause or Cancel Anytime</p>
+          <h1>Subscriptions</h1>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a href="/previews/home-v7/shop/" class="yw-btn" style="background:#302010; border-color:#302010; color:#fcfbfa;">&larr; Coffee</a>
+        </div>
+      </section>
+      <section class="v7-grid">
+        <a href="/previews/home-v7/subscriptions/the-migrator/" class="v7-cell">
+          <div class="v7-cell__top"><span>SUB. 01 &middot; Curated Club</span><span>$15/mo</span></div>
+          <div class="v7-cell__img"><img src="/images/audubon-arctic-tern-transparent.png" alt="The Migrator" loading="lazy"></div>
+          <h3>The Migrator</h3>
+          <p>Rotating Single Origin &middot; 12oz · Monthly</p>
+        </a>
+        <a href="/previews/home-v7/subscriptions/wingshot-collective/" class="v7-cell">
+          <div class="v7-cell__top"><span>SUB. 02 &middot; Curated Club</span><span>$15/mo</span></div>
+          <div class="v7-cell__img"><img src="/images/audubon-crosshair-transparent.png" alt="Wingshot Collective" loading="lazy"></div>
+          <h3>Wingshot Collective</h3>
+          <p>Espresso Subscription &middot; 12oz · Monthly</p>
+        </a>
+        <a href="/previews/home-v7/subscriptions/fledglings/" class="v7-cell">
+          <div class="v7-cell__top"><span>SUB. 03 &middot; Curated Club</span><span>$15/mo</span></div>
+          <div class="v7-cell__img"><img src="/images/audubon-chicks-transparent.png" alt="Fledglings" loading="lazy"></div>
+          <h3>Fledglings</h3>
+          <p>Coffee 101 &middot; 12oz · Monthly</p>
+        </a>
+        <a href="/previews/home-v7/subscriptions/murmurations/" class="v7-cell">
+          <div class="v7-cell__top"><span>SUB. 04 &middot; Roastery Lab</span><span>$8/mo</span></div>
+          <div class="v7-cell__img"><img src="/images/flock-transparent.png" alt="Murmurations" loading="lazy"></div>
+          <h3>Murmurations</h3>
+          <p>Leftover Beans &middot; 12oz · Monthly</p>
+        </a>
+        <a href="/previews/home-v7/subscriptions/runts-rations/" class="v7-cell">
+          <div class="v7-cell__top"><span>SUB. 05 &middot; Roastery Lab</span><span>$5/mo</span></div>
+          <div class="v7-cell__img"><img src="/images/audubon-runt-transparent.png" alt="Runt&#x27;s Rations" loading="lazy"></div>
+          <h3>Runt&#x27;s Rations</h3>
+          <p>Test Beans &middot; 12oz · Monthly</p>
+        </a>
+        <a href="/previews/home-v7/subscriptions/rubber-duck-club/" class="v7-cell">
+          <div class="v7-cell__top"><span>SUB. 06 &middot; Roastery Lab</span><span>$10/mo</span></div>
+          <div class="v7-cell__img"><img src="/images/audubon-rubber-duck-transparent.png" alt="Rubber Duck Club" loading="lazy"></div>
+          <h3>Rubber Duck Club</h3>
+          <p>The Debugging Roast &middot; 12oz · Monthly</p>
+        </a></section>
+    </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Home v7 Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/home-v7/">Homepage</a>
+          <a href="/previews/home-v7/shop/">Shop Coffees</a>
+          <a href="/previews/home-v7/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Info &amp; Management</p>
+          <a href="/about/">About Us</a>
+          <a href="/order/">Manage Order</a>
+          <a href="/subscriptions/manage/">Manage Subscription</a>
+          <a href="/flights/peck-your-own/">Tasting Flights</a>
+          <a href="/pigeon-post/">Pigeon Post</a>
+          <a href="/archive/">Coffee Archive</a>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/home-v7/roasts/early-bird/">Early Bird</a><a href="/previews/home-v7/roasts/feather-soot/">Feather Soot</a><a href="/previews/home-v7/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/home-v7/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/home-v7/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+</body>
+</html>

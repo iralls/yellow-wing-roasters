@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Home v11 Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #fcfbfa;
+      --surface: #f6f3ef;
+      --surface2: #ede7de;
+      --ink: #2c1e14;
+      --muted: #6e5e54;
+      --rule: rgba(44, 30, 20, 0.16);
+      --accent: #9c6d12;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+    .sh-head {
+      padding: clamp(2.5rem, 6vw, 4.5rem) 0 2.5rem;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .sh-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 500;
+      margin: 0;
+      line-height: 1.05;
+    }
+    .sh-sub { color: var(--muted); max-width: 48ch; margin: 0.6rem 0 0; }
+    .sh-anchors { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .sh-anchors a {
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 0.25rem;
+    }
+    .sh-section { padding: 3.5rem 0 1rem; }
+    .sh-section__bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .sh-section__title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; margin: 0; }
+    .sh-count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+    .sh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2.5rem 2rem;
+    }
+    .sh-card { text-decoration: none; display: block; }
+    .sh-card__media {
+      position: relative;
+      background: var(--surface);
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      margin-bottom: 1rem;
+    }
+    .sh-card__media img { max-height: 82%; width: auto; object-fit: contain; transition: transform 0.3s ease; }
+    .sh-card:hover .sh-card__media img { transform: scale(1.04); }
+    .sh-badge {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+    }
+    .sh-card__top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+    .sh-card__top h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; margin: 0 0 0.3rem; }
+    .sh-price { font-family: var(--font-mono); font-size: 0.88rem; white-space: nowrap; }
+    .sh-price s { color: var(--muted); margin-right: 0.35rem; }
+    .sh-price strong { color: #a63a2b; font-weight: 600; }
+    .sh-notes { margin: 0 0 0.75rem; font-size: 0.9rem; color: var(--muted); font-family: var(--font-italic); }
+    .sh-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .sh-dots { display: inline-flex; gap: 4px; }
+    .sh-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--ink); opacity: 0.25; }
+    .sh-dot.is-on { background: var(--ink); opacity: 1; }
+    .sh-card__media { background:transparent; padding:1rem; } .sh-badge { background:#f0c838; color:#302010; border-color:transparent; border-radius:999px; font-weight:700; }
+  </style>
+</head>
+<body>
+  
+  <style>.yw-header__inner { max-width: 100% !important; padding-left: clamp(20px, 3vw, 40px); padding-right: clamp(20px, 3vw, 40px); }</style>
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/home-v11/" class="yw-logo" style="display:inline-flex; align-items:center; gap:0.65rem;"><img src="/images/audubon-feather-transparent.png" alt="Yellow Wing Roasters" style="height:34px; width:auto;"><span style="font-size:0.86rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;">Yellow Wing Roasters</span></a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/home-v11/">Home</a>
+          <a href="/previews/home-v11/shop/" class="is-active">Shop</a>
+          <a href="/previews/home-v11/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+    <main class="yw-wrap">
+      <header class="sh-head">
+        <div>
+          <p class="yw-kicker">Roasted to Order · 12oz Starting Prices</p>
+          <h1 class="sh-title">Shop Coffees</h1>
+          <p class="sh-sub">Freshly roasted signature blends and single origins.</p>
+          
+        </div>
+        <nav class="sh-anchors" aria-label="Sections"><a href="#blends">House Blends (4)</a><a href="#single-origins">Single Origins (6)</a></nav>
+      </header>
+      
+        <section id="blends" class="sh-section">
+          <div class="sh-section__bar">
+            <h2 class="sh-section__title">House Blends</h2>
+            <span class="sh-count">4</span>
+          </div>
+          <div class="sh-grid">
+            
+        <a href="/previews/home-v11/roasts/early-bird/" class="sh-card">
+          <div class="sh-card__media">
+            <span class="sh-badge">Mid-Molt</span>
+            <img src="/images/american-robin-transparent.png" alt="Early Bird" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Early Bird</h3>
+              <span class="sh-price"><s>$12</s> <strong>$10</strong></span>
+            </div>
+            <p class="sh-notes">milk chocolate, caramel, smooth body</p>
+            <div class="sh-meta">
+              <span>Medium-Light Roast</span>
+              
+            </div>
+          </div>
+        </a>
+        <a href="/previews/home-v11/roasts/feather-soot/" class="sh-card">
+          <div class="sh-card__media">
+            <span class="sh-badge">Best Seller</span>
+            <img src="/images/audubon-canary-transparent.png" alt="Feather Soot" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Feather Soot</h3>
+              <span class="sh-price">$12</span>
+            </div>
+            <p class="sh-notes">creamy, sweet milk chocolate</p>
+            <div class="sh-meta">
+              <span>Dark Roast</span>
+              
+            </div>
+          </div>
+        </a>
+        <a href="/previews/home-v11/roasts/chimney-sweep/" class="sh-card">
+          <div class="sh-card__media">
+            <span class="sh-badge">Best Seller</span>
+            <img src="/images/audubon-chimney-swift-2-transparent.png" alt="Chimney Sweep" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Chimney Sweep</h3>
+              <span class="sh-price">$12</span>
+            </div>
+            <p class="sh-notes">dark chocolate, stone fruit, brown sugar</p>
+            <div class="sh-meta">
+              <span>Medium Roast</span>
+              
+            </div>
+          </div>
+        </a>
+        <a href="/previews/home-v11/roasts/lil-sipper/" class="sh-card">
+          <div class="sh-card__media">
+            <span class="sh-badge">Mid-Molt</span>
+            <img src="/images/audubon-hummingbird-transparent.png" alt="Lil&#x27; Sipper" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Lil&#x27; Sipper</h3>
+              <span class="sh-price"><s>$12</s> <strong>$10</strong></span>
+            </div>
+            <p class="sh-notes">peach, brown sugar</p>
+            <div class="sh-meta">
+              <span>Light Roast</span>
+              
+            </div>
+          </div>
+        </a>
+          </div>
+        </section>
+        <section id="single-origins" class="sh-section">
+          <div class="sh-section__bar">
+            <h2 class="sh-section__title">Single Origins</h2>
+            <span class="sh-count">6</span>
+          </div>
+          <div class="sh-grid">
+            
+        <a href="/previews/home-v11/roasts/brazil-faz-santa-ines/" class="sh-card">
+          <div class="sh-card__media">
+            
+            <img src="/images/black-capped-chickadee-transparent.png" alt="Brazil Faz Santa Ines" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Brazil Faz Santa Ines</h3>
+              <span class="sh-price">$12</span>
+            </div>
+            <p class="sh-notes">dark berry, cocoa, sweet finish</p>
+            <div class="sh-meta">
+              <span>Medium Roast</span>
+              
+            </div>
+          </div>
+        </a>
+        <a href="/previews/home-v11/roasts/colombia-supremo/" class="sh-card">
+          <div class="sh-card__media">
+            <span class="sh-badge">Best Seller</span>
+            <img src="/images/audubon-bluebird-transparent.png" alt="Colombia Supremo" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Colombia Supremo</h3>
+              <span class="sh-price">$12</span>
+            </div>
+            <p class="sh-notes">cocoa, peach, apricot, sweet finish</p>
+            <div class="sh-meta">
+              <span>Medium-Light Roast</span>
+              
+            </div>
+          </div>
+        </a>
+        <a href="/previews/home-v11/roasts/guatemala-antigua/" class="sh-card">
+          <div class="sh-card__media">
+            <span class="sh-badge">Best Seller</span>
+            <img src="/images/audubon-osprey-transparent.png" alt="Guatemala Antigua" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Guatemala Antigua</h3>
+              <span class="sh-price">$12</span>
+            </div>
+            <p class="sh-notes">dark chocolate, toasted nut, caramel</p>
+            <div class="sh-meta">
+              <span>Medium Roast</span>
+              
+            </div>
+          </div>
+        </a>
+        <a href="/previews/home-v11/roasts/sumatra-mandheling/" class="sh-card">
+          <div class="sh-card__media">
+            <span class="sh-badge">Best Seller</span>
+            <img src="/images/audubon-grey-catbird-transparent.png" alt="Sumatra Mandheling Fair Trade Organic" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Sumatra Mandheling Fair Trade Organic</h3>
+              <span class="sh-price">$12</span>
+            </div>
+            <p class="sh-notes">earthy, smoky, hazelnut, cedar</p>
+            <div class="sh-meta">
+              <span>Dark Roast</span>
+              
+            </div>
+          </div>
+        </a>
+        <a href="/previews/home-v11/roasts/peru-fair-trade-organic/" class="sh-card">
+          <div class="sh-card__media">
+            
+            <img src="/images/audubon-killdeer-transparent.png" alt="Peru Fair Trade Organic" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Peru Fair Trade Organic</h3>
+              <span class="sh-price">$12</span>
+            </div>
+            <p class="sh-notes">dark chocolate, red apple, berry</p>
+            <div class="sh-meta">
+              <span>Medium Roast</span>
+              
+            </div>
+          </div>
+        </a>
+        <a href="/previews/home-v11/roasts/ethiopia-yirgacheffe/" class="sh-card">
+          <div class="sh-card__media">
+            
+            <img src="/images/common-grackle-transparent.png" alt="Ethiopia Yirgacheffe" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Ethiopia Yirgacheffe</h3>
+              <span class="sh-price">$12</span>
+            </div>
+            <p class="sh-notes">jasmine, lemon, light cocoa, warm spice</p>
+            <div class="sh-meta">
+              <span>Light Roast</span>
+              
+            </div>
+          </div>
+        </a>
+          </div>
+        </section>
+    </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Home v11 Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/home-v11/">Homepage</a>
+          <a href="/previews/home-v11/shop/">Shop Coffees</a>
+          <a href="/previews/home-v11/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/home-v11/roasts/early-bird/">Early Bird</a><a href="/previews/home-v11/roasts/feather-soot/">Feather Soot</a><a href="/previews/home-v11/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/home-v11/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/home-v11/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+</body>
+</html>

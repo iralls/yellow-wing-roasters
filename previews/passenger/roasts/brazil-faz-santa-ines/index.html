@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brazil Faz Santa Ines — Passenger Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #fcfbfa;
+      --surface: #f6f3ef;
+      --surface2: #ede7de;
+      --ink: #2c1e14;
+      --muted: #6e5e54;
+      --rule: rgba(44, 30, 20, 0.12);
+      --accent: #9c6d12;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+        .ps-pdp-wrap { max-width: 1360px; margin: 0 auto; padding: 1.75rem clamp(20px, 4vw, 56px) 5rem; }
+        .ps-pdp-crumb { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+        .ps-pdp-crumb a { text-decoration: none; color: inherit; }
+        .ps-pdp-crumb a:hover { color: #302010; }
+        .ps-pdp-switch { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .ps-pdp-switch a { padding: 0.3rem 0.65rem; border: 1px solid rgba(44,30,20,0.14); border-radius: 6px; font-size: 0.7rem; }
+        .ps-pdp-switch a.is-active { background: #302010; color: #fcfbfa; border-color: #302010; }
+        .ps-pdp-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: start; }
+        @media (min-width: 860px) {
+          .ps-pdp-grid { grid-template-columns: 1.05fr 0.95fr; gap: clamp(2.5rem, 5vw, 5.5rem); }
+          .ps-pdp-left { position: sticky; top: 2rem; }
+        }
+        .ps-pdp-left { display: grid; grid-template-columns: 72px 1fr; gap: 0.85rem; align-items: start; }
+        @media (max-width: 600px) { .ps-pdp-left { grid-template-columns: 1fr; } .ps-pdp-thumbs { order: 2; flex-direction: row; } }
+        .ps-pdp-thumbs { display: flex; flex-direction: column; gap: 0.65rem; }
+        .ps-pdp-thumb { width: 72px; height: 72px; background: #ede7de; border-radius: 6px; padding: 0.5rem; display: flex; align-items: center; justify-content: center; border: 1.5px solid #302010; }
+        .ps-pdp-thumb--dim { border-color: transparent; opacity: 0.55; }
+        .ps-pdp-thumb img { max-height: 100%; object-fit: contain; }
+        .ps-pdp-stage { background: #f6f3ef; border-radius: 8px; aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; padding: 2.5rem; }
+        .ps-pdp-stage img { max-height: 76%; object-fit: contain; }
+
+        .ps-pdp-kicker { font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; color: #9c6d12; margin: 0 0 0.45rem; }
+        .ps-pdp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.5rem; }
+        .ps-pdp-head h1 { font-size: clamp(2rem, 3.8vw, 2.9rem); font-weight: 500; letter-spacing: -0.02em; margin: 0; color: #2c1e14; }
+        .ps-pdp-price { font-family: var(--font-mono); font-size: 1.35rem; font-weight: 600; color: #2c1e14; white-space: nowrap; }
+        .ps-pdp-price s { color: var(--muted); font-weight: 400; margin-right: 0.35rem; font-size: 1rem; }
+        .ps-pdp-price:has(s) #psPrice { color: #a63a2b; }
+        .ps-pdp-notes { font-size: 1rem; color: #2c1e14; font-weight: 500; margin: 0 0 0.35rem; }
+        .ps-pdp-process { font-family: var(--font-mono); font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 1.15rem; }
+        .ps-pdp-desc { color: var(--muted); line-height: 1.65; margin: 0 0 1.5rem; font-size: 0.96rem; }
+
+        .ps-pdp-label { display: block; font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin: 1.15rem 0 0.5rem; }
+        .ps-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .ps-opt { border-radius: 6px; border: 1px solid rgba(44,30,20,0.22); background: transparent; color: #2c1e14; padding: 0.55rem 0.95rem; font-family: var(--font-mono); font-size: 0.82rem; cursor: pointer; transition: all 0.15s ease; }
+        .ps-opt:hover { border-color: #302010; }
+        .ps-opt.is-active { background: #302010; border-color: #302010; color: #fcfbfa; }
+
+        .ps-freq-group { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.25rem; }
+        .ps-freq-card { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border: 1px solid rgba(44,30,20,0.2); border-radius: 8px; padding: 0.9rem 1.05rem; cursor: pointer; background: #ffffff; transition: border-color 0.15s ease, background 0.15s ease; }
+        .ps-freq-card.is-active { border-color: #302010; background: #f6f3ef; }
+        .ps-freq-left { display: flex; align-items: center; gap: 0.75rem; }
+        .ps-radio { width: 18px; height: 18px; border-radius: 999px; border: 1.5px solid #302010; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .ps-freq-card.is-active .ps-radio::after { content: ""; width: 10px; height: 10px; border-radius: 999px; background: #302010; }
+        .ps-freq-title { font-weight: 600; font-size: 0.94rem; color: #2c1e14; }
+        .ps-freq-sub { font-size: 0.78rem; color: var(--muted); }
+        .ps-freq-badge { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: #9c6d12; }
+
+        .ps-atc-row { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; margin-top: 1.35rem; }
+        .ps-qty { display: inline-flex; align-items: center; border: 1px solid rgba(44,30,20,0.22); border-radius: 6px; background: #ffffff; }
+        .ps-qty button { width: 38px; height: 46px; border: none; background: transparent; font-size: 1.1rem; cursor: pointer; color: #2c1e14; }
+        .ps-qty span { min-width: 28px; text-align: center; font-family: var(--font-mono); font-size: 0.9rem; }
+        .ps-atc-btn { height: 48px; border-radius: 6px; border: none; background: #302010; color: #fcfbfa; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+        .ps-atc-btn:hover { background: #f0c838; color: #302010; }
+
+        .ps-accordions { margin-top: 2rem; border-top: 1px solid var(--rule); }
+        .ps-acc { border-bottom: 1px solid var(--rule); padding: 1rem 0; }
+        .ps-acc summary { font-weight: 600; font-size: 0.94rem; color: #2c1e14; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        .ps-acc summary::after { content: "+"; font-family: var(--font-mono); font-size: 1.1rem; color: #9c6d12; }
+        .ps-acc[open] summary::after { content: "−"; }
+        .ps-acc p { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+        .ps-pdp-story { margin-top: 4.5rem; background: #f6f3ef; border-radius: 8px; padding: clamp(2.5rem, 5vw, 4rem); }
+        .ps-pdp-story h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); font-weight: 500; line-height: 1.25; color: #2c1e14; max-width: 38ch; margin: 0 0 2rem; }
+        .ps-pdp-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+        .ps-pdp-spec-k { font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #9c6d12; margin-bottom: 0.35rem; }
+        .ps-pdp-spec-v { font-size: 0.95rem; color: #2c1e14; line-height: 1.5; }
+
+        .ps-pdp-rel { margin-top: 4.5rem; }
+        .ps-pdp-rel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem; }
+        .ps-pdp-rel-head h2 { font-size: 1.45rem; font-weight: 500; margin: 0; color: #2c1e14; }
+        .ps-rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+        @media (max-width: 780px) { .ps-rel-grid { grid-template-columns: 1fr; } }
+        .ps-rel-card { background: #f6f3ef; border-radius: 8px; padding: 1.75rem 1.5rem; text-align: center; text-decoration: none; color: inherit; transition: background 0.18s ease; }
+        .ps-rel-card:hover { background: #ede7de; }
+        .ps-rel-media { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 1rem; margin-bottom: 1rem; }
+        .ps-rel-media img { max-height: 200px; object-fit: contain; }
+        .ps-rel-card h3 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.3rem; color: #2c1e14; }
+        .ps-rel-card p { font-size: 0.88rem; color: var(--muted); margin: 0 0 0.5rem; }
+        .ps-rel-card span { font-family: var(--font-mono); font-size: 0.9rem; color: #2c1e14; }
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/passenger/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/passenger/">Home</a>
+          <a href="/previews/passenger/shop/">Shop</a>
+          <a href="/previews/passenger/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+        <main class="ps-pdp-wrap">
+          <div class="ps-pdp-crumb">
+            <div><a href="/previews/passenger/shop/">&larr; Back to Shop</a> &middot; Single Origin</div>
+            <div class="ps-pdp-switch"><a href="/previews/passenger/roasts/early-bird/" class="">Early Bird</a><a href="/previews/passenger/roasts/feather-soot/" class="">Feather Soot</a><a href="/previews/passenger/roasts/chimney-sweep/" class="">Chimney Sweep</a><a href="/previews/passenger/roasts/lil-sipper/" class="">Lil&#x27; Sipper</a><a href="/previews/passenger/roasts/brazil-faz-santa-ines/" class="is-active">Brazil Faz Santa Ines</a></div>
+          </div>
+          <div class="ps-pdp-grid">
+            <div class="ps-pdp-left">
+              <div class="ps-pdp-thumbs">
+                <div class="ps-pdp-thumb"><img src="/images/black-capped-chickadee-transparent.png" alt=""></div>
+                <div class="ps-pdp-thumb ps-pdp-thumb--dim"><img src="/images/audubon-feather-transparent.png" alt=""></div>
+              </div>
+              <div class="ps-pdp-stage">
+                <img src="/images/black-capped-chickadee-transparent.png" alt="Brazil Faz Santa Ines">
+              </div>
+            </div>
+            <div>
+              <p class="ps-pdp-kicker">Brazil Natural</p>
+              <div class="ps-pdp-head">
+                <h1>Brazil Faz Santa Ines</h1>
+                <div class="ps-pdp-price"><span id="psPrice">$12</span></div>
+              </div>
+              <p class="ps-pdp-notes">Notes of dark berry, cocoa, sweet finish</p>
+              <p class="ps-pdp-process">Medium Roast &middot; Free Local Delivery</p>
+              <p class="ps-pdp-desc">Rich and full-bodied with a long, mouth-coating finish and subtle dark berry sweetness. Smooth, clean, and well-suited for espresso as well as drip or French press.</p>
+
+              <span class="ps-pdp-label">Size</span>
+              <div class="ps-opts" id="psSizes"><button type="button" class="ps-opt is-active" data-size="12oz" data-price="12" data-orig="12">12oz</button><button type="button" class="ps-opt" data-size="1lb" data-price="14" data-orig="14">1lb</button><button type="button" class="ps-opt" data-size="2lb" data-price="28" data-orig="28">2lb</button><button type="button" class="ps-opt" data-size="5lb" data-price="70" data-orig="70">5lb</button></div>
+
+              <div class="ps-freq-group" id="psFreq">
+                <div class="ps-freq-card is-active" data-freq="once">
+                  <div class="ps-freq-left">
+                    <span class="ps-radio"></span>
+                    <div>
+                      <div class="ps-freq-title">Buy it once</div>
+                      <div class="ps-freq-sub">Roasted fresh to order</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ps-freq-card" data-freq="sub">
+                  <div class="ps-freq-left">
+                    <span class="ps-radio"></span>
+                    <div>
+                      <div class="ps-freq-title">Every 4 weeks</div>
+                      <div class="ps-freq-sub">Pause, skip, or cancel anytime</div>
+                    </div>
+                  </div>
+                  <span class="ps-freq-badge">Free Local Delivery</span>
+                </div>
+              </div>
+
+              <span class="ps-pdp-label">Grind</span>
+              <div class="ps-opts" id="psGrinds"><button type="button" class="ps-opt is-active">Whole Bean</button><button type="button" class="ps-opt">Pour Over</button><button type="button" class="ps-opt">Drip</button><button type="button" class="ps-opt">Espresso</button><button type="button" class="ps-opt">French Press</button></div>
+
+              <div class="ps-atc-row">
+                <div class="ps-qty">
+                  <button type="button" id="psMinus" aria-label="Decrease quantity">-</button>
+                  <span id="psQty">1</span>
+                  <button type="button" id="psPlus" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="ps-atc-btn" id="psAddBtn">Add to cart &nbsp;|&nbsp; $12</button>
+              </div>
+
+              <div class="ps-accordions">
+                <details class="ps-acc" open>
+                  <summary>Origins &amp; Roast Level</summary>
+                  <p>Brazil Natural &mdash; Medium.</p>
+                </details>
+                <details class="ps-acc">
+                  <summary>Brewing</summary>
+                  <p>Espresso, Drip, French Press</p>
+                </details>
+                <details class="ps-acc">
+                  <summary>Field Note (black-capped-chickadee)</summary>
+                  <p>Each autumn, black-capped chickadees hide thousands of individual seeds in different tree bark crevices — and their hippocampus physically grows by 30% to remember every spot.</p>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <section class="ps-pdp-story">
+            <h2>Rich and full-bodied with a long, mouth-coating finish and subtle dark berry sweetness. Smooth, clean, and well-suited for espresso as well as drip or French press.</h2>
+            <div class="ps-pdp-specs">
+              <div>
+                <div class="ps-pdp-spec-k">Origins</div>
+                <div class="ps-pdp-spec-v">Brazil Natural</div>
+              </div>
+              <div>
+                <div class="ps-pdp-spec-k">Roast Level</div>
+                <div class="ps-pdp-spec-v">Medium</div>
+              </div>
+              <div>
+                <div class="ps-pdp-spec-k">Brewing</div>
+                <div class="ps-pdp-spec-v">Espresso, Drip, French Press</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="ps-pdp-rel">
+            <div class="ps-pdp-rel-head">
+              <h2>More to explore</h2>
+              <a href="/previews/passenger/shop/" style="font-family:var(--font-mono); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em; color:#9c6d12; text-decoration:none;">Back to Shop &rarr;</a>
+            </div>
+            <div class="ps-rel-grid">
+            <a href="/previews/passenger/roasts/early-bird/" class="ps-rel-card">
+              <div class="ps-rel-media"><img src="/images/american-robin-transparent.png" alt="Early Bird" loading="lazy"></div>
+              <h3>Early Bird</h3>
+              <p>milk chocolate, caramel, smooth body</p>
+              <span>$12</span>
+            </a>
+            <a href="/previews/passenger/roasts/feather-soot/" class="ps-rel-card">
+              <div class="ps-rel-media"><img src="/images/audubon-canary-transparent.png" alt="Feather Soot" loading="lazy"></div>
+              <h3>Feather Soot</h3>
+              <p>creamy, sweet milk chocolate</p>
+              <span>$12</span>
+            </a>
+            <a href="/previews/passenger/roasts/chimney-sweep/" class="ps-rel-card">
+              <div class="ps-rel-media"><img src="/images/audubon-chimney-swift-2-transparent.png" alt="Chimney Sweep" loading="lazy"></div>
+              <h3>Chimney Sweep</h3>
+              <p>dark chocolate, stone fruit, brown sugar</p>
+              <span>$12</span>
+            </a></div>
+          </section>
+        </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Passenger Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/passenger/">Homepage</a>
+          <a href="/previews/passenger/shop/">Shop Coffees</a>
+          <a href="/previews/passenger/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/passenger/roasts/early-bird/">Early Bird</a><a href="/previews/passenger/roasts/feather-soot/">Feather Soot</a><a href="/previews/passenger/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/passenger/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/passenger/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+        <script>
+        (function () {
+          let unitPrice = parseFloat(document.getElementById('psPrice').textContent.replace('$', ''));
+          let qty = 1;
+          const priceEl = document.getElementById('psPrice');
+          const qtyEl = document.getElementById('psQty');
+          const btnEl = document.getElementById('psAddBtn');
+
+          function refresh() {
+            const total = (unitPrice * qty).toFixed(2).replace(/\.00$/, '');
+            priceEl.textContent = '$' + unitPrice;
+            qtyEl.textContent = qty;
+            btnEl.textContent = 'Add to cart  |  $' + total;
+          }
+
+          document.querySelectorAll('#psSizes .ps-opt').forEach(function (b) {
+            b.addEventListener('click', function () {
+              document.querySelectorAll('#psSizes .ps-opt').forEach(x => x.classList.remove('is-active'));
+              b.classList.add('is-active');
+              unitPrice = parseFloat(b.dataset.price);
+              refresh();
+            });
+          });
+          document.querySelectorAll('#psGrinds .ps-opt').forEach(function (b) {
+            b.addEventListener('click', function () {
+              document.querySelectorAll('#psGrinds .ps-opt').forEach(x => x.classList.remove('is-active'));
+              b.classList.add('is-active');
+            });
+          });
+          document.querySelectorAll('#psFreq .ps-freq-card').forEach(function (c) {
+            c.addEventListener('click', function () {
+              document.querySelectorAll('#psFreq .ps-freq-card').forEach(x => x.classList.remove('is-active'));
+              c.classList.add('is-active');
+            });
+          });
+          document.getElementById('psMinus').addEventListener('click', function () {
+            if (qty > 1) { qty -= 1; refresh(); }
+          });
+          document.getElementById('psPlus').addEventListener('click', function () {
+            qty += 1; refresh();
+          });
+        })();
+        </script>
+</body>
+</html>

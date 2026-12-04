@@ -1,0 +1,582 @@
+---
+layout: null
+title: Yellow Wing Roasters — Pageless Menu Overview
+permalink: /home-sey-menu/
+---
+{%- assign default_bag_size = site.data.bag_sizes | where: "default", true | map: "id" | first -%}
+{%- assign active_roasts = site.roasts | where_exp: "item", "item.status != 'flown_south'" | where_exp: "item", "item.status != 'archived'" | sort: "order" -%}
+{%- assign spotlight_roast = active_roasts | where: "category", "single origin" | first -%}
+{%- unless spotlight_roast -%}
+  {%- assign spotlight_roast = active_roasts | first -%}
+{%- endunless -%}
+{%- assign spotlight_level = site.data.roast_levels[spotlight_roast.roast_level] -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon.png' | relative_url }}">
+  <style>
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('{{ "/fonts/figtree-latin.woff2" | relative_url }}') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('{{ "/fonts/lora-italic-latin.woff2" | relative_url }}') format('woff2');
+    }
+
+    :root {
+      --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Lora', Georgia, "Times New Roman", serif;
+      --bg: #fcfbfa;
+      --text: #241d17;
+      --muted: #7a7065;
+      --accent: #9c6d12;
+      --gold: #f0c838;
+      --dark: #302010;
+      --line: rgba(36, 29, 23, 0.14);
+      --max-w: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ── Seamless Borderless Header (Left Wordmark) ── */
+    .pm-header {
+      padding: 1.5rem 2.5rem;
+    }
+
+    .pm-header__inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .pm-wordmark {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      text-decoration: none;
+    }
+
+    .pm-wordmark__name {
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .pm-wordmark__sub {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--dark);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-top: 0.25rem;
+      margin-left: 0.3rem;
+    }
+
+    .pm-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .pm-nav a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--text);
+      transition: color 0.18s ease;
+    }
+
+    .pm-nav a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .pm-header {
+        padding: 1.25rem;
+      }
+
+      .pm-header__inner {
+        flex-wrap: wrap;
+        gap: 0.85rem 1.25rem;
+      }
+
+      .pm-wordmark__name {
+        font-size: 1.3rem;
+      }
+
+      .pm-wordmark__sub {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* ── Main Pageless Container ── */
+    .pm-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(24px, 4vw, 48px);
+    }
+
+    .pm-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      margin: 0 0 1rem;
+    }
+
+    .pm-cta {
+      display: inline-block;
+      padding: 0.85rem 2.1rem;
+      background: var(--dark);
+      color: #ffffff;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .pm-cta:hover {
+      background: var(--accent);
+    }
+
+    .pm-text-link {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      color: var(--accent);
+      transition: opacity 0.18s ease;
+    }
+
+    .pm-text-link:hover {
+      opacity: 0.7;
+    }
+
+    /* ── 1. Pageless Split Hero (Floating Feather) ── */
+    .pm-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: 2.5rem;
+      padding: clamp(2.5rem, 6vw, 5.5rem) 0 clamp(4rem, 8vw, 7rem);
+    }
+
+    @media (min-width: 960px) {
+      .pm-hero {
+        grid-template-columns: 1fr 1.05fr;
+        gap: 4rem;
+      }
+    }
+
+    .pm-hero__title {
+      font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.15rem;
+    }
+
+    .pm-hero__slogan {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0 0 2rem;
+      max-width: 30rem;
+    }
+
+    .pm-hero__visual {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .pm-hero__visual img {
+      max-height: 480px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* ── 2. Centered Editorial Pause ── */
+    .pm-approach {
+      max-width: 44rem;
+      margin: 0 auto clamp(4.5rem, 9vw, 8.5rem);
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .pm-approach__copy {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+      line-height: 1.6;
+      color: var(--text);
+      margin: 0 0 1.5rem;
+    }
+
+    .pm-approach__links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── 3. Alternating Pageless Overview Splits ── */
+    .pm-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      margin-bottom: clamp(5rem, 10vw, 9rem);
+    }
+
+    @media (min-width: 960px) {
+      .pm-split {
+        grid-template-columns: 1fr 1.15fr;
+        gap: clamp(3rem, 6vw, 6.5rem);
+      }
+
+      .pm-split--flip .pm-split__media {
+        order: 2;
+      }
+
+      .pm-split--flip .pm-split__content {
+        order: 1;
+      }
+    }
+
+    .pm-split__media {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .pm-split__media img {
+      max-height: 420px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .pm-split__content {
+      max-width: 30rem;
+    }
+
+    .pm-split__heading {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0 0 1rem;
+    }
+
+    .pm-split__copy {
+      font-size: 1.02rem;
+      line-height: 1.68;
+      color: var(--muted);
+      margin: 0 0 1.75rem;
+    }
+
+    /* ── Single Menu-Style Dotted Spec Row (for Spotlight) ── */
+    .pm-spec-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .pm-spec-leader {
+      flex-grow: 1;
+      border-bottom: 1px dotted var(--line);
+      transform: translateY(-4px);
+    }
+
+    .pm-spec-price {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* ── Dispatch Notes (Sey News/Events Style) ── */
+    .pm-dispatch {
+      padding-top: 1.15rem;
+      margin-top: 1.15rem;
+      border-top: 1px dotted var(--line);
+    }
+
+    .pm-dispatch__title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.35rem;
+    }
+
+    .pm-dispatch__body {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ── 4. Seamless Footer + Pigeon Post ── */
+    .pm-footer {
+      padding: 3rem 0 5rem;
+      border-top: 1px dotted var(--line);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 820px) {
+      .pm-footer {
+        grid-template-columns: 1.4fr 1fr 0.8fr;
+        gap: 3rem;
+      }
+    }
+
+    .pm-footer p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .pm-newsletter {
+      display: flex;
+      gap: 0.65rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .pm-newsletter input[type="email"] {
+      flex: 1 1 200px;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      border-radius: 999px;
+      color: var(--text);
+    }
+
+    .pm-footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .pm-footer__links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .pm-footer__links a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="pm-header">
+    <div class="pm-header__inner">
+      <a href="{{ '/' | relative_url }}" class="pm-wordmark">
+        <span class="pm-wordmark__name">Yellow Wing</span>
+        <span class="pm-wordmark__sub">Roasters</span>
+      </a>
+      <nav class="pm-nav" aria-label="Primary Navigation">
+        <a href="{{ '/shop/' | relative_url }}">Shop</a>
+        <a href="{{ '/subscriptions/' | relative_url }}">Subscriptions</a>
+        <a href="{{ '/flights/peck-your-own/' | relative_url }}">Flights</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/cart/' | relative_url }}">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pm-wrap">
+    <!-- ── 1. Pageless Hero ── -->
+    <section class="pm-hero">
+      <div>
+        <p class="pm-kicker">Guilford, Connecticut &middot; Small-Batch Roastery</p>
+        <h1 class="pm-hero__title">Freshly roasted to order.</h1>
+        <p class="pm-hero__slogan">
+          {{ site.slogan }} &mdash; Signature blends and seasonal single origins, delivered across our local shoreline towns or shipped to your door.
+        </p>
+        <a href="{{ '/shop/' | relative_url }}" class="pm-cta">Explore Coffee</a>
+      </div>
+      <figure class="pm-hero__visual">
+        <img src="{{ '/images/audubon-feather-transparent.png' | relative_url }}" alt="Yellow Wing Roasters Feather" fetchpriority="high" decoding="async">
+      </figure>
+    </section>
+
+    <!-- ── 2. Airy Editorial Pause ── -->
+    <section class="pm-approach">
+      <p class="pm-kicker">Our Approach</p>
+      <p class="pm-approach__copy">
+        &ldquo;Established in 2026, we roast every bag on demand so our house blends and rotating single origins arrive at peak sweetness.&rdquo;
+      </p>
+      <div class="pm-approach__links">
+        <a href="{{ '/about/' | relative_url }}" class="pm-text-link">About Us &rarr;</a>
+        <a href="{{ '/quiz/' | relative_url }}" class="pm-text-link">Take the Roast Quiz &rarr;</a>
+      </div>
+    </section>
+
+    <!-- ── 3. Subscriptions Overview (Copy Left, Large Image Right) ── -->
+    <section class="pm-split pm-split--flip">
+      <figure class="pm-split__media">
+        <img src="{{ '/images/audubon-delivery-box-transparent.png' | relative_url }}" alt="Yellow Wing Subscriptions" loading="lazy" decoding="async">
+      </figure>
+      <div class="pm-split__content">
+        <p class="pm-kicker">Every Four Weeks</p>
+        <h2 class="pm-split__heading">Yellow Wing Subscriptions</h2>
+        <p class="pm-split__copy">
+          Receive a curated Roaster&rsquo;s Choice selection or your favorite house blend, roasted to order and delivered automatically. Pause, resume, or cancel anytime.
+        </p>
+        <a href="{{ '/subscriptions/' | relative_url }}" class="pm-cta">Explore Subscriptions</a>
+      </div>
+    </section>
+
+    <!-- ── 4. Spotlight Roast Overview (Large Image Left, Details Right) ── -->
+    {% if spotlight_roast %}
+    <section class="pm-split">
+      <figure class="pm-split__media">
+        <img src="{{ '/images/' | append: spotlight_roast.mascot_file | relative_url }}" alt="{{ spotlight_roast.title }}" loading="lazy" decoding="async">
+      </figure>
+      <div class="pm-split__content">
+        <p class="pm-kicker">Spotlight</p>
+        <h2 class="pm-split__heading">{{ spotlight_roast.title }}</h2>
+        <p class="pm-split__copy">{{ spotlight_roast.description }}</p>
+        <div class="pm-spec-row">
+          <span>{{ spotlight_roast.tasting_notes | capitalize }}{% if spotlight_level %} &middot; {{ spotlight_level.layman }} Roast{% endif %}</span>
+          <span class="pm-spec-leader" aria-hidden="true"></span>
+          <span class="pm-spec-price">${{ spotlight_roast.price[default_bag_size] }}</span>
+        </div>
+        <a href="{{ spotlight_roast.url | relative_url }}" class="pm-cta">View Roast</a>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- ── 5. Tasting Flights & Custom (Copy Left, Large Image Right) ── -->
+    <section class="pm-split pm-split--flip">
+      <figure class="pm-split__media">
+        <img src="{{ '/images/audubon-peck-your-own-transparent.png' | relative_url }}" alt="Peck Your Own Tasting Flight" loading="lazy" decoding="async">
+      </figure>
+      <div class="pm-split__content">
+        <p class="pm-kicker">Sample &amp; Customize</p>
+        <h2 class="pm-split__heading">Tasting Flights &amp; Custom Blends</h2>
+        <p class="pm-split__copy">
+          Explore across our menu with a multi-bag Peck Your Own flight, or craft your own signature ratio in our BYOB Custom Roastery.
+        </p>
+        <a href="{{ '/flights/peck-your-own/' | relative_url }}" class="pm-cta">Build a Flight</a>
+      </div>
+    </section>
+
+    <!-- ── 6. Dispatches & Local Delivery (Large Image Left, Notes Right) ── -->
+    <section class="pm-split">
+      <figure class="pm-split__media">
+        <img src="{{ '/images/audubon-pigeon-post-transparent.png' | relative_url }}" alt="Pigeon Post Dispatches" loading="lazy" decoding="async">
+      </figure>
+      <div class="pm-split__content">
+        <p class="pm-kicker">Roastery &amp; Community</p>
+        <h2 class="pm-split__heading">Notes &amp; Dispatches</h2>
+
+        <div class="pm-dispatch">
+          <h3 class="pm-dispatch__title">Free Local Hand Delivery</h3>
+          <p class="pm-dispatch__body">
+            Complimentary doorstep delivery in {{ site.local_delivery_towns | join: ", " }}.
+          </p>
+        </div>
+
+        <div class="pm-dispatch">
+          <h3 class="pm-dispatch__title">Community &amp; Partner Roasts</h3>
+          <p class="pm-dispatch__body">
+            Custom blends and exclusive roast profiles for local businesses, gyms, and clubs. <a href="{{ '/partners/' | relative_url }}" class="pm-text-link">Learn more &rarr;</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 7. Seamless Footer ── -->
+    <footer class="pm-footer">
+      <div>
+        <p class="pm-kicker">Pigeon Post</p>
+        <p>Hear about fresh roast releases, seasonal arrivals, and limited restocks.</p>
+        <form action="{{ site.google_forms.pigeon_post.url }}" method="POST" target="_blank" class="pm-newsletter">
+          <input type="email" name="{{ site.google_forms.pigeon_post.entries.email }}" placeholder="your@email.com" aria-label="Email address" required>
+          <button type="submit" class="pm-cta">Sign Up</button>
+        </form>
+      </div>
+
+      <div>
+        <p class="pm-kicker">Local Delivery</p>
+        <p>
+          Guilford, Connecticut<br>
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        </p>
+      </div>
+
+      <div class="pm-footer__links">
+        <p class="pm-kicker">Explore</p>
+        <a href="{{ '/shop/' | relative_url }}">Shop</a>
+        <a href="{{ '/partners/' | relative_url }}">Partner Roasts</a>
+        <a href="{{ '/archive/' | relative_url }}">Coffee Archive</a>
+        <a href="https://www.instagram.com/yellowwingroasters/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </footer>
+  </main>
+
+</body>
+</html>

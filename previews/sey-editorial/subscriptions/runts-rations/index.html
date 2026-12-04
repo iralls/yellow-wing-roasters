@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Runt&#x27;s Rations — Sey Editorial Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f5;
+      --surface2: #ededeb;
+      --ink: #111111;
+      --muted: #666664;
+      --rule: #e2e2df;
+      --accent: #111111;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+        .sy-det-wrap { max-width:1180px; margin:0 auto; padding:2rem clamp(20px,4vw,56px) 5rem; }
+        .sy-det-split { display:grid; grid-template-columns:1fr; gap:3rem; padding:2rem 0 4rem; border-bottom:1px solid var(--rule); align-items:start; }
+        @media (min-width:860px) { .sy-det-split { grid-template-columns:1fr 1fr; gap:4.5rem; } }
+        .sy-det-plate { background:#e4ebe5; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; padding:3.5rem; }
+        .sy-det-plate img { max-height:78%; object-fit:contain; }
+        .sy-det-title { font-size:clamp(2rem,4vw,3rem); font-weight:500; letter-spacing:-0.02em; margin:0 0 0.4rem; line-height:1.08; }
+        .sy-det-notes { color:var(--muted); font-size:1.02rem; margin:0 0 1.25rem; }
+        .sy-det-price { font-family:var(--font-mono); font-size:1.25rem; margin-bottom:1.5rem; }
+        .sy-det-price s { color:var(--muted); margin-right:0.4rem; font-size:0.95rem; }
+        .rd-label { display:block; font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin:1.1rem 0 0.45rem; }
+        .rd-opts { display:flex; flex-wrap:wrap; gap:0.45rem; }
+        .rd-opt { padding:0.55rem 0.9rem; border:1px solid var(--rule); background:#fff; color:var(--ink); font-family:var(--font-body); font-size:0.82rem; cursor:pointer; }
+        .rd-opt.is-active { background:#111; border-color:#111; color:#fff; }
+        .sy-fulfill { font-family:var(--font-mono); font-size:0.72rem; color:var(--muted); margin-top:1rem; letter-spacing:0.04em; }
+        .sy-specs-stack { padding:3rem 0; display:grid; grid-template-columns:1fr; gap:2rem; max-width:780px; }
+        .sy-spec-block { border-bottom:1px solid var(--rule); padding-bottom:1.5rem; }
+        .sy-spec-block h2 { font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin:0 0 0.5rem; font-weight:600; }
+        .sy-spec-block p { margin:0; line-height:1.75; color:var(--ink); }
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/sey-editorial/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/sey-editorial/">Home</a>
+          <a href="/previews/sey-editorial/shop/">Shop</a>
+          <a href="/previews/sey-editorial/subscriptions/" class="is-active">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+        <main class="sy-det-wrap">
+          <p class="yw-kicker"><a href="/previews/sey-editorial/subscriptions/" style="text-decoration:none;">&larr; All Subscriptions</a></p>
+          <section class="sy-det-split">
+            <div class="sy-det-plate"><img src="/images/audubon-runt-transparent.png" alt="Runt&#x27;s Rations"></div>
+            <div>
+              <h1 class="sy-det-title">Runt&#x27;s Rations</h1>
+              <p class="sy-det-notes">12oz · Monthly</p>
+              <div class="sy-det-price"><s id="rdOrigPrice" style="display:none;"></s><span id="rdPrice">$5</span> <span id="rdSizeLabel" style="font-size:0.78rem; color:var(--muted);">12oz</span></div>
+              <span class="rd-label">Size</span>
+              <div class="rd-opts" id="rdSizes"><button type="button" class="rd-opt is-active" data-size="12oz" data-cups="~18 cups" data-price="5" data-orig="5">12oz</button></div>
+              <span class="rd-label">Grind</span>
+              <div class="rd-opts" id="rdGrinds"><button type="button" class="rd-opt is-active" data-grind="Whole Bean">Whole Bean</button><button type="button" class="rd-opt" data-grind="Pour Over">Pour Over</button><button type="button" class="rd-opt" data-grind="Drip">Drip</button><button type="button" class="rd-opt" data-grind="Espresso">Espresso</button><button type="button" class="rd-opt" data-grind="French Press">French Press</button></div>
+              <div style="margin-top:1.75rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+                <button type="button" class="yw-btn" id="rdAddBtn">Start Subscription (Preview)</button>
+                <a href="/previews/sey-editorial/subscriptions/" class="yw-btn yw-btn--ghost">Subscribe</a>
+              </div>
+              <p class="sy-fulfill">Roasted to order in Guilford, CT &middot; Free local delivery.</p>
+            </div>
+          </section>
+          <section class="sy-specs-stack">
+            <div class="sy-spec-block"><h2>Schedule</h2><p>Roasted to order every four weeks</p></div>
+            <div class="sy-spec-block"><h2>Cadence</h2><p>Every 4 Weeks (Level 3/5)</p></div>
+            <div class="sy-spec-block"><h2>Delivery & Terms</h2><p>Free local delivery · Pause or cancel anytime</p></div>
+            <div class="sy-spec-block"><h2>About Runt&#x27;s Rations</h2><p>Beans that didn&#x27;t make the cut — test roasts, experimental profiles, and one-off batches. Every one is a little different, and that&#x27;s the fun of it.</p></div>
+            <div class="sy-spec-block" style="border-bottom:none;"><h2>Field Note &middot; Runt&#x27;s Rations</h2><p>Many birds begin incubating before their final egg is laid; the last chick to hatch — the runt — makes up for its late start by begging the loudest at feeding time.</p></div>
+          </section>
+        </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Sey Editorial Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/sey-editorial/">Homepage</a>
+          <a href="/previews/sey-editorial/shop/">Shop Coffees</a>
+          <a href="/previews/sey-editorial/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/sey-editorial/roasts/early-bird/">Early Bird</a><a href="/previews/sey-editorial/roasts/feather-soot/">Feather Soot</a><a href="/previews/sey-editorial/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/sey-editorial/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/sey-editorial/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+    <script>
+      (function () {
+        var priceEl = document.getElementById('rdPrice');
+        var origEl = document.getElementById('rdOrigPrice');
+        var sizeLabelEl = document.getElementById('rdSizeLabel');
+        var addBtn = document.getElementById('rdAddBtn');
+        function syncSaleState(btn) {
+          var isSale = btn.dataset.price !== btn.dataset.orig;
+          priceEl.classList.toggle('is-sale', isSale);
+          if (origEl) {
+            if (isSale) {
+              origEl.textContent = '$' + btn.dataset.orig;
+              origEl.style.display = 'inline';
+            } else {
+              origEl.style.display = 'none';
+            }
+          }
+        }
+        var initBtn = document.querySelector('#rdSizes .rd-opt.is-active');
+        if (initBtn) { syncSaleState(initBtn); }
+        document.querySelectorAll('#rdSizes .rd-opt').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#rdSizes .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            priceEl.textContent = '$' + btn.dataset.price;
+            sizeLabelEl.textContent = btn.dataset.size;
+            syncSaleState(btn);
+          });
+        });
+        document.querySelectorAll('#rdGrinds .rd-opt').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#rdGrinds .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+          });
+        });
+        addBtn.addEventListener('click', function () {
+          var szBtn = document.querySelector('#rdSizes .rd-opt.is-active');
+          var grBtn = document.querySelector('#rdGrinds .rd-opt.is-active');
+          var itemTitle = "Runt's Rations";
+          var itemMascot = "/images/audubon-runt-transparent.png";
+          var unitPrice = szBtn ? Number(szBtn.dataset.price) : Number((priceEl.textContent || '0').replace(/[^0-9.]/g, ''));
+          var meta = [szBtn ? szBtn.dataset.size : '', grBtn ? grBtn.textContent.trim() : ''].filter(Boolean).join(' · ');
+          try {
+            var key = 'ywr_ma_preview_cart';
+            var items = JSON.parse(localStorage.getItem(key)) || [];
+            var existing = items.find(function (x) { return x.title === itemTitle && x.meta === meta; });
+            if (existing) { existing.qty = (existing.qty || 1) + 1; }
+            else { items.push({ title: itemTitle, meta: meta, price: unitPrice, mascot: itemMascot, qty: 1 }); }
+            localStorage.setItem(key, JSON.stringify(items));
+            window.dispatchEvent(new Event('ywr-ma-cart-updated'));
+          } catch (e) {}
+          var prev = addBtn.textContent;
+          addBtn.textContent = 'Added to Preview Cart ✓';
+          setTimeout(function () { addBtn.textContent = prev; }, 1400);
+        });
+      })();
+    </script>
+</body>
+</html>

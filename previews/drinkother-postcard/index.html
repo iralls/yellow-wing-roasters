@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — DrinkOther (Postcard) Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #fff9f1;
+      --surface: #faf7f2;
+      --surface2: #f2ece2;
+      --ink: #212121;
+      --muted: #6e5e54;
+      --rule: #e8e4dc;
+      --accent: #b45309;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+    .dp-intro { max-width: 680px; margin: clamp(40px, 6vw, 80px) auto 0; text-align: center; }
+    .dp-title {
+      font-size: clamp(2.4rem, 5vw, 4.25rem);
+      font-weight: 800;
+      line-height: 1.06;
+      text-transform: uppercase;
+      color: #b45309;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+    }
+    .dp-sub { font-size: 1.08rem; color: var(--ink); line-height: 1.6; margin: 0 0 2rem; }
+    .dp-hero-card {
+      background: #ffffff;
+      border-radius: 21px;
+      box-shadow: -2px 2px 2px rgba(0,0,0,.02), 0 0 10px rgba(0,0,0,.1), -1px 1px 1px rgba(0,0,0,.05);
+      padding: clamp(2rem, 4vw, 3.5rem);
+      margin: 3rem auto 4.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    @media (min-width: 820px) { .dp-hero-card { grid-template-columns: 1fr 1fr; } }
+    .dp-hero-img { background: #faf7f2; border-radius: 14px; padding: 2.5rem; display:flex; justify-content:center; align-items:center; min-height: 300px; }
+    .dp-hero-img img { max-height: 240px; object-fit: contain; filter: drop-shadow(0 12px 24px rgba(25,20,16,.1)); }
+    .dp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(20px, 2.7vw, 38px); margin-top: 2rem; }
+    .dp-card {
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      border-radius: 21px;
+      box-shadow: -2px 2px 2px rgba(0,0,0,.02), 0 0 10px rgba(0,0,0,.1), -1px 1px 1px rgba(0,0,0,.05);
+      overflow: hidden;
+      text-decoration: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .dp-card:hover { transform: translateY(-2px); box-shadow: -2px 4px 6px #00000014, 0 4px 20px #0000002e, -1px 2px 3px #0000001a; }
+    .dp-card__img { position: relative; aspect-ratio: 1; background: #faf7f2; display:flex; align-items:center; justify-content:center; padding: 2rem; }
+    .dp-card__img img { max-height: 82%; object-fit: contain; }
+    .dp-badge { position: absolute; top: 14px; right: 14px; background: #b45309; color: #fff; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 11px 4px; border-radius: 4px; }
+    .dp-card__body { padding: 1.25rem 1.4rem 1.4rem; }
+    .dp-card__top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+    .dp-card__top h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 0.25rem; }
+    .dp-card__top span { font-family: var(--font-mono); font-weight: 700; color: #b45309; }
+    .dp-card__body p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    
+        .yw-ed-band { border-top: 1px solid var(--rule); padding: clamp(3rem, 6vw, 5rem) clamp(20px, 4vw, 56px); max-width: 1240px; margin: 0 auto; }
+        .yw-ed-approach { text-align: center; max-width: 58ch; margin: 0 auto; }
+        .yw-ed-approach p { color: var(--muted); line-height: 1.8; margin: 0 0 1.25rem; font-size: 1.02rem; }
+        .yw-ed-spot { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+        @media (min-width: 820px) { .yw-ed-spot { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+        .yw-ed-spot__media { background: var(--surface); border-radius: var(--radius); padding: 2.5rem; display: flex; align-items: center; justify-content: center; min-height: 320px; }
+        .yw-ed-spot__media img { max-height: 260px; object-fit: contain; }
+        .yw-ed-spot h2 { font-family: var(--font-display); font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 500; margin: 0 0 0.85rem; }
+        .yw-ed-spot p { color: var(--muted); line-height: 1.7; margin: 0 0 1.5rem; max-width: 44ch; }
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/drinkother-postcard/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/drinkother-postcard/" class="is-active">Home</a>
+          <a href="/previews/drinkother-postcard/shop/">Shop</a>
+          <a href="/previews/drinkother-postcard/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+    <main class="yw-wrap">
+      <section class="dp-intro">
+        <h1 class="dp-title">Wake Up With A Chirp</h1>
+        <p class="dp-sub">Small-batch coffee roasted to order in Guilford, Connecticut. Clean, honest blends and single origins—delivered fresh.</p>
+        <div style="display:flex; justify-content:center; gap:0.85rem; flex-wrap:wrap;">
+          <a href="/previews/drinkother-postcard/shop/" class="yw-btn" style="background:#b45309; border-color:#b45309; border-radius:999px;">Shop Products</a>
+          <a href="/previews/drinkother-postcard/subscriptions/" class="yw-btn yw-btn--ghost" style="border-radius:999px;">Subscriptions</a>
+        </div>
+      </section>
+
+      <section class="dp-hero-card">
+        <div class="dp-hero-img">
+          <img src="/images/audubon-feather-transparent.png" alt="Yellow Wing Roasters Feather">
+        </div>
+        <div>
+          <p class="yw-kicker" style="color:#b45309;">Small-Batch Roastery</p>
+          <h2 style="font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; text-transform:uppercase; color:#b45309; margin:0 0 0.75rem;">Roasted On Demand</h2>
+          <p style="color:var(--muted); margin:0 0 1.5rem; line-height:1.65;">Free local delivery, roasted to order in Guilford, CT.</p>
+          <a href="/previews/drinkother-postcard/roasts/early-bird/" class="yw-btn" style="border-radius:999px;">Try Early Bird</a>
+        </div>
+      </section>
+
+      <section>
+        <h2 style="text-align:center; font-size:clamp(1.5rem,2.8vw,2.2rem); font-weight:800; text-transform:uppercase; color:#b45309; margin:0;">Featured Roasts</h2>
+        <div class="dp-grid">
+        <a href="/previews/drinkother-postcard/roasts/early-bird/" class="dp-card">
+          <div class="dp-card__img">
+            <span class="dp-badge">Mid-Molt</span>
+            <img src="/images/american-robin-transparent.png" alt="Early Bird" loading="lazy">
+          </div>
+          <div class="dp-card__body">
+            <div class="dp-card__top">
+              <h3>Early Bird</h3>
+              <span>$12</span>
+            </div>
+            <p>milk chocolate, caramel, smooth body</p>
+          </div>
+        </a>
+        <a href="/previews/drinkother-postcard/roasts/feather-soot/" class="dp-card">
+          <div class="dp-card__img">
+            <span class="dp-badge">Best Seller</span>
+            <img src="/images/audubon-canary-transparent.png" alt="Feather Soot" loading="lazy">
+          </div>
+          <div class="dp-card__body">
+            <div class="dp-card__top">
+              <h3>Feather Soot</h3>
+              <span>$12</span>
+            </div>
+            <p>creamy, sweet milk chocolate</p>
+          </div>
+        </a>
+        <a href="/previews/drinkother-postcard/roasts/chimney-sweep/" class="dp-card">
+          <div class="dp-card__img">
+            <span class="dp-badge">Best Seller</span>
+            <img src="/images/audubon-chimney-swift-2-transparent.png" alt="Chimney Sweep" loading="lazy">
+          </div>
+          <div class="dp-card__body">
+            <div class="dp-card__top">
+              <h3>Chimney Sweep</h3>
+              <span>$12</span>
+            </div>
+            <p>dark chocolate, stone fruit, brown sugar</p>
+          </div>
+        </a></div>
+      </section>
+    
+            <section class="yw-ed-band">
+              <div class="yw-ed-approach">
+                <p class="yw-kicker">Our Approach</p>
+                <p>Yellow Wing Roasters roasts every bag to order in small batches for clarity, sweetness, and balance &mdash; delivered locally for free.</p>
+                <a href="/about/" style="color:var(--accent); font-weight:600; text-decoration:none; font-size:0.88rem;">About Us &rarr;</a>
+              </div>
+            </section>
+            <section class="yw-ed-band">
+              <div class="yw-ed-spot">
+                <div class="yw-ed-spot__media">
+                  <img src="/images/common-grackle-transparent.png" alt="Ethiopia Yirgacheffe" loading="lazy">
+                </div>
+                <div>
+                  <p class="yw-kicker">Spotlight</p>
+                  <h2>Ethiopia Yirgacheffe</h2>
+                  <p>A light, crisp, and easy-drinking cup with a floral jasmine aroma, bright lemon notes, and a smooth finish with a hint of cocoa and warm spice.</p>
+                  <a href="/previews/drinkother-postcard/roasts/ethiopia-yirgacheffe/" class="yw-btn">Shop Ethiopia Yirgacheffe</a>
+                </div>
+              </div>
+            </section>
+    </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; DrinkOther (Postcard) Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/drinkother-postcard/">Homepage</a>
+          <a href="/previews/drinkother-postcard/shop/">Shop Coffees</a>
+          <a href="/previews/drinkother-postcard/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/drinkother-postcard/roasts/early-bird/">Early Bird</a><a href="/previews/drinkother-postcard/roasts/feather-soot/">Feather Soot</a><a href="/previews/drinkother-postcard/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/drinkother-postcard/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/drinkother-postcard/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+</body>
+</html>

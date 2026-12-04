@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wingshot Collective — DrinkOther (Postcard) Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #fff9f1;
+      --surface: #faf7f2;
+      --surface2: #f2ece2;
+      --ink: #212121;
+      --muted: #6e5e54;
+      --rule: #e8e4dc;
+      --accent: #b45309;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+        .dp-wrap { max-width: 1140px; margin: 0 auto; padding: 2rem 24px 6rem; }
+        .dp-sw {
+          display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem;
+          margin: 0 auto 3rem; padding: 0.45rem; background: rgba(25,20,16,0.04); border-radius: 999px; width: fit-content;
+        }
+        .dp-sw-btn {
+          font-size: 0.82rem; font-weight: 600; color: #756a5f; padding: 0.42rem 1rem; border-radius: 999px; text-decoration: none;
+        }
+        .dp-sw-btn.is-active { background: #fff; color: #191410; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        .dp-grid-roast { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: start; }
+        @media (min-width: 860px) { .dp-grid-roast { grid-template-columns: 1.05fr 1fr; gap: 4rem; } }
+        .dp-stage {
+          position: sticky; top: 88px; background: #fff; border: 1px solid #e8e4dc; border-radius: 20px;
+          aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 3rem;
+          box-shadow: 0 4px 20px rgba(25,20,16,0.03);
+        }
+        @media (max-width: 859px) { .dp-stage { position: static; aspect-ratio: 4 / 3; padding: 2rem; } }
+        .dp-stage-badge {
+          position: absolute; top: 1.25rem; left: 1.25rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+          letter-spacing: 0.1em; padding: 0.35rem 0.75rem; background: rgba(25,20,16,0.05); color: #191410; border-radius: 999px;
+        }
+        .dp-stage img { max-width: 82%; max-height: 82%; object-fit: contain; filter: drop-shadow(0 12px 24px rgba(25,20,16,0.1)); }
+        .dp-eyebrow { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: #9c6d12; margin-bottom: 0.4rem; }
+        .dp-rtitle { font-size: clamp(2.2rem, 4.5vw, 3.3rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.025em; color: #191410; margin: 0 0 0.75rem; }
+        .dp-price { font-size: 1.6rem; font-weight: 600; color: #191410; margin-bottom: 1.25rem; }
+        .dp-price s { font-size: 1.15rem; font-weight: 400; color: #9c9186; margin-right: 0.4rem; }
+        .dp-desc { font-size: 1.02rem; line-height: 1.65; color: #756a5f; margin: 0 0 1.5rem; }
+        .dp-opt-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #756a5f; margin-bottom: 0.5rem; }
+        .dp-pills { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+        .dp-pill {
+          flex: 1; min-width: 68px; padding: 0.7rem 0.5rem; border: 1px solid #e8e4dc; border-radius: 8px;
+          background: #fff; color: #191410; font-family: var(--font-body); font-size: 0.9rem; font-weight: 600; cursor: pointer;
+        }
+        .dp-pill.is-active { background: #191410; color: #fff; border-color: #191410; }
+        .dp-select {
+          width: 100%; padding: 0.75rem 1rem; border: 1px solid #e8e4dc; border-radius: 8px; background: #fff;
+          color: #191410; font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; margin-bottom: 1.25rem;
+        }
+        .dp-atc {
+          width: 100%; padding: 1.05rem; border: none; border-radius: 999px; background: #191410; color: #fff;
+          font-family: var(--font-body); font-size: 1rem; font-weight: 600; cursor: pointer; margin-bottom: 1.5rem;
+        }
+        .dp-atc:hover { background: #000; }
+        .dp-acc { border-top: 1px solid #e8e4dc; }
+        .dp-acc-item { border-bottom: 1px solid #e8e4dc; }
+        .dp-acc-btn {
+          width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0;
+          background: transparent; border: none; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; color: #191410; cursor: pointer; text-align: left;
+        }
+        .dp-acc-btn::after { content: '+'; font-size: 1.25rem; font-weight: 400; color: #9c9186; }
+        .dp-acc-item.is-open .dp-acc-btn::after { content: '−'; }
+        .dp-acc-body { display: none; padding-bottom: 1.2rem; font-size: 0.92rem; line-height: 1.6; color: #756a5f; }
+        .dp-acc-item.is-open .dp-acc-body { display: block; }
+        .dp-ratio-item { display: flex; justify-content: space-between; padding: 0.45rem 0.7rem; background: rgba(25,20,16,0.03); border-radius: 6px; margin-bottom: 0.4rem; font-size: 0.86rem; }
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/drinkother-postcard/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/drinkother-postcard/">Home</a>
+          <a href="/previews/drinkother-postcard/shop/">Shop</a>
+          <a href="/previews/drinkother-postcard/subscriptions/" class="is-active">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+        <main class="dp-wrap">
+          <nav class="dp-sw" aria-label="Switch Item"><a href="/previews/drinkother-postcard/subscriptions/the-migrator/" class="dp-sw-btn">The Migrator</a><a href="/previews/drinkother-postcard/subscriptions/wingshot-collective/" class="dp-sw-btn is-active">Wingshot Collective</a><a href="/previews/drinkother-postcard/subscriptions/fledglings/" class="dp-sw-btn">Fledglings</a><a href="/previews/drinkother-postcard/subscriptions/murmurations/" class="dp-sw-btn">Murmurations</a><a href="/previews/drinkother-postcard/subscriptions/runts-rations/" class="dp-sw-btn">Runt&#x27;s Rations</a><a href="/previews/drinkother-postcard/subscriptions/rubber-duck-club/" class="dp-sw-btn">Rubber Duck Club</a></nav>
+          <div class="dp-grid-roast">
+            <div class="dp-stage">
+              <span class="dp-stage-badge">Every 4 Weeks</span>
+              <img src="/images/audubon-crosshair-transparent.png" alt="Wingshot Collective">
+            </div>
+            <div>
+              <div class="dp-eyebrow">Curated Club &middot; Espresso Subscription</div>
+              <h1 class="dp-rtitle">Wingshot Collective</h1>
+              <div class="dp-price"><s id="dpOrig" style="display:none;"></s><span id="dpPrice">$15</span></div>
+              <p class="dp-desc">Our espresso-focused monthly subscription. Each month, we pick a fresh 12oz bag of the roaster&#x27;s choice espresso exploration — built for espresso lovers.</p>
+
+              <div class="dp-opt-label">Bag Size</div>
+              <div class="dp-pills" id="dpSizes"><button type="button" class="dp-pill is-active" data-size="12oz" data-price="15" data-orig="15">12oz</button></div>
+
+              <div class="dp-opt-label">Grind</div>
+              <select class="dp-select" aria-label="Grind"><option>Whole Bean</option><option>Pour Over</option><option>Drip</option><option>Espresso</option><option>French Press</option></select>
+
+              <button type="button" class="dp-atc" id="dpAtc">Start Subscription (Preview)</button>
+
+              <div class="dp-acc">
+                <div class="dp-acc-item is-open">
+                  <button type="button" class="dp-acc-btn">Notes &amp; Delivery & Terms</button>
+                  <div class="dp-acc-body">
+                    <p style="margin:0 0 0.5rem;"><strong>Details:</strong> 12oz · Monthly</p>
+                    <p style="margin:0;"><strong>Delivery & Terms:</strong> Free local delivery · Pause or cancel anytime</p>
+                  </div>
+                </div>
+                <div class="dp-acc-item">
+                  <button type="button" class="dp-acc-btn">Schedule</button>
+                  <div class="dp-acc-body"><div class="dp-ratio-item"><span>Roasted to order every four weeks</span></div></div>
+                </div>
+                <div class="dp-acc-item">
+                  <button type="button" class="dp-acc-btn">Ornithology Field Note (Wingshot Collective)</button>
+                  <div class="dp-acc-body">Many birds of prey possess two foveae in each eye, giving them simultaneous telephoto and wide-angle vision to track fast-moving targets on the wing.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; DrinkOther (Postcard) Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/drinkother-postcard/">Homepage</a>
+          <a href="/previews/drinkother-postcard/shop/">Shop Coffees</a>
+          <a href="/previews/drinkother-postcard/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/drinkother-postcard/roasts/early-bird/">Early Bird</a><a href="/previews/drinkother-postcard/roasts/feather-soot/">Feather Soot</a><a href="/previews/drinkother-postcard/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/drinkother-postcard/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/drinkother-postcard/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  <script>
+        (function(){
+          var pEl = document.getElementById('dpPrice'), oEl = document.getElementById('dpOrig'), atc = document.getElementById('dpAtc');
+          document.querySelectorAll('#dpSizes .dp-pill').forEach(function(b){
+            b.addEventListener('click', function(){
+              document.querySelectorAll('#dpSizes .dp-pill').forEach(function(x){x.classList.remove('is-active');});
+              b.classList.add('is-active');
+              pEl.textContent = '$' + b.dataset.price;
+              if (b.dataset.price !== b.dataset.orig) { oEl.textContent = '$' + b.dataset.orig; oEl.style.display = 'inline'; }
+              else { oEl.style.display = 'none'; }
+            });
+          });
+          document.querySelectorAll('.dp-acc-btn').forEach(function(btn){
+            btn.addEventListener('click', function(){ btn.parentElement.classList.toggle('is-open'); });
+          });
+          atc.addEventListener('click', function(){ var prev = atc.textContent; atc.textContent = 'Added to Preview Cart ✓'; setTimeout(function(){ atc.textContent = prev; }, 1400); });
+        })();
+        </script>
+</body>
+</html>

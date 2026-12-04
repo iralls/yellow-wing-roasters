@@ -1,0 +1,550 @@
+---
+layout: null
+title: Yellow Wing Roasters — Sey × Parlor Preview
+permalink: /home-sey-parlor/
+---
+{%- assign default_bag_size = site.data.bag_sizes | where: "default", true | map: "id" | first -%}
+{%- assign active_roasts = site.roasts | where_exp: "item", "item.status != 'flown_south'" | where_exp: "item", "item.status != 'archived'" | sort: "order" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon.png' | relative_url }}">
+  <style>
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('{{ "/fonts/figtree-latin.woff2" | relative_url }}') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('{{ "/fonts/lora-italic-latin.woff2" | relative_url }}') format('woff2');
+    }
+
+    :root {
+      --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --bg: #fcfbfa;
+      --matte: #f6f3ef;
+      --ink: #2c1e14;
+      --muted: #6e5e54;
+      --rule: #e6e0d5;
+      --accent: #9c6d12;
+      --dark: #302010;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ── Parlor-style Announcement Bar + Clean Header ── */
+    .sp-announce {
+      background: var(--dark);
+      color: #ffffff;
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.55rem 1rem;
+    }
+
+    .sp-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+    }
+
+    .sp-header__inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 64px);
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .sp-wordmark {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .sp-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+
+    .sp-nav a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .sp-nav a:hover {
+      color: var(--accent);
+    }
+
+    /* ── Container & Shared Typographic Helpers ── */
+    .sp-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 64px);
+    }
+
+    .sp-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.85rem;
+    }
+
+    .sp-btn {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.95rem 2.1rem;
+      background: var(--dark);
+      color: #ffffff;
+      border: 1px solid var(--dark);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sp-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .sp-btn--outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .sp-btn--outline:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* ── 1. Parlor-style Large Hero Showcase ── */
+    .sp-hero {
+      padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(3rem, 5vw, 4.5rem);
+    }
+
+    .sp-hero__stage {
+      background: var(--matte);
+      border: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      min-height: 480px;
+    }
+
+    @media (min-width: 960px) {
+      .sp-hero__stage {
+        grid-template-columns: 1.05fr 1fr;
+      }
+    }
+
+    .sp-hero__copy {
+      padding: clamp(2.5rem, 5vw, 4.75rem);
+    }
+
+    .sp-hero__title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0 0 1.25rem;
+    }
+
+    .sp-hero__sub {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0 0 2rem;
+      max-width: 30rem;
+    }
+
+    .sp-hero__actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .sp-hero__visual {
+      margin: 0;
+      padding: clamp(2rem, 5vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sp-hero__visual img {
+      max-height: 440px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* ── 2. Centered Editorial Statement ── */
+    .sp-statement {
+      text-align: center;
+      padding: clamp(3rem, 6vw, 5.5rem) 1rem;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+    }
+
+    .sp-statement__text {
+      font-family: "Lora", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.35rem, 2.4vw, 2rem);
+      line-height: 1.5;
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+
+    /* ── 3. Perennial Offerings (Large-Plate 3-Up Grid) ── */
+    .sp-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .sp-section-title {
+      font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .sp-view-all {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 0.15rem;
+    }
+
+    .sp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-bottom: clamp(4rem, 7vw, 6.5rem);
+    }
+
+    .sp-card {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sp-card__plate {
+      background: var(--matte);
+      border: 1px solid var(--rule);
+      padding: 2.5rem 2rem;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.15rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .sp-card:hover .sp-card__plate {
+      border-color: var(--ink);
+    }
+
+    .sp-card__plate img {
+      max-height: 220px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sp-card__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .sp-card__title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .sp-card__price {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .sp-card__notes {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* ── 4. Large-Image Feature Band (Subscriptions & Flights) ── */
+    .sp-feature {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: clamp(4rem, 7vw, 6.5rem);
+      padding-top: 3.5rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    @media (min-width: 960px) {
+      .sp-feature {
+        grid-template-columns: 1.25fr 1fr;
+        gap: 4.5rem;
+      }
+
+      .sp-feature--reverse .sp-feature__media {
+        order: 2;
+      }
+    }
+
+    .sp-feature__media {
+      background: var(--matte);
+      border: 1px solid var(--rule);
+      padding: clamp(2.5rem, 5vw, 4rem);
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sp-feature__media img {
+      max-height: 340px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sp-feature__title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 0 0 1rem;
+    }
+
+    .sp-feature__copy {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0 0 1.75rem;
+    }
+
+    /* ── 5. Footer ── */
+    .sp-footer {
+      background: var(--matte);
+      border-top: 1px solid var(--rule);
+      padding: 3.5rem 0 4rem;
+    }
+
+    .sp-footer__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .sp-footer p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .sp-footer__form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .sp-footer__form input[type="email"] {
+      flex: 1 1 180px;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--rule);
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sp-announce">
+    Free local hand delivery in {{ site.local_delivery_towns | join: ", " }}
+  </div>
+
+  <header class="sp-header">
+    <div class="sp-header__inner">
+      <a href="{{ '/' | relative_url }}" class="sp-wordmark">Yellow Wing Roasters</a>
+      <nav class="sp-nav" aria-label="Primary Navigation">
+        <a href="{{ '/shop/' | relative_url }}">Shop</a>
+        <a href="{{ '/subscriptions/' | relative_url }}">Subscriptions</a>
+        <a href="{{ '/flights/peck-your-own/' | relative_url }}">Flights</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/cart/' | relative_url }}">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="sp-wrap">
+    <!-- ── 1. Large Hero Stage ── -->
+    <section class="sp-hero">
+      <div class="sp-hero__stage">
+        <div class="sp-hero__copy">
+          <p class="sp-eyebrow">Guilford, Connecticut</p>
+          <h1 class="sp-hero__title">Small-batch coffee, roasted fresh to order.</h1>
+          <p class="sp-hero__sub">
+            {{ site.slogan }} &mdash; Signature blends, rotating single origins, and custom tasting flights crafted on the Connecticut shoreline.
+          </p>
+          <div class="sp-hero__actions">
+            <a href="{{ '/shop/' | relative_url }}" class="sp-btn">Explore Coffees</a>
+            <a href="{{ '/subscriptions/' | relative_url }}" class="sp-btn sp-btn--outline">Subscriptions</a>
+          </div>
+        </div>
+        <figure class="sp-hero__visual">
+          <img src="{{ '/images/audubon-feather-transparent.png' | relative_url }}" alt="Yellow Wing Roasters Feather" fetchpriority="high" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── 2. Editorial Statement ── -->
+    <section class="sp-statement">
+      <p class="sp-statement__text">
+        &ldquo;Established in 2026, Yellow Wing Roasters pairs approachable house blends with expressive seasonal single origins&mdash;never sitting on a shelf.&rdquo;
+      </p>
+    </section>
+
+    <!-- ── 3. Perennial & Featured Offerings (Large-Plate Grid) ── -->
+    <section>
+      <div class="sp-section-head">
+        <h2 class="sp-section-title">Explore Our Offerings</h2>
+        <a href="{{ '/shop/' | relative_url }}" class="sp-view-all">View Full Menu</a>
+      </div>
+      <div class="sp-grid">
+        {% for roast in active_roasts limit: 3 %}
+          <a href="{{ roast.url | relative_url }}" class="sp-card">
+            <div class="sp-card__plate">
+              <img src="{{ '/images/' | append: roast.mascot_file | relative_url }}" alt="{{ roast.title }}" loading="lazy" decoding="async">
+            </div>
+            <div class="sp-card__top">
+              <h3 class="sp-card__title">{{ roast.title }}</h3>
+              <span class="sp-card__price">${{ roast.price[default_bag_size] }}</span>
+            </div>
+            <p class="sp-card__notes">{{ roast.tasting_notes | capitalize }}</p>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- ── 4. Large-Image Feature Sections ── -->
+    <section class="sp-feature sp-feature--reverse">
+      <figure class="sp-feature__media">
+        <img src="{{ '/images/albatross-family-transparent.png' | relative_url }}" alt="Yellow Wing Roasters Subscriptions" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="sp-eyebrow">Every Four Weeks</p>
+        <h2 class="sp-feature__title">Curated Roaster&rsquo;s Choice Subscriptions</h2>
+        <p class="sp-feature__copy">
+          From Fledglings to The Migrator, let our roasting team keep your pantry stocked with fresh batches delivered right to your door. Pause, resume, or adjust anytime.
+        </p>
+        <a href="{{ '/subscriptions/' | relative_url }}" class="sp-btn sp-btn--outline">View Subscriptions</a>
+      </div>
+    </section>
+
+    <section class="sp-feature">
+      <figure class="sp-feature__media">
+        <img src="{{ '/images/audubon-peck-your-own-transparent.png' | relative_url }}" alt="Peck Your Own Tasting Flight" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="sp-eyebrow">Tasting Flights</p>
+        <h2 class="sp-feature__title">Peck Your Own Flight</h2>
+        <p class="sp-feature__copy">
+          Not sure where to start? Build a custom multi-bag tasting flight across our signature blends and rotating single origins, or take our quick Roast Quiz.
+        </p>
+        <a href="{{ '/flights/peck-your-own/' | relative_url }}" class="sp-btn sp-btn--outline">Build a Flight</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sp-footer">
+    <div class="sp-wrap">
+      <div class="sp-footer__grid">
+        <div>
+          <p class="sp-eyebrow">Pigeon Post</p>
+          <p>Sign up for fresh roast releases, seasonal arrivals, and restocks.</p>
+          <form action="{{ site.google_forms.pigeon_post.url }}" method="POST" target="_blank" class="sp-footer__form">
+            <input type="email" name="{{ site.google_forms.pigeon_post.entries.email }}" placeholder="Email address" aria-label="Email address" required>
+            <button type="submit" class="sp-btn">Join</button>
+          </form>
+        </div>
+        <div>
+          <p class="sp-eyebrow">Roastery</p>
+          <p>
+            Guilford, Connecticut<br>
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+          </p>
+        </div>
+        <div>
+          <p class="sp-eyebrow">Community</p>
+          <p>
+            <a href="{{ '/partners/' | relative_url }}">Partner Roasts</a><br>
+            <a href="https://www.instagram.com/yellowwingroasters/" target="_blank" rel="noopener noreferrer">@yellowwingroasters</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

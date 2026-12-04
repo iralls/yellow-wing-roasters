@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Melike Turgut Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #eaece5;
+      --surface: #f4f5f0;
+      --surface2: #e0e3d9;
+      --ink: #1c1d1a;
+      --muted: #61635c;
+      --rule: rgba(28, 29, 26, 0.12);
+      --accent: #1c1d1a;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: Georgia, 'Times New Roman', serif;
+      --font-italic: 'Lora', Georgia, serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+    .mk-stage {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: clamp(3rem, 7vw, 5.5rem) 20px 2rem;
+      text-align: center;
+    }
+    .mk-headline {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+      line-height: 1.08;
+      margin: 0 0 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .mk-headline em { font-family: var(--font-italic); font-style: italic; }
+    .mk-tokens {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin: 2rem auto 2.5rem;
+    }
+    .mk-token {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 1rem 0.55rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--tone, #f4f5f0);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(28, 29, 26, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .mk-token:hover, .mk-token.is-active {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(28, 29, 26, 0.12);
+      border-color: var(--ink);
+    }
+    .mk-token img { width: 28px; height: 28px; object-fit: contain; }
+    .mk-panel {
+      background: #f4f5f0;
+      border: 1px solid var(--rule);
+      border-radius: 22px;
+      padding: clamp(1.75rem, 4vw, 3rem);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+      text-align: left;
+    }
+    @media (min-width: 760px) { .mk-panel { grid-template-columns: 0.8fr 1.2fr; } }
+    .mk-panel__img {
+      background: #eaece5;
+      border-radius: 16px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .mk-panel__img img { max-height: 220px; object-fit: contain; }
+    .mk-panel h2 { font-family: var(--font-display); font-weight: 400; font-size: 2rem; margin: 0 0 0.4rem; }
+    .mk-panel__notes { font-family: var(--font-italic); color: var(--muted); margin: 0 0 1rem; }
+    .mk-panel__desc { color: var(--ink); line-height: 1.65; margin: 0 0 1.5rem; font-size: 0.96rem; }
+    
+        .yw-ed-band { border-top: 1px solid var(--rule); padding: clamp(3rem, 6vw, 5rem) clamp(20px, 4vw, 56px); max-width: 1240px; margin: 0 auto; }
+        .yw-ed-approach { text-align: center; max-width: 58ch; margin: 0 auto; }
+        .yw-ed-approach p { color: var(--muted); line-height: 1.8; margin: 0 0 1.25rem; font-size: 1.02rem; }
+        .yw-ed-spot { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+        @media (min-width: 820px) { .yw-ed-spot { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+        .yw-ed-spot__media { background: var(--surface); border-radius: var(--radius); padding: 2.5rem; display: flex; align-items: center; justify-content: center; min-height: 320px; }
+        .yw-ed-spot__media img { max-height: 260px; object-fit: contain; }
+        .yw-ed-spot h2 { font-family: var(--font-display); font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 500; margin: 0 0 0.85rem; }
+        .yw-ed-spot p { color: var(--muted); line-height: 1.7; margin: 0 0 1.5rem; max-width: 44ch; }
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/melike/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/melike/" class="is-active">Home</a>
+          <a href="/previews/melike/shop/">Shop</a>
+          <a href="/previews/melike/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+    <main class="mk-stage">
+      <p class="yw-kicker">Yellow Wing Roasters &middot; Guilford, CT</p>
+      <h1 class="mk-headline">Wake up <em>with a chirp</em></h1>
+      <p style="color:var(--muted); max-width:44ch; margin:0 auto;">Tap any roast charm in the central menu to preview it below, or jump straight into the shop &amp; clubs.</p>
+
+      <div class="mk-tokens" role="group" aria-label="Central Showcase Menu">
+        
+        <button type="button" class="mk-token is-active" style="--tone:#f3e6a8;"
+          data-title="Early Bird"
+          data-notes="milk chocolate, caramel, smooth body"
+          data-desc="Our signature house blend, modeled after Willoughby&#x27;s. It&#x27;s balanced and smooth, pairing a rich cocoa and caramel sweetness with just a hint of bright fruit to keep things interesting. Easy-drinking, consistent, and great however you like to brew it."
+          data-price="$12"
+          data-img="/images/american-robin-transparent.png"
+          data-url="/previews/melike/roasts/early-bird/">
+          <img src="/images/american-robin-transparent.png" alt="Early Bird">
+          <span>Early Bird</span>
+        </button>
+        <button type="button" class="mk-token" style="--tone:#cfe0ec;"
+          data-title="Feather Soot"
+          data-notes="creamy, sweet milk chocolate"
+          data-desc="A rich, classic dark roast with a smooth milk chocolate finish and a heavy, satisfying body."
+          data-price="$12"
+          data-img="/images/audubon-canary-transparent.png"
+          data-url="/previews/melike/roasts/feather-soot/">
+          <img src="/images/audubon-canary-transparent.png" alt="Feather Soot">
+          <span>Feather Soot</span>
+        </button>
+        <button type="button" class="mk-token" style="--tone:#f2d5d0;"
+          data-title="Chimney Sweep"
+          data-notes="dark chocolate, stone fruit, brown sugar"
+          data-desc="This is our everyday espresso—smooth, rich, and balanced. It’s got a rich milk chocolate base that feels clean and polished, with just enough sweetness to keep it interesting. It’s smooth enough to drink as a straight shot, but it has the bright, balanced finish that makes a great, punchy cappuccino."
+          data-price="$12"
+          data-img="/images/audubon-chimney-swift-2-transparent.png"
+          data-url="/previews/melike/roasts/chimney-sweep/">
+          <img src="/images/audubon-chimney-swift-2-transparent.png" alt="Chimney Sweep">
+          <span>Chimney Sweep</span>
+        </button>
+        <button type="button" class="mk-token" style="--tone:#cde3d4;"
+          data-title="Lil&#x27; Sipper"
+          data-notes="peach, brown sugar"
+          data-desc="Our lightest blend—crisp, refreshing, and easy-drinking. Built for anyone who enjoys a brighter cup with a clean, smooth finish and zero bitter bite. Great brewed as a pour-over, drip, or a lighter espresso."
+          data-price="$12"
+          data-img="/images/audubon-hummingbird-transparent.png"
+          data-url="/previews/melike/roasts/lil-sipper/">
+          <img src="/images/audubon-hummingbird-transparent.png" alt="Lil&#x27; Sipper">
+          <span>Lil&#x27; Sipper</span>
+        </button>
+        <button type="button" class="mk-token" style="--tone:#ddd6ec;"
+          data-title="Brazil Faz Santa Ines"
+          data-notes="dark berry, cocoa, sweet finish"
+          data-desc="Rich and full-bodied with a long, mouth-coating finish and subtle dark berry sweetness. Smooth, clean, and well-suited for espresso as well as drip or French press."
+          data-price="$12"
+          data-img="/images/black-capped-chickadee-transparent.png"
+          data-url="/previews/melike/roasts/brazil-faz-santa-ines/">
+          <img src="/images/black-capped-chickadee-transparent.png" alt="Brazil Faz Santa Ines">
+          <span>Brazil Faz Santa Ines</span>
+        </button>
+        <button type="button" class="mk-token" style="--tone:#f3e6a8;"
+          data-title="Colombia Supremo"
+          data-notes="cocoa, peach, apricot, sweet finish"
+          data-desc="A crisp, sweet Colombian coffee with a cocoa aroma. Easy to drink, with flavors of fresh peach and apricot and a bright, clean finish."
+          data-price="$12"
+          data-img="/images/audubon-bluebird-transparent.png"
+          data-url="/previews/melike/roasts/colombia-supremo/">
+          <img src="/images/audubon-bluebird-transparent.png" alt="Colombia Supremo">
+          <span>Colombia Supremo</span>
+        </button>
+        <button type="button" class="mk-token" style="--tone:#cfe0ec;"
+          data-title="Guatemala Antigua"
+          data-notes="dark chocolate, toasted nut, caramel"
+          data-desc="A rich, comforting cup with a deep, velvety body. You&#x27;ll get classic notes of dark chocolate and toasted spice, with a smooth, lingering sweetness."
+          data-price="$12"
+          data-img="/images/audubon-osprey-transparent.png"
+          data-url="/previews/melike/roasts/guatemala-antigua/">
+          <img src="/images/audubon-osprey-transparent.png" alt="Guatemala Antigua">
+          <span>Guatemala Antigua</span>
+        </button>
+        <button type="button" class="mk-token" style="--tone:#f2d5d0;"
+          data-title="Sumatra Mandheling Fair Trade Organic"
+          data-notes="earthy, smoky, hazelnut, cedar"
+          data-desc="A full-bodied, earthy coffee with rich notes of smoky cedar, tobacco, and roasted hazelnut, balanced by a deep, syrupy mouthfeel and a smooth, low-acidity finish."
+          data-price="$12"
+          data-img="/images/audubon-grey-catbird-transparent.png"
+          data-url="/previews/melike/roasts/sumatra-mandheling/">
+          <img src="/images/audubon-grey-catbird-transparent.png" alt="Sumatra Mandheling Fair Trade Organic">
+          <span>Sumatra Mandheling Fair Trade Organic</span>
+        </button>
+        <button type="button" class="mk-token" style="--tone:#cde3d4;"
+          data-title="Peru Fair Trade Organic"
+          data-notes="dark chocolate, red apple, berry"
+          data-desc="A balanced, easy-drinking cup pairing smooth dark chocolate with crisp red apple and sweet berries."
+          data-price="$12"
+          data-img="/images/audubon-killdeer-transparent.png"
+          data-url="/previews/melike/roasts/peru-fair-trade-organic/">
+          <img src="/images/audubon-killdeer-transparent.png" alt="Peru Fair Trade Organic">
+          <span>Peru Fair Trade Organic</span>
+        </button>
+        <button type="button" class="mk-token" style="--tone:#ddd6ec;"
+          data-title="Ethiopia Yirgacheffe"
+          data-notes="jasmine, lemon, light cocoa, warm spice"
+          data-desc="A light, crisp, and easy-drinking cup with a floral jasmine aroma, bright lemon notes, and a smooth finish with a hint of cocoa and warm spice."
+          data-price="$12"
+          data-img="/images/common-grackle-transparent.png"
+          data-url="/previews/melike/roasts/ethiopia-yirgacheffe/">
+          <img src="/images/common-grackle-transparent.png" alt="Ethiopia Yirgacheffe">
+          <span>Ethiopia Yirgacheffe</span>
+        </button>
+        <a href="/previews/melike/shop/" class="mk-token" style="--tone:#ffffff; text-decoration:none;"><span>All Roasts &rarr;</span></a>
+        <a href="/previews/melike/subscriptions/" class="mk-token" style="--tone:#e0e3d9; text-decoration:none;"><span>Subscriptions &rarr;</span></a>
+      </div>
+
+      <section class="mk-panel" id="mkPanel">
+        <div class="mk-panel__img">
+          <img id="mkImg" src="/images/american-robin-transparent.png" alt="Early Bird">
+        </div>
+        <div>
+          <p class="yw-kicker" id="mkPrice">$12 &middot; 12oz</p>
+          <h2 id="mkTitle">Early Bird</h2>
+          <p class="mk-panel__notes" id="mkNotes">milk chocolate, caramel, smooth body</p>
+          <p class="mk-panel__desc" id="mkDesc">Our signature house blend, modeled after Willoughby&#x27;s. It&#x27;s balanced and smooth, pairing a rich cocoa and caramel sweetness with just a hint of bright fruit to keep things interesting. Easy-drinking, consistent, and great however you like to brew it.</p>
+          <a id="mkLink" href="/previews/melike/roasts/early-bird/" class="yw-btn" style="border-radius:999px;">Open Early Bird &rarr;</a>
+        </div>
+      </section>
+    
+            <section class="yw-ed-band">
+              <div class="yw-ed-approach">
+                <p class="yw-kicker">Our Approach</p>
+                <p>Yellow Wing Roasters roasts every bag to order in small batches for clarity, sweetness, and balance &mdash; delivered locally for free.</p>
+                <a href="/about/" style="color:var(--accent); font-weight:600; text-decoration:none; font-size:0.88rem;">About Us &rarr;</a>
+              </div>
+            </section>
+    </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Melike Turgut Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/melike/">Homepage</a>
+          <a href="/previews/melike/shop/">Shop Coffees</a>
+          <a href="/previews/melike/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/melike/roasts/early-bird/">Early Bird</a><a href="/previews/melike/roasts/feather-soot/">Feather Soot</a><a href="/previews/melike/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/melike/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/melike/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  <script>
+    (function(){
+      document.querySelectorAll('.mk-token[data-title]').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          document.querySelectorAll('.mk-token').forEach(function(b){b.classList.remove('is-active');});
+          btn.classList.add('is-active');
+          document.getElementById('mkImg').src = btn.dataset.img;
+          document.getElementById('mkImg').alt = btn.dataset.title;
+          document.getElementById('mkTitle').textContent = btn.dataset.title;
+          document.getElementById('mkNotes').textContent = btn.dataset.notes;
+          document.getElementById('mkDesc').textContent = btn.dataset.desc;
+          document.getElementById('mkPrice').textContent = btn.dataset.price + ' · 12oz';
+          var link = document.getElementById('mkLink');
+          link.href = btn.dataset.url;
+          link.textContent = 'Open ' + btn.dataset.title + ' →';
+        });
+      });
+    })();
+    </script>
+</body>
+</html>

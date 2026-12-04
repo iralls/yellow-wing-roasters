@@ -1,0 +1,258 @@
+---
+layout: null
+title: Yellow Wing Roasters — Japanese Ma / Kvadrat Quietude Preview
+permalink: /home-ma/
+---
+{%- assign default_bag_size = site.data.bag_sizes | where: "default", true | map: "id" | first -%}
+{%- assign active_roasts = site.roasts | where_exp: "item", "item.status != 'flown_south'" | where_exp: "item", "item.status != 'archived'" | sort: "order" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon.png' | relative_url }}">
+  <style>
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 600;
+      font-display: swap;
+      src: url('{{ "/fonts/figtree-latin.woff2" | relative_url }}') format('woff2');
+    }
+
+    :root {
+      --bg: #fafaf8;
+      --stone: #f1f0ec;
+      --ink: #1d1d1b;
+      --muted: #7a7974;
+      --hair: rgba(29, 29, 27, 0.09);
+      --sans: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .ma-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 6vw, 64px);
+    }
+
+    /* ── Whisper Header ── */
+    .ma-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2.5rem 0;
+    }
+
+    .ma-brand {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .ma-nav {
+      display: flex;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .ma-nav a {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.25s ease;
+    }
+
+    .ma-nav a:hover { color: var(--ink); }
+
+    /* ── Monolithic Hero (Vast Negative Space) ── */
+    .ma-hero {
+      padding: clamp(4rem, 12vw, 9rem) 0 clamp(5rem, 12vw, 9rem);
+      text-align: center;
+    }
+
+    .ma-hero__plate {
+      width: min(260px, 60vw);
+      margin: 0 auto 3.5rem;
+    }
+
+    .ma-hero__title {
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      font-weight: 300;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: 0 0 1.25rem;
+    }
+
+    .ma-hero__sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 40ch;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+    }
+
+    .ma-link {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border: 1px solid var(--ink);
+      display: inline-block;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .ma-link:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* ── Quiet Museum Plates ── */
+    .ma-series {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4.5rem, 10vw, 8rem);
+      padding-bottom: 6rem;
+    }
+
+    .ma-piece {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 720px) {
+      .ma-piece {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+      }
+      .ma-piece--alt .ma-piece__frame { order: 2; }
+      .ma-piece--alt .ma-piece__meta { order: 1; text-align: right; }
+    }
+
+    .ma-piece__frame {
+      background: var(--stone);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+    }
+
+    .ma-piece__frame img {
+      max-height: 75%;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ma-piece:hover .ma-piece__frame img {
+      transform: translateY(-4px);
+    }
+
+    .ma-num {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .ma-piece__title {
+      font-size: 1.45rem;
+      font-weight: 400;
+      margin: 0 0 0.6rem;
+    }
+
+    .ma-piece__notes {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0 0 1.25rem;
+    }
+
+    .ma-piece__price {
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+    }
+
+    /* ── Quiet Footer ── */
+    .ma-foot {
+      border-top: 1px solid var(--hair);
+      padding: 3rem 0 4.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="ma-wrap">
+    <header class="ma-head">
+      <a href="{{ '/' | relative_url }}" class="ma-brand">Yellow Wing</a>
+      <nav class="ma-nav" aria-label="Primary Navigation">
+        <a href="{{ '/shop/' | relative_url }}">Shop</a>
+        <a href="{{ '/subscriptions/' | relative_url }}">Subscriptions</a>
+        <a href="{{ '/flights/peck-your-own/' | relative_url }}">Flights</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/cart/' | relative_url }}">Cart</a>
+      </nav>
+    </header>
+
+    <section class="ma-hero">
+      <div class="ma-hero__plate">
+        <img src="{{ '/images/audubon-feather-transparent.png' | relative_url }}" alt="Yellow Wing Roasters Feather" fetchpriority="high" decoding="async">
+      </div>
+      <h1 class="ma-hero__title">{{ site.slogan }}</h1>
+      <p class="ma-hero__sub">
+        Roasted to order in Guilford, Connecticut. Small-batch coffees presented without noise.
+      </p>
+      <a href="{{ '/shop/' | relative_url }}" class="ma-link">View All Roasts</a>
+    </section>
+
+    <section class="ma-series" aria-label="Featured Roasts">
+      {% for roast in active_roasts limit: 4 %}
+        {% assign mod = forloop.index | modulo: 2 %}
+        <a href="{{ roast.url | relative_url }}" class="ma-piece {% if mod == 0 %}ma-piece--alt{% endif %}">
+          <div class="ma-piece__frame">
+            <img src="{{ '/images/' | append: roast.mascot_file | relative_url }}" alt="{{ roast.title }}" loading="lazy" decoding="async">
+          </div>
+          <div class="ma-piece__meta">
+            <div class="ma-num">0{{ forloop.index }}</div>
+            <h2 class="ma-piece__title">{{ roast.title }}</h2>
+            <p class="ma-piece__notes">{{ roast.tasting_notes | capitalize }}.</p>
+            <div class="ma-piece__price">${{ roast.price[default_bag_size] }} &middot; {{ default_bag_size }}</div>
+          </div>
+        </a>
+      {% endfor %}
+    </section>
+
+    <footer class="ma-foot">
+      <div>Yellow Wing Roasters &middot; Guilford, CT &middot; <a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+      <div>Hand delivery: {{ site.local_delivery_towns | join: ", " }}</div>
+    </footer>
+  </div>
+</body>
+</html>

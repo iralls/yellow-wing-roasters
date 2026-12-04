@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Sey Editorial Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f5;
+      --surface2: #ededeb;
+      --ink: #111111;
+      --muted: #666664;
+      --rule: #e2e2df;
+      --accent: #111111;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+    .sy-hero {
+      min-height: 76vh;
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--rule);
+    }
+    @media (min-width: 860px) { .sy-hero { grid-template-columns: 0.95fr 1.05fr; } }
+    .sy-hero__copy {
+      padding: clamp(3rem, 7vw, 6rem) clamp(24px, 5vw, 64px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .sy-hero__copy h1 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.04;
+      margin: 0 0 1.25rem;
+    }
+    .sy-hero__copy p { color: var(--muted); line-height: 1.7; margin: 0 0 2rem; max-width: 42ch; }
+    .sy-hero__stage {
+      background: #e4ebe5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(3rem, 6vw, 5rem);
+      min-height: 420px;
+    }
+    .sy-hero__stage img { max-height: min(460px, 54vh); object-fit: contain; }
+
+    .sy-approach-band {
+      padding: clamp(4rem, 8vw, 6.5rem) clamp(24px, 5vw, 64px);
+      text-align: center;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sy-approach-band h2 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin: 0 0 1.5rem;
+    }
+    .sy-approach-band p {
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 0 auto 1.75rem;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+    .sy-approach-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .sy-approach-links a { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink); text-underline-offset: 4px; }
+
+    .sy-split { display: grid; grid-template-columns: 1fr; border-bottom: 1px solid var(--rule); }
+    @media (min-width: 820px) {
+      .sy-split { grid-template-columns: 1fr 1fr; min-height: 54vh; }
+      .sy-split--flip .sy-split__stage { order: 2; }
+    }
+    .sy-split__copy { padding: clamp(3rem, 6vw, 5rem) clamp(24px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .sy-split__copy h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); font-weight: 500; margin: 0 0 1rem; }
+    .sy-split__copy p { color: var(--muted); line-height: 1.7; margin: 0 0 1.75rem; max-width: 44ch; }
+    .sy-split__stage { background: #f5f5f3; display: flex; justify-content: center; align-items: center; padding: 3.5rem; min-height: 380px; }
+    .sy-split__stage img { max-height: min(380px, 44vh); object-fit: contain; }
+
+    .sy-news-item { border-top: 1px solid var(--rule); padding: 1rem 0; width: 100%; }
+    .sy-news-item:last-child { border-bottom: 1px solid var(--rule); }
+    .sy-news-item h3 { font-size: 0.95rem; font-weight: 600; margin: 0 0 0.3rem; }
+    .sy-news-item p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+    
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/sey-editorial/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/sey-editorial/" class="is-active">Home</a>
+          <a href="/previews/sey-editorial/shop/">Shop</a>
+          <a href="/previews/sey-editorial/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+    <main>
+      <section class="sy-hero">
+        <div class="sy-hero__copy">
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Roasted to Order</p>
+          <h1>Drink Beautiful Coffee</h1>
+          <p>Explore a spectrum of bright single origins and balanced daily blends, roasted to order in small batches with free local delivery.</p>
+          <a class="yw-btn" href="/previews/sey-editorial/shop/">Shop Coffees</a>
+        </div>
+        <div class="sy-hero__stage">
+          <img src="/images/audubon-feather-transparent.png" alt="Yellow Wing Roasters Feather">
+        </div>
+      </section>
+
+      <section class="sy-approach-band">
+        <h2>Our Approach</h2>
+        <p>Yellow Wing Roasters is a small-batch micro-roastery dedicated to roasting vibrant, approachable coffees to order. Rather than sitting on warehouse shelves, every bag is roasted fresh for peak clarity and sweetness and delivered locally for free.</p>
+        <div class="sy-approach-links">
+          <a href="/about/">About Us</a>
+          <a href="/previews/sey-editorial/shop/">View Full Menu</a>
+        </div>
+      </section>
+
+      <section class="sy-split">
+        <div class="sy-split__stage" style="background:#ebe4dc;">
+          <img src="/images/audubon-delivery-box-transparent.png" alt="Yellow Wing Subscriptions">
+        </div>
+        <div class="sy-split__copy">
+          <p class="yw-kicker">Subscriptions</p>
+          <h2>Yellow Wing Subscriptions</h2>
+          <p>Receive a curated selection of seasonal single origins or your favorite daily blend every four weeks — roasted fresh to order, with free local delivery and one-click pause or cancel.</p>
+          <a class="yw-btn yw-btn--ghost" href="/previews/sey-editorial/subscriptions/">Learn More</a>
+        </div>
+      </section>
+
+      <section class="sy-split sy-split--flip">
+        <div class="sy-split__stage" style="background:#e2e6ee;">
+          <img src="/images/common-grackle-transparent.png" alt="Ethiopia Yirgacheffe">
+        </div>
+        <div class="sy-split__copy">
+          <p class="yw-kicker">Spotlight</p>
+          <h2>Ethiopia Yirgacheffe</h2>
+          <p>A light, crisp, and easy-drinking cup with a floral jasmine aroma, bright lemon notes, and a smooth finish with a hint of cocoa and warm spice.</p>
+          <a class="yw-btn" href="/previews/sey-editorial/roasts/ethiopia-yirgacheffe/">Shop Ethiopia Yirgacheffe</a>
+        </div>
+      </section>
+
+      <section class="sy-split" style="border-bottom:none;">
+        <div class="sy-split__stage" style="background:#eee6dc;">
+          <img src="/images/audubon-goldfinch-transparent.png" alt="Roastery Notes &amp; Releases">
+        </div>
+        <div class="sy-split__copy">
+          <p class="yw-kicker">Notes &amp; Releases</p>
+          <h2>From the Roastery</h2>
+          <div style="width:100%; margin-bottom:1.5rem;">
+            <div class="sy-news-item">
+              <h3>Freshly Roasted Weekly Batches</h3>
+              <p>Every order is roasted in small lots and delivered locally — whole bean or ground for pour-over, drip, or espresso.</p>
+            </div>
+            <div class="sy-news-item">
+              <h3>Peck Your Own Tasting Flights</h3>
+              <p>Explore four 4oz sample bags side by side to discover your favorite roast profile. <a href="/flights/peck-your-own/" style="color:var(--ink);">Explore flights &rarr;</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Sey Editorial Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/sey-editorial/">Homepage</a>
+          <a href="/previews/sey-editorial/shop/">Shop Coffees</a>
+          <a href="/previews/sey-editorial/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/sey-editorial/roasts/early-bird/">Early Bird</a><a href="/previews/sey-editorial/roasts/feather-soot/">Feather Soot</a><a href="/previews/sey-editorial/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/sey-editorial/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/sey-editorial/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+</body>
+</html>

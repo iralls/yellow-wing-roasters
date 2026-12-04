@@ -1,0 +1,420 @@
+---
+layout: null
+title: Yellow Wing Roasters — Dieter Rams / Swiss Functional Grid Preview
+permalink: /home-rams/
+---
+{%- assign default_bag_size = site.data.bag_sizes | where: "default", true | map: "id" | first -%}
+{%- assign active_roasts = site.roasts | where_exp: "item", "item.status != 'flown_south'" | where_exp: "item", "item.status != 'archived'" | sort: "order" -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon.png' | relative_url }}">
+  <style>
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      src: url('{{ "/fonts/figtree-latin.woff2" | relative_url }}') format('woff2');
+    }
+
+    :root {
+      --bg: #f4f4f2;
+      --panel: #ffffff;
+      --ink: #161616;
+      --muted: #666662;
+      --grid: #d4d4cf;
+      --signal: #d94e1f;
+      --sans: 'Figtree', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .dr-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      border-left: 1px solid var(--grid);
+      border-right: 1px solid var(--grid);
+      background: var(--bg);
+    }
+
+    /* ── Header ── */
+    .dr-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      border-bottom: 1px solid var(--grid);
+      padding: 1rem 1.5rem;
+      gap: 1rem;
+    }
+
+    .dr-id {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .dr-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--signal);
+      display: inline-block;
+    }
+
+    .dr-nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .dr-nav a {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+    }
+
+    .dr-nav a:hover { color: var(--ink); }
+
+    /* ── Hero Band ── */
+    .dr-hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-bottom: 1px solid var(--grid);
+    }
+
+    @media (min-width: 860px) {
+      .dr-hero {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .dr-hero__info {
+      padding: clamp(2rem, 5vw, 4rem) 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+
+    .dr-spec-tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 1rem;
+    }
+
+    .dr-title {
+      font-size: clamp(2.4rem, 5vw, 4.25rem);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+
+    .dr-hero__foot {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--grid);
+      align-items: end;
+    }
+
+    .dr-kv-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .dr-kv-val {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .dr-btn {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.85rem 1.4rem;
+      text-align: center;
+    }
+
+    .dr-btn:hover { background: var(--signal); }
+
+    .dr-hero__plate {
+      background: var(--panel);
+      border-top: 1px solid var(--grid);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 860px) {
+      .dr-hero__plate {
+        border-top: none;
+        border-left: 1px solid var(--grid);
+      }
+    }
+
+    .dr-hero__plate img {
+      max-height: 360px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* ── Technical Roast Matrix ── */
+    .dr-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1.5rem;
+      border-bottom: 1px solid var(--grid);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .dr-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 680px) {
+      .dr-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1080px) {
+      .dr-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .dr-cell {
+      background: var(--panel);
+      border-bottom: 1px solid var(--grid);
+      border-right: 1px solid var(--grid);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .dr-cell:hover { background: #fafaf8; }
+
+    .dr-cell__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .dr-cell__img {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .dr-cell__img img {
+      max-height: 165px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .dr-cell__name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0 0 0.35rem;
+    }
+
+    .dr-cell__notes {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 1.25rem;
+      line-height: 1.45;
+    }
+
+    .dr-cell__specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--grid);
+      padding-top: 0.75rem;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dr-cell__specs span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      margin-bottom: 0.15rem;
+    }
+
+    /* ── Footer ── */
+    .dr-foot {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      padding: 1.5rem;
+      gap: 1.5rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .dr-form {
+      display: flex;
+      border: 1px solid var(--ink);
+      background: var(--panel);
+    }
+
+    .dr-form input {
+      flex: 1;
+      border: none;
+      padding: 0.6rem 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      outline: none;
+    }
+
+    .dr-form button {
+      border: none;
+      background: var(--ink);
+      color: #fff;
+      padding: 0.6rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="dr-shell">
+    <header class="dr-head">
+      <a href="{{ '/' | relative_url }}" class="dr-id">
+        <span class="dr-dot" aria-hidden="true"></span>
+        Yellow Wing / YWR-01
+      </a>
+      <nav class="dr-nav" aria-label="Primary Navigation">
+        <a href="{{ '/shop/' | relative_url }}">Shop</a>
+        <a href="{{ '/subscriptions/' | relative_url }}">Subscriptions</a>
+        <a href="{{ '/flights/peck-your-own/' | relative_url }}">Flights</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/cart/' | relative_url }}">Cart</a>
+      </nav>
+    </header>
+
+    <section class="dr-hero">
+      <div class="dr-hero__info">
+        <div>
+          <p class="dr-spec-tag">Small-Batch Coffee &middot; 41.2889° N, 72.6818° W</p>
+          <h1 class="dr-title">{{ site.slogan }}</h1>
+        </div>
+        <div class="dr-hero__foot">
+          <div>
+            <div class="dr-kv-label">Roastery</div>
+            <div class="dr-kv-val">Guilford, CT</div>
+          </div>
+          <div>
+            <div class="dr-kv-label">Standard Bag</div>
+            <div class="dr-kv-val">{{ default_bag_size }}</div>
+          </div>
+          <div>
+            <a href="{{ '/shop/' | relative_url }}" class="dr-btn">Open Catalog</a>
+          </div>
+        </div>
+      </div>
+      <div class="dr-hero__plate">
+        <img src="{{ '/images/audubon-feather-transparent.png' | relative_url }}" alt="Yellow Wing Roasters Feather" fetchpriority="high" decoding="async">
+      </div>
+    </section>
+
+    <div class="dr-section-head">
+      <span>Index 01 &mdash; Active Roasts</span>
+      <span>{{ active_roasts | size }} Units Available</span>
+    </div>
+
+    <section class="dr-grid">
+      {% for roast in active_roasts limit: 6 %}
+        <a href="{{ roast.url | relative_url }}" class="dr-cell">
+          <div class="dr-cell__top">
+            <span>0{{ forloop.index }} / {{ roast.category | upcase }}</span>
+            <span>${{ roast.price[default_bag_size] }}</span>
+          </div>
+          <div class="dr-cell__img">
+            <img src="{{ '/images/' | append: roast.mascot_file | relative_url }}" alt="{{ roast.title }}" loading="lazy" decoding="async">
+          </div>
+          <div>
+            <h2 class="dr-cell__name">{{ roast.title }}</h2>
+            <p class="dr-cell__notes">{{ roast.tasting_notes }}</p>
+            <div class="dr-cell__specs">
+              <div><span>Roast</span>L{{ roast.roast_level }}</div>
+              <div><span>Size</span>{{ default_bag_size }}</div>
+              <div><span>Status</span>Active</div>
+            </div>
+          </div>
+        </a>
+      {% endfor %}
+    </section>
+
+    <footer class="dr-foot">
+      <div>
+        YELLOW WING ROASTERS<br>
+        {{ site.email }}<br>
+        Local delivery: {{ site.local_delivery_towns | join: ", " }}
+      </div>
+      <div>
+        <form action="{{ site.google_forms.pigeon_post.url }}" method="POST" target="_blank" class="dr-form">
+          <input type="email" name="{{ site.google_forms.pigeon_post.entries.email }}" placeholder="PIGEON POST EMAIL" aria-label="Email address" required>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

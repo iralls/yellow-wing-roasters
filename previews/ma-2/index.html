@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Japanese Ma II Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #f8f6f0;
+      --surface: #f1ede4;
+      --surface2: #e7e1d4;
+      --ink: #1c1b18;
+      --muted: #78756c;
+      --rule: rgba(28, 27, 24, 0.1);
+      --accent: #b8432e;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+    .ma2-wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 64px); }
+    .ma2-hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(5rem, 11vw, 9rem) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .ma2-seal {
+      display: inline-block;
+      border: 1px solid #b8432e;
+      color: #b8432e;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      padding: 0.35rem 0.6rem;
+      margin-bottom: 2.25rem;
+    }
+    .ma2-hero h1 {
+      font-weight: 300;
+      font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      max-width: 15ch;
+      margin: 0 0 1.5rem;
+    }
+    .ma2-hero p {
+      color: var(--muted);
+      max-width: 38ch;
+      line-height: 1.85;
+      margin: 0 0 2.5rem;
+      font-size: 0.98rem;
+    }
+    .ma2-hero-feather { max-height: 180px; opacity: 0.88; margin-top: 2.5rem; }
+    .ma2-vtag {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    @media (max-width: 720px) { .ma2-vtag { display: none; } }
+
+    .ma2-pause {
+      padding: clamp(5rem, 10vw, 8.5rem) 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    @media (min-width: 820px) { .ma2-pause { grid-template-columns: 1fr 1.15fr; } }
+    .ma2-pause p { color: var(--muted); line-height: 1.95; font-size: 1.04rem; max-width: 44ch; margin: 0 0 1.5rem; }
+
+    .ma2-gallery {
+      padding: clamp(5rem, 10vw, 8.5rem) 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4rem, 8vw, 7rem);
+      border-bottom: 1px solid var(--rule);
+    }
+    .ma2-specimen {
+      display: grid;
+      grid-template-columns: auto 220px 1fr;
+      gap: 2rem;
+      align-items: center;
+      text-decoration: none;
+      margin-left: var(--ma2-offset, 0%);
+      transition: opacity 0.2s ease;
+    }
+    .ma2-specimen:hover { opacity: 0.72; }
+    .ma2-vnum {
+      writing-mode: vertical-rl;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+    .ma2-frame {
+      background: var(--surface);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .ma2-frame img { max-height: 76%; object-fit: contain; }
+    .ma2-meta h3 { font-weight: 400; font-size: 1.4rem; margin: 0 0 0.4rem; color: var(--ink); }
+    .ma2-meta p { margin: 0 0 0.75rem; color: var(--muted); font-style: italic; font-size: 0.92rem; }
+    .ma2-price { font-size: 0.96rem; font-weight: 500; color: var(--ink); }
+    .ma2-price s { color: var(--muted); font-weight: 400; margin-right: 0.35rem; }
+    .ma2-price strong { color: #b8432e; font-weight: 600; }
+    @media (max-width: 720px) {
+      .ma2-specimen { grid-template-columns: 1fr; margin-left: 0 !important; gap: 1rem; }
+      .ma2-vnum { writing-mode: horizontal-tb; }
+    }
+
+    .ma2-portals {
+      padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    @media (min-width: 760px) { .ma2-portals { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+    .ma2-portal { border-top: 1px solid var(--rule); padding-top: 1.75rem; text-decoration: none; display: block; }
+    a.ma2-portal:hover h2 { color: #b8432e; }
+    .ma2-portal h2 { font-weight: 400; font-size: 1.6rem; margin: 0 0 0.65rem; transition: color 0.15s ease; }
+    .ma2-portal p { color: var(--muted); line-height: 1.75; margin: 0 0 1.25rem; max-width: 38ch; }
+    .ma2-portal span { font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; color: #b8432e; }
+    .ma2-pigeon-form { display: flex; gap: 0.75rem; align-items: stretch; max-width: 38ch; flex-wrap: wrap; }
+    .ma2-pigeon-input {
+      flex: 1 1 190px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      padding: 0.55rem 0;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+    }
+    .ma2-pigeon-input:focus { border-bottom-color: #b8432e; }
+    .ma2-pigeon-btn {
+      background: var(--ink);
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .ma2-pigeon-btn:hover { background: #b8432e; }
+    .ma2-pigeon-status { font-size: 0.84rem; color: #b8432e; margin-top: 0.75rem; min-height: 1.2em; }
+    
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/ma-2/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/ma-2/" class="is-active">Home</a>
+          <a href="/previews/ma-2/shop/">Shop</a>
+          <a href="/previews/ma-2/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+    <main class="ma2-wrap">
+      <section class="ma2-hero">
+        <span class="ma2-vtag">Ma &middot; Space Between</span>
+        <span class="ma2-seal">Small-Batch</span>
+        <h1>Wake up with a chirp.</h1>
+        <p>Small-batch coffee delivered free to your door, with flexible subscriptions and custom, collaborative roasting</p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;">
+          <a href="/previews/ma-2/shop/" class="yw-btn" style="background:var(--ink); border-color:var(--ink);">Enter Shop</a>
+          <a href="/previews/ma-2/subscriptions/" class="yw-btn yw-btn--ghost">Subscriptions</a>
+        </div>
+        <img src="/images/audubon-feather-transparent.png" alt="Yellow Wing Roasters Feather" class="ma2-hero-feather">
+      </section>
+
+      <section class="ma2-pause">
+        <div style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted);">Our Approach</div>
+        <div>
+          <p>We roast every bag in small batches only after you place your order, and deliver locally for free.</p>
+          <a href="/about/" style="color:#b8432e; text-decoration:none; font-size:0.88rem; letter-spacing:0.08em;">About Us &rarr;</a>
+        </div>
+      </section>
+
+      <section class="ma2-gallery">
+        
+        <a href="/previews/ma-2/shop/" class="ma2-specimen" style="--ma2-offset:0%;">
+          <span class="ma2-vnum">01</span>
+          <div class="ma2-frame">
+            <img src="/images/american-robin-transparent.png" alt="Roasts" loading="lazy">
+          </div>
+          <div class="ma2-meta">
+            <h3>Roasts</h3>
+            <p>Small-batch blends &amp; single origins, roasted to order.</p>
+            <span class="ma2-price">Explore Roasts →</span>
+          </div>
+        </a>
+        <a href="/previews/ma-2/subscriptions/" class="ma2-specimen" style="--ma2-offset:18%;">
+          <span class="ma2-vnum">02</span>
+          <div class="ma2-frame">
+            <img src="/images/audubon-arctic-tern-transparent.png" alt="Subscriptions" loading="lazy">
+          </div>
+          <div class="ma2-meta">
+            <h3>Subscriptions</h3>
+            <p>Monthly curated clubs &amp; roastery experiments, delivered free.</p>
+            <span class="ma2-price">Explore Subscriptions →</span>
+          </div>
+        </a>
+        <a href="/previews/ma-2/flights/" class="ma2-specimen" style="--ma2-offset:6%;">
+          <span class="ma2-vnum">03</span>
+          <div class="ma2-frame">
+            <img src="/images/audubon-cage-transparent.png" alt="Flights" loading="lazy">
+          </div>
+          <div class="ma2-meta">
+            <h3>Flights</h3>
+            <p>Curated and custom 8oz tasting flights to sample side by side.</p>
+            <span class="ma2-price">Explore Flights →</span>
+          </div>
+        </a>
+        <a href="/previews/ma-2/custom/" class="ma2-specimen" style="--ma2-offset:14%;">
+          <span class="ma2-vnum">04</span>
+          <div class="ma2-frame">
+            <img src="/images/build-a-bird-transparent.png" alt="Custom" loading="lazy">
+          </div>
+          <div class="ma2-meta">
+            <h3>Custom</h3>
+            <p>Build your own blend, pick a roast level, or bring green beans.</p>
+            <span class="ma2-price">Explore Custom →</span>
+          </div>
+        </a>
+      </section>
+
+      <section class="ma2-portals">
+        <div class="ma2-portal">
+          <h2>Pigeon Post</h2>
+          <p>Hear when fresh single origins land, seasonal blends rotate, and small-batch favorites restock.</p>
+          <form class="ma2-pigeon-form" id="ma2PigeonForm">
+            <input type="email" id="ma2PigeonEmail" class="ma2-pigeon-input" placeholder="your@email.com" aria-label="Email address" required>
+            <button type="submit" class="ma2-pigeon-btn">Sign Me Up</button>
+          </form>
+          <div class="ma2-pigeon-status" id="ma2PigeonStatus" role="status" aria-live="polite"></div>
+        </div>
+        <a href="/previews/ma-2/roasts/ethiopia-yirgacheffe/" class="ma2-portal">
+          <h2>Spotlight &middot; Ethiopia Yirgacheffe</h2>
+          <p>A light, crisp, and easy-drinking cup with a floral jasmine aroma, bright lemon notes, and a smooth finish with a hint of cocoa and warm spice.</p>
+          <span>Inspect Lot &rarr;</span>
+        </a>
+      </section>
+    </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Japanese Ma II Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/ma-2/">Homepage</a>
+          <a href="/previews/ma-2/shop/">Shop Coffees</a>
+          <a href="/previews/ma-2/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/ma-2/roasts/early-bird/">Early Bird</a><a href="/previews/ma-2/roasts/feather-soot/">Feather Soot</a><a href="/previews/ma-2/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/ma-2/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/ma-2/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+    <script>
+    (function() {
+      const form = document.getElementById('ma2PigeonForm');
+      const email = document.getElementById('ma2PigeonEmail');
+      const status = document.getElementById('ma2PigeonStatus');
+      if (!form) return;
+      form.addEventListener('submit', function(ev) {
+        ev.preventDefault();
+        status.textContent = 'Added ' + email.value.trim() + ' to Pigeon Post (preview).';
+        email.value = '';
+      });
+    })();
+    </script>
+</body>
+</html>

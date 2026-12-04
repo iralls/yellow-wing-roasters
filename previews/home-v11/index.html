@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Home v11 Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #fcfbfa;
+      --surface: #f6f3ef;
+      --surface2: #ede7de;
+      --ink: #2c1e14;
+      --muted: #6e5e54;
+      --rule: rgba(44, 30, 20, 0.16);
+      --accent: #9c6d12;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+    .v10-hero {
+      background: #fcfbfa;
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(3.5rem, 8vw, 6.5rem) clamp(24px, 5vw, 72px);
+    }
+    .v10-hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (min-width: 860px) { .v10-hero-inner { grid-template-columns: 1.05fr 0.95fr; gap: 5rem; } }
+    .v10-hero h1 { font-size: clamp(2.6rem, 5.5vw, 4.4rem); font-weight: 600; margin: 0 0 1rem; line-height: 1.04; letter-spacing: -0.025em; }
+    .v10-hero p { color: var(--muted); max-width: 44ch; line-height: 1.75; margin: 0 0 2rem; font-size: 1.05rem; }
+    .v10-hero-art { display: flex; align-items: center; justify-content: center; min-height: 360px; }
+    .v10-hero-art img { max-height: min(440px, 50vh); object-fit: contain; }
+
+    .v10-approach {
+      padding: clamp(4rem, 8vw, 6.5rem) 24px;
+      text-align: center;
+      border-bottom: 1px solid var(--rule);
+    }
+    .v10-approach p { color: var(--muted); max-width: 58ch; margin: 0 auto 1.5rem; line-height: 1.8; font-size: 1.06rem; }
+    .v10-approach-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .v10-approach-links a { font-size: 0.88rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+
+    .v10-band-wrap { background: var(--surface); border-bottom: 1px solid var(--rule); }
+    .v10-band-wrap--plain { background: #fcfbfa; }
+    .v10-band {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(4rem, 8vw, 6.5rem) clamp(24px, 5vw, 72px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .v10-band { grid-template-columns: 1fr 1fr; gap: 5rem; }
+      .v10-band--flip .v10-band-media { order: 2; }
+    }
+    .v10-band-media { display: flex; align-items: center; justify-content: center; }
+    .v10-band-media img { max-height: 320px; object-fit: contain; }
+    .v10-band h2 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); font-weight: 600; margin: 0 0 0.85rem; }
+    .v10-band p { color: var(--muted); line-height: 1.75; max-width: 44ch; margin: 0 0 1.75rem; }
+    .v10-note { border-top: 1px solid var(--rule); padding: 0.95rem 0; }
+    .v10-note:last-child { border-bottom: 1px solid var(--rule); }
+    .v10-note h3 { font-size: 0.98rem; font-weight: 600; margin: 0 0 0.25rem; }
+    .v10-note p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    
+  </style>
+</head>
+<body>
+  
+  <style>.yw-header__inner { max-width: 100% !important; padding-left: clamp(20px, 3vw, 40px); padding-right: clamp(20px, 3vw, 40px); }</style>
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/home-v11/" class="yw-logo" style="display:inline-flex; align-items:center; gap:0.65rem;"><img src="/images/audubon-feather-transparent.png" alt="Yellow Wing Roasters" style="height:34px; width:auto;"><span style="font-size:0.86rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase;">Yellow Wing Roasters</span></a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/home-v11/" class="is-active">Home</a>
+          <a href="/previews/home-v11/shop/">Shop</a>
+          <a href="/previews/home-v11/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+    <main>
+      <section class="v10-hero">
+        <div class="v10-hero-inner">
+          <div>
+            <p class="yw-kicker" style="color:var(--accent);">Yellow Wing Roasters &middot; Small-Batch Roastery</p>
+            <h1>Wake up with a chirp</h1>
+            <p>Approachable daily blends and bright single origins, roasted fresh to order and delivered locally for free.</p>
+            <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+              <a href="/previews/home-v11/shop/" class="yw-btn" style="background:#f0c838; border-color:#f0c838; color:#302010;">Shop Coffees</a>
+              <a href="/previews/home-v11/subscriptions/" class="yw-btn yw-btn--ghost">Subscriptions</a>
+            </div>
+          </div>
+          <div class="v10-hero-art">
+            <img src="/images/audubon-feather-transparent.png" alt="Yellow Wing Roasters Feather">
+          </div>
+        </div>
+      </section>
+
+      <section class="v10-approach">
+        <p class="yw-kicker">Our Approach</p>
+        <p>Yellow Wing Roasters is a micro-roastery built around freshness and clarity. Every bag is roasted to order in small batches &mdash; never pulled from a warehouse shelf &mdash; and delivered locally for free.</p>
+        <div class="v10-approach-links">
+          <a href="/about/">About Us &rarr;</a>
+          <a href="/previews/home-v11/shop/" style="color:var(--ink);">View Coffee Menu &rarr;</a>
+        </div>
+      </section>
+
+      <div class="v10-band-wrap">
+        <section class="v10-band">
+          <div class="v10-band-media">
+            <img src="/images/audubon-delivery-box-transparent.png" alt="Yellow Wing Subscriptions">
+          </div>
+          <div>
+            <p class="yw-kicker">Every Four Weeks</p>
+            <h2>Yellow Wing Subscriptions</h2>
+            <p>Curated clubs like The Migrator and Wingshot Collective, or your favorite daily roast on autopilot &mdash; free local delivery, pause anytime.</p>
+            <a href="/previews/home-v11/subscriptions/" class="yw-btn" style="background:#302010; border-color:#302010;">Explore Subscriptions</a>
+          </div>
+        </section>
+      </div>
+
+      <div class="v10-band-wrap v10-band-wrap--plain">
+        <section class="v10-band v10-band--flip">
+          <div class="v10-band-media">
+            <img src="/images/common-grackle-transparent.png" alt="Ethiopia Yirgacheffe">
+          </div>
+          <div>
+            <p class="yw-kicker">Spotlight</p>
+            <h2>Ethiopia Yirgacheffe</h2>
+            <p>A light, crisp, and easy-drinking cup with a floral jasmine aroma, bright lemon notes, and a smooth finish with a hint of cocoa and warm spice.</p>
+            <a href="/previews/home-v11/roasts/ethiopia-yirgacheffe/" class="yw-btn" style="background:#f0c838; border-color:#f0c838; color:#302010;">Shop Ethiopia Yirgacheffe</a>
+          </div>
+        </section>
+      </div>
+
+      <div class="v10-band-wrap" style="border-bottom:none;">
+        <section class="v10-band">
+          <div class="v10-band-media">
+            <img src="/images/audubon-goldfinch-transparent.png" alt="From the Roastery">
+          </div>
+          <div>
+            <p class="yw-kicker">Notes &amp; Releases</p>
+            <h2>From the Roastery</h2>
+            <div class="v10-note">
+              <h3>Roasted to Order Weekly</h3>
+              <p>Choose Whole Bean, Pour Over, Drip, Espresso, or French Press on any roast page.</p>
+            </div>
+            <div class="v10-note">
+              <h3>Peck Your Own Tasting Flights</h3>
+              <p>Sample four 4oz roasts side by side. <a href="/flights/peck-your-own/" style="color:var(--accent); font-weight:600; text-decoration:none;">Explore flights &rarr;</a></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Home v11 Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/home-v11/">Homepage</a>
+          <a href="/previews/home-v11/shop/">Shop Coffees</a>
+          <a href="/previews/home-v11/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/home-v11/roasts/early-bird/">Early Bird</a><a href="/previews/home-v11/roasts/feather-soot/">Feather Soot</a><a href="/previews/home-v11/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/home-v11/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/home-v11/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+</body>
+</html>

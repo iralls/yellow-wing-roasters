@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom — Japanese Ma II Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #f8f6f0;
+      --surface: #f1ede4;
+      --surface2: #e7e1d4;
+      --ink: #1c1b18;
+      --muted: #78756c;
+      --rule: rgba(28, 27, 24, 0.1);
+      --accent: #b8432e;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+        .ma-shop-head { text-align:center; padding: clamp(3rem, 8vw, 6rem) 0; }
+        .ma-shop-head h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; margin: 0; }
+        .ma-series { display:flex; flex-direction:column; gap: clamp(3.5rem, 8vw, 6rem); max-width: 920px; margin: 0 auto; }
+        .ma-piece { display:grid; grid-template-columns: 1fr; gap: 2rem; align-items:center; text-decoration:none; }
+        @media (min-width:720px) {
+          .ma-piece { grid-template-columns: 1fr 1fr; gap: 4rem; }
+          .ma-piece--alt .ma-piece__frame { order: 2; }
+          .ma-piece--alt .ma-piece__meta { order: 1; text-align: right; }
+        }
+        .ma-piece__frame { background: var(--surface); aspect-ratio: 1 / 1; display:flex; align-items:center; justify-content:center; padding: 3rem; }
+        .ma-piece__frame img { max-height: 75%; object-fit: contain; }
+        .ma-num { font-size: 0.7rem; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; margin-bottom: 0.6rem; }
+        .ma-piece__meta h2 { font-size: 1.5rem; font-weight: 400; margin: 0 0 0.5rem; }
+        .ma-piece__meta p { color: var(--muted); margin: 0 0 1rem; }
+        .ma-piece__meta span { font-size: 0.88rem; letter-spacing: 0.06em; }
+        .ma-piece__meta s { color: var(--muted); font-weight: 400; margin-right: 0.25rem; }
+        .ma-piece__meta strong { color: #b8432e; font-weight: 600; }
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/ma-2/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/ma-2/">Home</a>
+          <a href="/previews/ma-2/shop/">Shop</a>
+          <a href="/previews/ma-2/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+        <main class="yw-wrap">
+          <header class="ma-shop-head">
+            <p class="yw-kicker">Collaborative Roasting</p>
+            <h1>Custom</h1>
+          </header>
+          <section class="ma-series">
+            <a href="/roasts/build-your-own-blend/" class="ma-piece">
+              <div class="ma-piece__frame"><img src="/images/build-a-bird-transparent.png" alt="BYOB — Build Your Own Blend" loading="lazy"></div>
+              <div class="ma-piece__meta">
+                <div class="ma-num">01 &middot; Custom Batch</div>
+                <h2>BYOB — Build Your Own Blend</h2>
+                <p>Formulate up to three varieties with individual roast degrees and ratios</p>
+                <span>$32</span>
+              </div>
+            </a>
+            <a href="/roasts/bring-your-own-beans/" class="ma-piece ma-piece--alt">
+              <div class="ma-piece__frame"><img src="/images/binocular-birds-transparent.png" alt="BYOB — Bring Your Own Beans" loading="lazy"></div>
+              <div class="ma-piece__meta">
+                <div class="ma-num">02 &middot; Custom Sourced</div>
+                <h2>BYOB — Bring Your Own Beans</h2>
+                <p>Send us raw unroasted coffee beans from your preferred supplier for custom profiling</p>
+                <span>Custom Quote</span>
+              </div>
+            </a>
+            <a href="/roasts/bank-your-own-burner/" class="ma-piece">
+              <div class="ma-piece__frame"><img src="/images/bird-on-spit-transparent.png" alt="BYOB — Bank Your Own Burner" loading="lazy"></div>
+              <div class="ma-piece__meta">
+                <div class="ma-num">03 &middot; Profile Spec</div>
+                <h2>BYOB — Bank Your Own Burner</h2>
+                <p>Designate your target roast level from City to Vienna on any single-origin bean</p>
+                <span>Bean Cost</span>
+              </div>
+            </a>
+            <a href="/roasts/book-your-own-bootcamp/" class="ma-piece ma-piece--alt">
+              <div class="ma-piece__frame"><img src="/images/teacher-transparent.png" alt="BYOB — Book Your Own Bootcamp" loading="lazy"></div>
+              <div class="ma-piece__meta">
+                <div class="ma-num">04 &middot; Session</div>
+                <h2>BYOB — Book Your Own Bootcamp</h2>
+                <p>Hands-on personalized roasting session for up to 3 guests</p>
+                <span>$30 + $15/guest</span>
+              </div>
+            </a></section>
+        </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Japanese Ma II Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/ma-2/">Homepage</a>
+          <a href="/previews/ma-2/shop/">Shop Coffees</a>
+          <a href="/previews/ma-2/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/ma-2/roasts/early-bird/">Early Bird</a><a href="/previews/ma-2/roasts/feather-soot/">Feather Soot</a><a href="/previews/ma-2/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/ma-2/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/ma-2/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+</body>
+</html>

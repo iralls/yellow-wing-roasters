@@ -449,7 +449,7 @@
 
             '<div style="margin: 0 auto 22px;">' +
               '<a href="' + escapeHtml(siteUrl) + '/gift/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-block;">' +
-                '<img src="' + escapeHtml(siteUrl) + '/images/qr-code2-full-transparent.png" height="190" alt="Digital Gift Card — ' + escapeHtml(siteTitle) + '" style="height: 190px; max-width: 240px; width: auto; display: block; margin: 0 auto;" />' +
+                '<img src="' + escapeHtml(siteUrl) + '/images/audubon-cardinal-transparent.png" height="190" alt="Holiday Gifts — ' + escapeHtml(siteTitle) + '" style="height: 190px; max-width: 240px; width: auto; display: block; margin: 0 auto;" />' +
               '</a>' +
             '</div>' +
 

@@ -1,0 +1,560 @@
+---
+layout: null
+title: Yellow Wing Roasters — Parlor Preview
+permalink: /home-parlor/
+---
+{%- assign default_bag_size = site.data.bag_sizes | where: "default", true | map: "id" | first -%}
+{%- assign active_roasts = site.roasts | where_exp: "item", "item.status != 'flown_south'" | where_exp: "item", "item.status != 'archived'" | sort: "order" -%}
+{%- assign spotlight_roast = active_roasts | where: "category", "single origin" | first -%}
+{%- unless spotlight_roast -%}
+  {%- assign spotlight_roast = active_roasts | first -%}
+{%- endunless -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon.png' | relative_url }}">
+  <style>
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('{{ "/fonts/figtree-latin.woff2" | relative_url }}') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('{{ "/fonts/lora-italic-latin.woff2" | relative_url }}') format('woff2');
+    }
+
+    :root {
+      --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Lora', Georgia, "Times New Roman", serif;
+      --bg: #fcfbfa;
+      --matte: #f4efe8;
+      --matte-deep: #ebe3d6;
+      --text: #241d17;
+      --muted: #6e6459;
+      --accent: #9c6d12;
+      --gold: #f0c838;
+      --dark: #2c1e14;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ── 1. Announcement Bar + Seamless Header ── */
+    .pr-announce {
+      background: var(--dark);
+      color: #ffffff;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.55rem 1rem;
+    }
+
+    .pr-header {
+      padding: 1.4rem clamp(20px, 4vw, 56px);
+      background: var(--bg);
+    }
+
+    .pr-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .pr-wordmark {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      text-decoration: none;
+    }
+
+    .pr-wordmark__name {
+      font-size: 1.55rem;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .pr-wordmark__sub {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--dark);
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-top: 0.25rem;
+      margin-left: 0.3rem;
+    }
+
+    .pr-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.85rem;
+      flex-wrap: wrap;
+    }
+
+    .pr-nav a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    .pr-nav a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .pr-header__inner {
+        flex-wrap: wrap;
+        gap: 0.85rem 1.25rem;
+      }
+
+      .pr-wordmark__name {
+        font-size: 1.3rem;
+      }
+
+      .pr-wordmark__sub {
+        font-size: 0.82rem;
+      }
+    }
+
+    /* ── Shared Button & Type ── */
+    .pr-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin: 0 0 0.9rem;
+    }
+
+    .pr-btn {
+      display: inline-block;
+      padding: 0.95rem 2.25rem;
+      background: var(--dark);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .pr-btn:hover {
+      background: var(--accent);
+    }
+
+    /* ── 2. Massive Page-Wide Hero ── */
+    .pr-hero-full {
+      width: 100%;
+      min-height: 76vh;
+      background: var(--matte);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(3rem, 7vw, 6rem) 1.5rem;
+      text-align: center;
+    }
+
+    .pr-hero-full img {
+      max-height: 52vh;
+      width: auto;
+      object-fit: contain;
+      margin-bottom: 2.25rem;
+    }
+
+    .pr-hero-full__title {
+      font-size: clamp(2rem, 4.2vw, 3.5rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0 0 0.75rem;
+    }
+
+    .pr-hero-full__sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+      color: var(--muted);
+      margin: 0 0 2rem;
+    }
+
+    /* ── 3. Full-Width Editorial Band ── */
+    .pr-banner {
+      width: 100%;
+      padding: clamp(4.5rem, 8vw, 7.5rem) clamp(24px, 5vw, 80px);
+      text-align: center;
+      background: var(--bg);
+    }
+
+    .pr-banner__heading {
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.35;
+      max-width: 44rem;
+      margin: 0 auto 2rem;
+    }
+
+    /* ── 4. Full Edge-to-Edge 50/50 Side-by-Side Blocks ── */
+    .pr-split-full {
+      display: grid;
+      grid-template-columns: 1fr;
+      width: 100%;
+    }
+
+    @media (min-width: 900px) {
+      .pr-split-full {
+        grid-template-columns: 1fr 1fr;
+        min-height: 70vh;
+      }
+
+      .pr-split-full--flip .pr-split-full__media {
+        order: 2;
+      }
+
+      .pr-split-full--flip .pr-split-full__copy {
+        order: 1;
+      }
+    }
+
+    .pr-split-full__media {
+      background: var(--matte);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(3rem, 6vw, 5.5rem);
+      min-height: 420px;
+    }
+
+    .pr-split-full__media--alt {
+      background: var(--matte-deep);
+    }
+
+    .pr-split-full__media img {
+      max-height: 440px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .pr-split-full__copy {
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: clamp(3rem, 7vw, 6.5rem);
+    }
+
+    .pr-split-full__title {
+      font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0 0 1.1rem;
+      max-width: 16ch;
+    }
+
+    .pr-split-full__text {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0 0 2rem;
+      max-width: 30rem;
+    }
+
+    /* ── 5. Wide Editorial Journal Strip ── */
+    .pr-journal {
+      padding: clamp(4.5rem, 8vw, 7rem) clamp(24px, 4vw, 56px);
+    }
+
+    .pr-journal__head {
+      max-width: 40rem;
+      margin-bottom: 3rem;
+    }
+
+    .pr-journal__heading {
+      font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+      font-weight: 500;
+      margin: 0 0 0.65rem;
+    }
+
+    .pr-journal__sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .pr-journal__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .pr-story {
+      text-decoration: none;
+      display: block;
+    }
+
+    .pr-story__img {
+      background: var(--matte);
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .pr-story__img img {
+      max-height: 230px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .pr-story__title {
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* ── 6. Footer ── */
+    .pr-footer {
+      background: var(--matte);
+      padding: 3.5rem clamp(24px, 4vw, 56px) 4.5rem;
+    }
+
+    .pr-footer__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .pr-footer p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .pr-newsletter {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .pr-newsletter input[type="email"] {
+      flex: 1 1 190px;
+      padding: 0.85rem 1rem;
+      border: none;
+      background: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .pr-footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .pr-footer__links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .pr-footer__links a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pr-announce">
+    Free local hand delivery in {{ site.local_delivery_towns | join: ", " }}
+  </div>
+
+  <header class="pr-header">
+    <div class="pr-header__inner">
+      <a href="{{ '/' | relative_url }}" class="pr-wordmark">
+        <span class="pr-wordmark__name">Yellow Wing</span>
+        <span class="pr-wordmark__sub">Roasters</span>
+      </a>
+      <nav class="pr-nav" aria-label="Primary Navigation">
+        <a href="{{ '/shop/' | relative_url }}">Shop</a>
+        <a href="{{ '/subscriptions/' | relative_url }}">Subscriptions</a>
+        <a href="{{ '/flights/peck-your-own/' | relative_url }}">Flights</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/cart/' | relative_url }}">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── 2. Massive Page-Wide Hero ── -->
+    <section class="pr-hero-full">
+      <img src="{{ '/images/audubon-feather-transparent.png' | relative_url }}" alt="Yellow Wing Roasters Feather" fetchpriority="high" decoding="async">
+      <h1 class="pr-hero__title pr-hero-full__title">Explore Our Perennial Offerings</h1>
+      <p class="pr-hero-full__sub">{{ site.slogan }}</p>
+      <a href="{{ '/shop/' | relative_url }}" class="pr-btn">Shop Coffees</a>
+    </section>
+
+    <!-- ── 3. Full-Width Editorial Statement ── -->
+    <section class="pr-banner">
+      <p class="pr-kicker">Guilford, Connecticut</p>
+      <h2 class="pr-banner__heading">
+        Yellow Wing started with a small-batch roaster and a simple goal. Today we roast fresh to order for shoreline neighbors and brewers everywhere.
+      </h2>
+      <a href="{{ '/about/' | relative_url }}" class="pr-btn">Our Story</a>
+    </section>
+
+    <!-- ── 4a. Full 50/50 Side-by-Side: Subscriptions ── -->
+    <section class="pr-split-full">
+      <div class="pr-split-full__media">
+        <img src="{{ '/images/audubon-delivery-box-transparent.png' | relative_url }}" alt="Yellow Wing Subscriptions" loading="lazy" decoding="async">
+      </div>
+      <div class="pr-split-full__copy">
+        <p class="pr-kicker">Every Four Weeks</p>
+        <h2 class="pr-split-full__title">Yellow Wing Subscriptions</h2>
+        <p class="pr-split-full__text">
+          Roasted to order and delivered automatically. Choose a curated Roaster&rsquo;s Choice club or your favorite daily blend&mdash;pause or cancel anytime.
+        </p>
+        <a href="{{ '/subscriptions/' | relative_url }}" class="pr-btn">Subscribe</a>
+      </div>
+    </section>
+
+    <!-- ── 4b. Full 50/50 Side-by-Side (Flipped): Spotlight Roast ── -->
+    {% if spotlight_roast %}
+    <section class="pr-split-full pr-split-full--flip">
+      <div class="pr-split-full__media pr-split-full__media--alt">
+        <img src="{{ '/images/' | append: spotlight_roast.mascot_file | relative_url }}" alt="{{ spotlight_roast.title }}" loading="lazy" decoding="async">
+      </div>
+      <div class="pr-split-full__copy">
+        <p class="pr-kicker">Seasonal Spotlight</p>
+        <h2 class="pr-split-full__title">{{ spotlight_roast.title }}</h2>
+        <p class="pr-split-full__text">
+          {{ spotlight_roast.description }}
+        </p>
+        <a href="{{ spotlight_roast.url | relative_url }}" class="pr-btn">Shop {{ spotlight_roast.title }}</a>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- ── 4c. Full 50/50 Side-by-Side: Tasting Flights ── -->
+    <section class="pr-split-full">
+      <div class="pr-split-full__media">
+        <img src="{{ '/images/audubon-peck-your-own-transparent.png' | relative_url }}" alt="Peck Your Own Tasting Flight" loading="lazy" decoding="async">
+      </div>
+      <div class="pr-split-full__copy">
+        <p class="pr-kicker">Tasting Flights</p>
+        <h2 class="pr-split-full__title">Peck Your Own Flight</h2>
+        <p class="pr-split-full__text">
+          Sample across our signature blends and rotating single origins with a custom multi-bag flight.
+        </p>
+        <a href="{{ '/flights/peck-your-own/' | relative_url }}" class="pr-btn">Build a Flight</a>
+      </div>
+    </section>
+
+    <!-- ── 5. Wide 3-Column Editorial Strip ── -->
+    <section class="pr-journal">
+      <div class="pr-journal__head">
+        <h2 class="pr-journal__heading">Pigeon Post &amp; Roastery Highlights</h2>
+        <p class="pr-journal__sub">Stories, collaborations, and ways to explore the menu.</p>
+      </div>
+      <div class="pr-journal__grid">
+        <a href="{{ '/partners/' | relative_url }}" class="pr-story">
+          <div class="pr-story__img">
+            <img src="{{ '/images/audubon-handshake-transparent.png' | relative_url }}" alt="Community & Partner Roasts" loading="lazy" decoding="async">
+          </div>
+          <h3 class="pr-story__title">Community &amp; Partner Roasts</h3>
+        </a>
+
+        <a href="{{ '/quiz/' | relative_url }}" class="pr-story">
+          <div class="pr-story__img">
+            <img src="{{ '/images/albatross-family-transparent.png' | relative_url }}" alt="Find Your Roast Quiz" loading="lazy" decoding="async">
+          </div>
+          <h3 class="pr-story__title">Find Your Match with the Roast Quiz</h3>
+        </a>
+
+        <a href="{{ '/pigeon-post/' | relative_url }}" class="pr-story">
+          <div class="pr-story__img">
+            <img src="{{ '/images/audubon-pigeon-post-transparent.png' | relative_url }}" alt="Pigeon Post Dispatches" loading="lazy" decoding="async">
+          </div>
+          <h3 class="pr-story__title">Pigeon Post: Fresh Drop Dispatches</h3>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pr-footer">
+    <div class="pr-footer__grid">
+      <div>
+        <p class="pr-kicker">Pigeon Post</p>
+        <p>Fresh roast releases and seasonal arrivals.</p>
+        <form action="{{ site.google_forms.pigeon_post.url }}" method="POST" target="_blank" class="pr-newsletter">
+          <input type="email" name="{{ site.google_forms.pigeon_post.entries.email }}" placeholder="your@email.com" aria-label="Email address" required>
+          <button type="submit" class="pr-btn">Sign Up</button>
+        </form>
+      </div>
+
+      <div>
+        <p class="pr-kicker">Roastery</p>
+        <p>
+          Guilford, Connecticut<br>
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        </p>
+      </div>
+
+      <div class="pr-footer__links">
+        <p class="pr-kicker">Explore</p>
+        <a href="{{ '/shop/' | relative_url }}">Shop</a>
+        <a href="{{ '/subscriptions/' | relative_url }}">Subscriptions</a>
+        <a href="{{ '/archive/' | relative_url }}">Coffee Archive</a>
+        <a href="https://www.instagram.com/yellowwingroasters/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

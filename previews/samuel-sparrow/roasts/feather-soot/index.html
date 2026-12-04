@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feather Soot — Samuel Sparrow Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #f8f7f4;
+      --surface: #efede8;
+      --surface2: #e6e3dc;
+      --ink: #262523;
+      --muted: #78736b;
+      --rule: rgba(38, 37, 35, 0.1);
+      --accent: #262523;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+        .gs-crumb { padding:1.5rem 0 0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+        .gs-crumb a { text-decoration:none; }
+        .gs-sw { display:flex; gap:0.5rem; flex-wrap:wrap; }
+        .gs-sw a { padding:0.25rem 0.6rem; border:1px solid var(--rule); }
+        .gs-sw a.is-current { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+        .gs-split { display:grid; grid-template-columns:1fr; gap:3rem; padding:2.5rem 0 4rem; align-items:start; }
+        @media (min-width:860px) { .gs-split { grid-template-columns:1fr 1fr; gap:4.5rem; } }
+        .gs-plate { background:var(--surface); aspect-ratio:4/5; display:flex; align-items:center; justify-content:center; padding:3rem; }
+        .gs-plate img { max-height:78%; object-fit:contain; }
+        .gs-title { font-family:var(--font-display); font-size:clamp(2.1rem,4vw,3.1rem); font-weight:400; margin:0 0 0.4rem; line-height:1.08; }
+        .gs-price { font-family:var(--font-mono); font-size:1.25rem; margin:0 0 1.25rem; }
+        .gs-price s { color:var(--muted); margin-right:0.4rem; font-size:0.95rem; }
+        .gs-table { border-top:1px solid var(--rule); margin:1.75rem 0; }
+        .gs-row { display:flex; justify-content:space-between; gap:1rem; padding:0.7rem 0; border-bottom:1px solid var(--rule); font-size:0.88rem; }
+        .gs-row span { color:var(--muted); text-transform:uppercase; font-size:0.72rem; letter-spacing:0.1em; }
+        .rd-label { display:block; font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin:1rem 0 0.5rem; }
+        .rd-opts { display:flex; flex-wrap:wrap; gap:0.45rem; }
+        .rd-opt { padding:0.5rem 0.85rem; border:1px solid var(--rule); background:transparent; color:var(--ink); font-family:var(--font-body); font-size:0.82rem; cursor:pointer; }
+        .rd-opt.is-active { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/samuel-sparrow/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/samuel-sparrow/">Home</a>
+          <a href="/previews/samuel-sparrow/shop/">Shop</a>
+          <a href="/previews/samuel-sparrow/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+        <main class="yw-wrap">
+          <div class="gs-crumb">
+            <a href="/previews/samuel-sparrow/shop/">&larr; Back to Coffees</a>
+            <div class="gs-sw"><a href="/previews/samuel-sparrow/roasts/early-bird/" class="rd-other">Early Bird</a><a href="/previews/samuel-sparrow/roasts/feather-soot/" class="rd-other is-current">Feather Soot</a><a href="/previews/samuel-sparrow/roasts/chimney-sweep/" class="rd-other">Chimney Sweep</a><a href="/previews/samuel-sparrow/roasts/lil-sipper/" class="rd-other">Lil&#x27; Sipper</a><a href="/previews/samuel-sparrow/roasts/brazil-faz-santa-ines/" class="rd-other">Brazil Faz Santa Ines</a><a href="/previews/samuel-sparrow/roasts/colombia-supremo/" class="rd-other">Colombia Supremo</a><a href="/previews/samuel-sparrow/roasts/guatemala-antigua/" class="rd-other">Guatemala Antigua</a><a href="/previews/samuel-sparrow/roasts/sumatra-mandheling/" class="rd-other">Sumatra Mandheling Fair Trade Organic</a><a href="/previews/samuel-sparrow/roasts/peru-fair-trade-organic/" class="rd-other">Peru Fair Trade Organic</a><a href="/previews/samuel-sparrow/roasts/ethiopia-yirgacheffe/" class="rd-other">Ethiopia Yirgacheffe</a></div>
+          </div>
+          <section class="gs-split">
+            <div class="gs-plate"><img src="/images/audubon-canary-transparent.png" alt="Feather Soot"></div>
+            <div>
+              <p class="yw-kicker">Blend &middot; rich and chocolatey</p>
+              <h1 class="gs-title">Feather Soot</h1>
+              <div class="gs-price"><s id="rdOrigPrice" style="display:none;"></s><span id="rdPrice">$12</span> <span id="rdSizeLabel" style="font-size:0.78rem; color:var(--muted);">12oz</span></div>
+              <p style="color:var(--muted); line-height:1.75; margin:0 0 1.25rem;">A rich, classic dark roast with a smooth milk chocolate finish and a heavy, satisfying body.</p>
+
+              <span class="rd-label">Bag Size</span>
+              <div class="rd-opts" id="rdSizes"><button type="button" class="rd-opt is-active" data-size="12oz" data-cups="~18 cups" data-price="12" data-orig="12">12oz</button><button type="button" class="rd-opt" data-size="1lb" data-cups="~24 cups" data-price="15" data-orig="15">1lb</button><button type="button" class="rd-opt" data-size="2lb" data-cups="~48 cups" data-price="30" data-orig="30">2lb</button><button type="button" class="rd-opt" data-size="5lb" data-cups="~120 cups" data-price="75" data-orig="75">5lb</button></div>
+              <span class="rd-label">Grind</span>
+              <div class="rd-opts" id="rdGrinds"><button type="button" class="rd-opt is-active" data-grind="Whole Bean">Whole Bean</button><button type="button" class="rd-opt" data-grind="Pour Over">Pour Over</button><button type="button" class="rd-opt" data-grind="Drip">Drip</button><button type="button" class="rd-opt" data-grind="Espresso">Espresso</button><button type="button" class="rd-opt" data-grind="French Press">French Press</button></div>
+
+              <div style="margin-top:1.5rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+                <button type="button" class="yw-btn" id="rdAddBtn">Add to Cart (Preview)</button>
+                <a href="/previews/samuel-sparrow/subscriptions/" class="yw-btn yw-btn--ghost">Subscribe</a>
+              </div>
+
+              <div class="gs-table">
+                <div class="gs-row"><span>Tasting Notes</span><strong>creamy, sweet milk chocolate</strong></div>
+                <div class="gs-row"><span>Origins</span><strong>Bolivia Washed, Sumatra Wet-Hulled</strong></div>
+                <div class="gs-row"><span>Roast Level</span><strong>Dark (5/5)</strong></div>
+                <div class="gs-row"><span>Brewing</span><strong>French Press, Moka Pot, Drip</strong></div>
+                <div class="gs-row"><span>Field Note</span><strong style="max-width:34ch; text-align:right; font-weight:400;">Because canaries breathe air in on both inhalation and exhalation, coal miners relied on them for over a century as an early warning sensor in deep shafts.</strong></div>
+              </div>
+            </div>
+          </section>
+        </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Samuel Sparrow Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/samuel-sparrow/">Homepage</a>
+          <a href="/previews/samuel-sparrow/shop/">Shop Coffees</a>
+          <a href="/previews/samuel-sparrow/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/samuel-sparrow/roasts/early-bird/">Early Bird</a><a href="/previews/samuel-sparrow/roasts/feather-soot/">Feather Soot</a><a href="/previews/samuel-sparrow/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/samuel-sparrow/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/samuel-sparrow/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+    <script>
+      (function () {
+        var priceEl = document.getElementById('rdPrice');
+        var origEl = document.getElementById('rdOrigPrice');
+        var sizeLabelEl = document.getElementById('rdSizeLabel');
+        var addBtn = document.getElementById('rdAddBtn');
+        function syncSaleState(btn) {
+          var isSale = btn.dataset.price !== btn.dataset.orig;
+          priceEl.classList.toggle('is-sale', isSale);
+          if (origEl) {
+            if (isSale) {
+              origEl.textContent = '$' + btn.dataset.orig;
+              origEl.style.display = 'inline';
+            } else {
+              origEl.style.display = 'none';
+            }
+          }
+        }
+        var initBtn = document.querySelector('#rdSizes .rd-opt.is-active');
+        if (initBtn) { syncSaleState(initBtn); }
+        document.querySelectorAll('#rdSizes .rd-opt').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#rdSizes .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            priceEl.textContent = '$' + btn.dataset.price;
+            sizeLabelEl.textContent = btn.dataset.size;
+            syncSaleState(btn);
+          });
+        });
+        document.querySelectorAll('#rdGrinds .rd-opt').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#rdGrinds .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+          });
+        });
+        addBtn.addEventListener('click', function () {
+          var szBtn = document.querySelector('#rdSizes .rd-opt.is-active');
+          var grBtn = document.querySelector('#rdGrinds .rd-opt.is-active');
+          var itemTitle = "Feather Soot";
+          var itemMascot = "/images/audubon-canary-transparent.png";
+          var unitPrice = szBtn ? Number(szBtn.dataset.price) : Number((priceEl.textContent || '0').replace(/[^0-9.]/g, ''));
+          var meta = [szBtn ? szBtn.dataset.size : '', grBtn ? grBtn.textContent.trim() : ''].filter(Boolean).join(' · ');
+          try {
+            var key = 'ywr_ma_preview_cart';
+            var items = JSON.parse(localStorage.getItem(key)) || [];
+            var existing = items.find(function (x) { return x.title === itemTitle && x.meta === meta; });
+            if (existing) { existing.qty = (existing.qty || 1) + 1; }
+            else { items.push({ title: itemTitle, meta: meta, price: unitPrice, mascot: itemMascot, qty: 1 }); }
+            localStorage.setItem(key, JSON.stringify(items));
+            window.dispatchEvent(new Event('ywr-ma-cart-updated'));
+          } catch (e) {}
+          var prev = addBtn.textContent;
+          addBtn.textContent = 'Added to Preview Cart ✓';
+          setTimeout(function () { addBtn.textContent = prev; }, 1400);
+        });
+      })();
+    </script>
+</body>
+</html>

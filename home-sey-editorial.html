@@ -1,0 +1,579 @@
+---
+layout: null
+title: Yellow Wing Roasters — Sey Editorial Preview
+permalink: /home-sey-editorial/
+---
+{%- assign default_bag_size = site.data.bag_sizes | where: "default", true | map: "id" | first -%}
+{%- assign active_roasts = site.roasts | where_exp: "item", "item.status != 'flown_south'" | where_exp: "item", "item.status != 'archived'" | sort: "order" -%}
+{%- assign spotlight_roast = active_roasts | where: "category", "single origin" | first -%}
+{%- unless spotlight_roast -%}
+  {%- assign spotlight_roast = active_roasts | first -%}
+{%- endunless -%}
+{%- assign spotlight_level = site.data.roast_levels[spotlight_roast.roast_level] -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon.png' | relative_url }}">
+  <style>
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('{{ "/fonts/figtree-latin.woff2" | relative_url }}') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('{{ "/fonts/lora-italic-latin.woff2" | relative_url }}') format('woff2');
+    }
+
+    :root {
+      --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --bg: #ffffff;
+      --matte: #f6f3ef;
+      --ink: #1a1612;
+      --muted: #6f655a;
+      --rule: #e4dfd6;
+      --accent: #9c6d12;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* ── Header (Sey-style sticky bar) ── */
+    .sey-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sey-header__inner {
+      max-width: 1370px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 5vw, 96px);
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .sey-logo {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .sey-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.5vw, 2.25rem);
+      flex-wrap: wrap;
+    }
+
+    .sey-nav a {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      transition: opacity 0.2s ease;
+    }
+
+    .sey-nav a:hover {
+      opacity: 0.55;
+    }
+
+    /* ── Layout Container ── */
+    .sey-container {
+      max-width: 1370px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 5vw, 96px);
+    }
+
+    .sey-label {
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 1rem;
+    }
+
+    .sey-btn {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 0.95rem 2.1rem;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .sey-btn:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .sey-underline-link {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 0.2rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .sey-underline-link:hover {
+      opacity: 0.6;
+    }
+
+    /* ── 1. Asymmetric 40/60 Hero ── */
+    .sey-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      padding: clamp(2rem, 4.5vw, 4rem) 0 clamp(3.5rem, 7vw, 6rem);
+    }
+
+    .sey-hero__content {
+      order: 2;
+      max-width: 34rem;
+    }
+
+    .sey-hero__title {
+      font-family: var(--font-sans);
+      font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.03;
+      margin: 0 0 1.25rem;
+    }
+
+    .sey-hero__copy {
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0 0 2rem;
+    }
+
+    .sey-hero__visual {
+      order: 1;
+      margin: 0;
+      background: var(--matte);
+      padding: clamp(2.5rem, 6vw, 4.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+    }
+
+    .sey-hero__visual img {
+      max-height: 480px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    @media (min-width: 1000px) {
+      .sey-hero {
+        flex-direction: row;
+        align-items: center;
+        gap: clamp(2.5rem, 5vw, 5.5rem);
+      }
+
+      .sey-hero__content {
+        order: 1;
+        flex: 0 0 38%;
+      }
+
+      .sey-hero__visual {
+        order: 2;
+        flex: 1 1 62%;
+        min-height: 540px;
+      }
+    }
+
+    /* ── 2. Centered Full-Width Preamble ── */
+    .sey-preamble {
+      background: var(--matte);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(3.75rem, 7.5vw, 6.5rem) clamp(24px, 5vw, 96px);
+      text-align: center;
+      margin-bottom: clamp(4rem, 8vw, 7rem);
+    }
+
+    .sey-preamble__inner {
+      max-width: 46rem;
+      margin: 0 auto;
+    }
+
+    .sey-preamble__copy {
+      font-size: clamp(1.15rem, 1.8vw, 1.48rem);
+      line-height: 1.65;
+      margin: 0 0 2.25rem;
+    }
+
+    .sey-preamble__links {
+      display: flex;
+      justify-content: center;
+      gap: 2.25rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── 3. Alternating Large-Image Feature Splits ── */
+    .sey-split {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      margin-bottom: clamp(4.5rem, 8.5vw, 8rem);
+    }
+
+    .sey-split__media {
+      margin: 0;
+      background: var(--matte);
+      padding: clamp(2.5rem, 5vw, 4.5rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+
+    .sey-split__media img {
+      max-height: 400px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .sey-split__details {
+      max-width: 28rem;
+    }
+
+    .sey-split__heading {
+      font-family: var(--font-sans);
+      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 0 0 1rem;
+    }
+
+    .sey-split__copy {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+    }
+
+    .sey-split__meta {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 1.85rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .sey-event {
+      padding-top: 1.25rem;
+      margin-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .sey-event__title {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 0 0 0.4rem;
+    }
+
+    .sey-event__body {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    @media (min-width: 1000px) {
+      .sey-split {
+        flex-direction: row;
+        align-items: center;
+        gap: clamp(2.5rem, 5vw, 5.5rem);
+      }
+
+      .sey-split__media {
+        flex: 1 1 58%;
+        min-height: 440px;
+      }
+
+      .sey-split__details {
+        flex: 0 0 36%;
+      }
+
+      .sey-split--media-right .sey-split__media {
+        order: 2;
+      }
+
+      .sey-split--media-right .sey-split__details {
+        order: 1;
+        margin-right: auto;
+      }
+    }
+
+    /* ── 4. Architectural Footer ── */
+    .sey-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3.5rem 0 4.5rem;
+    }
+
+    .sey-footer__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 820px) {
+      .sey-footer__grid {
+        grid-template-columns: 1.35fr 1fr 0.85fr;
+        gap: 3rem;
+      }
+    }
+
+    .sey-footer p {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .sey-newsletter {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .sey-newsletter input[type="email"] {
+      flex: 1 1 200px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--rule);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 0;
+    }
+
+    .sey-footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .sey-footer__links a {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .sey-footer__links a:hover {
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sey-header">
+    <div class="sey-header__inner">
+      <a href="{{ '/' | relative_url }}" class="sey-logo">Yellow Wing</a>
+      <nav class="sey-nav" aria-label="Primary Navigation">
+        <a href="{{ '/shop/' | relative_url }}">Coffees</a>
+        <a href="{{ '/subscriptions/' | relative_url }}">Subscriptions</a>
+        <a href="{{ '/flights/peck-your-own/' | relative_url }}">Flights</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/cart/' | relative_url }}">Cart</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ── 1. Split Hero (40% Copy / 60% Large Image) ── -->
+    <div class="sey-container">
+      <section class="sey-hero">
+        <div class="sey-hero__content">
+          <p class="sey-label">Guilford, Connecticut &middot; Small-Batch Roastery</p>
+          <h1 class="sey-hero__title">{{ site.slogan }}</h1>
+          <p class="sey-hero__copy">
+            Fresh, carefully roasted signature blends and seasonal single origins&mdash;roasted to order and delivered across our local shoreline towns or shipped straight to your door.
+          </p>
+          <a class="sey-btn" href="{{ '/shop/' | relative_url }}">Shop Coffees</a>
+        </div>
+        <figure class="sey-hero__visual">
+          <img src="{{ '/images/audubon-feather-transparent.png' | relative_url }}" alt="Yellow Wing Roasters Audubon Feather" fetchpriority="high" decoding="async">
+        </figure>
+      </section>
+    </div>
+
+    <!-- ── 2. Centered Editorial Preamble ── -->
+    <section class="sey-preamble">
+      <div class="sey-preamble__inner">
+        <p class="sey-label">Our Approach</p>
+        <p class="sey-preamble__copy">
+          Established in 2026, Yellow Wing Roasters is a small-batch coffee roastery in Guilford, Connecticut. We roast on demand so every bag arrives at peak freshness, pairing approachable house blends with expressive seasonal single origins.
+        </p>
+        <div class="sey-preamble__links">
+          <a class="sey-underline-link" href="{{ '/about/' | relative_url }}">About Us</a>
+          <a class="sey-underline-link" href="{{ '/flights/peck-your-own/' | relative_url }}">Peck Your Own Flight</a>
+          <a class="sey-underline-link" href="{{ '/quiz/' | relative_url }}">Roast Quiz</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3. Alternating 40/60 Large-Image Content Sections ── -->
+    <div class="sey-container">
+      <!-- Subscriptions -->
+      <section class="sey-split sey-split--media-right">
+        <figure class="sey-split__media">
+          <img src="{{ '/images/audubon-delivery-box-transparent.png' | relative_url }}" alt="Yellow Wing Roasters Subscriptions Delivery" loading="lazy" decoding="async">
+        </figure>
+        <div class="sey-split__details">
+          <p class="sey-label">Recurring Delivery</p>
+          <h2 class="sey-split__heading">Yellow Wing Subscriptions</h2>
+          <p class="sey-split__copy">
+            Roasted to order and delivered every four weeks. Choose a curated Roaster&rsquo;s Choice club or subscribe to your favorite blend&mdash;pause, resume, or cancel anytime.
+          </p>
+          <a class="sey-btn" href="{{ '/subscriptions/' | relative_url }}">Explore Subscriptions</a>
+        </div>
+      </section>
+
+      <!-- Spotlight Roast -->
+      {% if spotlight_roast %}
+      <section class="sey-split">
+        <figure class="sey-split__media">
+          <img src="{{ '/images/' | append: spotlight_roast.mascot_file | relative_url }}" alt="{{ spotlight_roast.title }}" loading="lazy" decoding="async">
+        </figure>
+        <div class="sey-split__details">
+          <p class="sey-label">Spotlight</p>
+          <h2 class="sey-split__heading">{{ spotlight_roast.title }}</h2>
+          <p class="sey-split__copy">{{ spotlight_roast.description }}</p>
+          <p class="sey-split__meta">
+            {{ spotlight_roast.tasting_notes | capitalize }}
+            {% if spotlight_level %} &middot; {{ spotlight_level.layman }} Roast{% endif %}
+            {% if spotlight_roast.price[default_bag_size] %} &middot; ${{ spotlight_roast.price[default_bag_size] }} ({{ default_bag_size }}){% endif %}
+          </p>
+          <a class="sey-btn" href="{{ spotlight_roast.url | relative_url }}">View Roast</a>
+        </div>
+      </section>
+      {% endif %}
+
+      <!-- Roastery & Dispatches -->
+      <section class="sey-split sey-split--media-right">
+        <figure class="sey-split__media">
+          <img src="{{ '/images/audubon-pigeon-post-transparent.png' | relative_url }}" alt="Pigeon Post Dispatches" loading="lazy" decoding="async">
+        </figure>
+        <div class="sey-split__details">
+          <p class="sey-label">Roastery &amp; Community</p>
+          <h2 class="sey-split__heading">Notes &amp; Dispatches</h2>
+
+          <div class="sey-event">
+            <h3 class="sey-event__title">Free Local Hand Delivery</h3>
+            <p class="sey-event__body">
+              Complimentary doorstep delivery in {{ site.local_delivery_towns | join: ", " }}.
+            </p>
+          </div>
+
+          <div class="sey-event">
+            <h3 class="sey-event__title">Community &amp; Partner Roasts</h3>
+            <p class="sey-event__body">
+              Custom blends and exclusive roast profiles for local businesses, gyms, and clubs. <a href="{{ '/partners/' | relative_url }}">Learn more</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ── 4. Architectural Footer ── -->
+  <footer class="sey-footer">
+    <div class="sey-container">
+      <div class="sey-footer__grid">
+        <div>
+          <p class="sey-label">Pigeon Post</p>
+          <p>Hear about fresh roast releases, seasonal arrivals, and limited restocks.</p>
+          <form action="{{ site.google_forms.pigeon_post.url }}" method="POST" target="_blank" class="sey-newsletter">
+            <input type="email" name="{{ site.google_forms.pigeon_post.entries.email }}" placeholder="EMAIL ADDRESS" aria-label="Email address" required>
+            <button type="submit" class="sey-btn">Subscribe</button>
+          </form>
+        </div>
+
+        <div>
+          <p class="sey-label">Local Delivery &amp; Contact</p>
+          <p>
+            Guilford, Connecticut<br>
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+          </p>
+        </div>
+
+        <div class="sey-footer__links">
+          <p class="sey-label">Explore</p>
+          <a href="{{ '/shop/' | relative_url }}">Coffees</a>
+          <a href="{{ '/subscriptions/' | relative_url }}">Subscriptions</a>
+          <a href="{{ '/archive/' | relative_url }}">Coffee Archive</a>
+          <a href="https://www.instagram.com/yellowwingroasters/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

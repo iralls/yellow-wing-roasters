@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscriptions — The Reach Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #ffffff;
+      --surface: #e1dfd5;
+      --surface2: #d4d1c4;
+      --ink: #1b1a18;
+      --muted: #6c655a;
+      --rule: rgba(27, 26, 24, 0.14);
+      --accent: #975428;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-italic: 'Newsreader', Georgia, serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+    .sh-head {
+      padding: clamp(2.5rem, 6vw, 4.5rem) 0 2.5rem;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .sh-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 500;
+      margin: 0;
+      line-height: 1.05;
+    }
+    .sh-sub { color: var(--muted); max-width: 48ch; margin: 0.6rem 0 0; }
+    .sh-anchors { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .sh-anchors a {
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 0.25rem;
+    }
+    .sh-section { padding: 3.5rem 0 1rem; }
+    .sh-section__bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .sh-section__title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; margin: 0; }
+    .sh-count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+    .sh-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2.5rem 2rem;
+    }
+    .sh-card { text-decoration: none; display: block; }
+    .sh-card__media {
+      position: relative;
+      background: var(--surface);
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      margin-bottom: 1rem;
+    }
+    .sh-card__media img { max-height: 82%; width: auto; object-fit: contain; transition: transform 0.3s ease; }
+    .sh-card:hover .sh-card__media img { transform: scale(1.04); }
+    .sh-badge {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.55rem;
+      border: 1px solid var(--rule);
+      background: var(--bg);
+    }
+    .sh-card__top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
+    .sh-card__top h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 500; margin: 0 0 0.3rem; }
+    .sh-price { font-family: var(--font-mono); font-size: 0.88rem; white-space: nowrap; }
+    .sh-price s { color: var(--muted); margin-right: 0.35rem; }
+    .sh-price strong { color: #a63a2b; font-weight: 600; }
+    .sh-notes { margin: 0 0 0.75rem; font-size: 0.9rem; color: var(--muted); font-family: var(--font-italic); }
+    .sh-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .sh-dots { display: inline-flex; gap: 4px; }
+    .sh-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--ink); opacity: 0.25; }
+    .sh-dot.is-on { background: var(--ink); opacity: 1; }
+    
+        @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap');
+        .sh-title { font-family: var(--font-display); font-weight: 400; }
+        .sh-card__media { background: #e1dfd5; aspect-ratio: 4 / 5; }
+        .sh-card:hover .sh-card__media { background: #d4d1c4; }
+        .sh-card__top h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.3rem; }
+        .sh-badge { background: #975428; color: #ffffff; border-color: #975428; }
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/thereach/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/thereach/">Home</a>
+          <a href="/previews/thereach/shop/">Shop</a>
+          <a href="/previews/thereach/subscriptions/" class="is-active">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+    <main class="yw-wrap">
+      <header class="sh-head">
+        <div>
+          <p class="yw-kicker">Every Four Weeks · Pause or Cancel Anytime</p>
+          <h1 class="sh-title">Subscriptions</h1>
+          <p class="sh-sub">Roasted to order and delivered every four weeks. Choose a curated club or join the Roastery Lab.</p>
+          
+        </div>
+        <nav class="sh-anchors" aria-label="Sections"><a href="#curated">Curated Roaster&#x27;s Choice Clubs (3)</a><a href="#roastery-lab">The Roastery Lab &amp; Experimental Tiers (3)</a></nav>
+      </header>
+      
+        <section id="curated" class="sh-section">
+          <div class="sh-section__bar">
+            <h2 class="sh-section__title">Curated Roaster&#x27;s Choice Clubs</h2>
+            <span class="sh-count">3</span>
+          </div>
+          <div class="sh-grid">
+            
+        <a href="/previews/thereach/subscriptions/the-migrator/" class="sh-card">
+          <div class="sh-card__media">
+            <span class="sh-badge">Curated Club</span>
+            <img src="/images/audubon-arctic-tern-transparent.png" alt="The Migrator" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>The Migrator</h3>
+              <span class="sh-price">$15/mo</span>
+            </div>
+            <p class="sh-notes">Rotating Single Origin</p>
+            <div class="sh-meta">
+              <span>12oz · Monthly</span>
+              <span>Curated Club</span>
+            </div>
+          </div>
+        </a>
+        <a href="/previews/thereach/subscriptions/wingshot-collective/" class="sh-card">
+          <div class="sh-card__media">
+            <span class="sh-badge">Curated Club</span>
+            <img src="/images/audubon-crosshair-transparent.png" alt="Wingshot Collective" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Wingshot Collective</h3>
+              <span class="sh-price">$15/mo</span>
+            </div>
+            <p class="sh-notes">Espresso Subscription</p>
+            <div class="sh-meta">
+              <span>12oz · Monthly</span>
+              <span>Curated Club</span>
+            </div>
+          </div>
+        </a>
+        <a href="/previews/thereach/subscriptions/fledglings/" class="sh-card">
+          <div class="sh-card__media">
+            <span class="sh-badge">Curated Club</span>
+            <img src="/images/audubon-chicks-transparent.png" alt="Fledglings" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Fledglings</h3>
+              <span class="sh-price">$15/mo</span>
+            </div>
+            <p class="sh-notes">Coffee 101</p>
+            <div class="sh-meta">
+              <span>12oz · Monthly</span>
+              <span>Curated Club</span>
+            </div>
+          </div>
+        </a>
+          </div>
+        </section>
+        <section id="roastery-lab" class="sh-section">
+          <div class="sh-section__bar">
+            <h2 class="sh-section__title">The Roastery Lab &amp; Experimental Tiers</h2>
+            <span class="sh-count">3</span>
+          </div>
+          <div class="sh-grid">
+            
+        <a href="/previews/thereach/subscriptions/murmurations/" class="sh-card">
+          <div class="sh-card__media">
+            <span class="sh-badge">Roastery Lab</span>
+            <img src="/images/flock-transparent.png" alt="Murmurations" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Murmurations</h3>
+              <span class="sh-price">$8/mo</span>
+            </div>
+            <p class="sh-notes">Leftover Beans</p>
+            <div class="sh-meta">
+              <span>12oz · Monthly</span>
+              <span>Roastery Lab</span>
+            </div>
+          </div>
+        </a>
+        <a href="/previews/thereach/subscriptions/runts-rations/" class="sh-card">
+          <div class="sh-card__media">
+            <span class="sh-badge">Roastery Lab</span>
+            <img src="/images/audubon-runt-transparent.png" alt="Runt&#x27;s Rations" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Runt&#x27;s Rations</h3>
+              <span class="sh-price">$5/mo</span>
+            </div>
+            <p class="sh-notes">Test Beans</p>
+            <div class="sh-meta">
+              <span>12oz · Monthly</span>
+              <span>Roastery Lab</span>
+            </div>
+          </div>
+        </a>
+        <a href="/previews/thereach/subscriptions/rubber-duck-club/" class="sh-card">
+          <div class="sh-card__media">
+            <span class="sh-badge">Roastery Lab</span>
+            <img src="/images/audubon-rubber-duck-transparent.png" alt="Rubber Duck Club" loading="lazy">
+          </div>
+          <div class="sh-card__body">
+            <div class="sh-card__top">
+              <h3>Rubber Duck Club</h3>
+              <span class="sh-price">$10/mo</span>
+            </div>
+            <p class="sh-notes">The Debugging Roast</p>
+            <div class="sh-meta">
+              <span>12oz · Monthly</span>
+              <span>Roastery Lab</span>
+            </div>
+          </div>
+        </a>
+          </div>
+        </section>
+    </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; The Reach Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/thereach/">Homepage</a>
+          <a href="/previews/thereach/shop/">Shop Coffees</a>
+          <a href="/previews/thereach/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/thereach/roasts/early-bird/">Early Bird</a><a href="/previews/thereach/roasts/feather-soot/">Feather Soot</a><a href="/previews/thereach/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/thereach/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/thereach/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+</body>
+</html>

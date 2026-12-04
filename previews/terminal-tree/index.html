@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Console Tree Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #fcfbfa;
+      --surface: #f6f3ef;
+      --surface2: #e8e4db;
+      --ink: #181816;
+      --muted: #63635d;
+      --rule: rgba(24, 24, 22, 0.14);
+      --accent: #2c5d8f;
+      --font-body: 'Ubuntu Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      --font-display: 'Ubuntu Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      --font-italic: 'Ubuntu Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+    @import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+    .tt-wrap { max-width: 1180px; margin: 0 auto; padding: clamp(1.25rem, 3vw, 2rem) clamp(20px, 4vw, 48px) 5rem; }
+    .tt-doc {
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 1.55;
+      margin: 0 0 1.25rem;
+    }
+    .tt-doc-mark { color: var(--muted); user-select: none; }
+
+    .tt-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: start; }
+    @media (min-width: 900px) { .tt-grid { grid-template-columns: 1.35fr 0.65fr; } }
+
+    .tt-folder { margin-top: 0.25rem; }
+    .tt-folder-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      margin-left: -0.4rem;
+    }
+    .tt-caret-btn, .tt-folder-name {
+      background: none;
+      border: none;
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .tt-caret-btn {
+      padding: 0.3rem 0.35rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1;
+    }
+    .tt-caret-btn:hover { background: var(--surface); color: var(--ink); }
+    .tt-folder-name {
+      padding: 0.3rem 0.45rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #2c5d8f;
+    }
+    .tt-folder-name:hover, .tt-folder-name.is-selected { background: var(--surface); }
+    .tt-count { font-weight: 400; font-size: 0.74rem; color: var(--muted); }
+    .tt-children { padding-left: 1.25rem; }
+    #ttTree { padding-left: 0; }
+    .tt-folder.is-scoped-root { margin-top: 0; }
+    .tt-folder.is-scoped-root > .tt-folder-head { display: none; }
+    .tt-folder.is-scoped-root > .tt-children { padding-left: 0; }
+    .tt-folder.is-collapsed > .tt-children { display: none; }
+
+    .tt-leaf {
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      gap: 0.65rem;
+      align-items: baseline;
+      padding: 0.32rem 0.5rem;
+      margin-left: -0.5rem;
+      border-radius: 2px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.83rem;
+    }
+    .tt-leaf:hover, .tt-leaf.is-selected { background: var(--surface); }
+    .tt-branch { color: var(--muted); user-select: none; }
+    .tt-name { font-weight: 500; white-space: nowrap; }
+    .tt-sub { color: var(--muted); font-size: 0.76rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (max-width: 600px) { .tt-sub { display: none; } }
+
+    .tt-empty { display: none; padding: 1.5rem 0; font-size: 0.84rem; color: var(--muted); }
+    .tt-is-hidden { display: none !important; }
+
+    .tt-inspect {
+      background: var(--surface);
+      padding: 1.5rem;
+      border-radius: 2px;
+      position: sticky;
+      top: 2rem;
+    }
+    .tt-inspect-path { font-size: 0.74rem; color: #2c5d8f; margin-bottom: 1rem; word-break: break-all; }
+    .tt-inspect-art {
+      background: var(--bg);
+      padding: 1.25rem;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 170px;
+      margin-bottom: 1.15rem;
+    }
+    .tt-inspect-art img { max-height: 140px; object-fit: contain; }
+    .tt-inspect-title { font-size: 1.1rem; font-weight: 600; margin: 0 0 0.25rem; }
+    .tt-inspect-meta { font-size: 0.74rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .tt-inspect-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.65; margin: 0 0 1.1rem; }
+    .tt-inspect-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .tt-inspect-price { font-size: 0.88rem; font-weight: 600; }
+    .tt-inspect-price s { color: var(--muted); font-weight: 400; margin-right: 0.35rem; }
+    .tt-inspect-price strong { color: #b83227; }
+    .tt-inspect-open {
+      display: inline-block;
+      padding: 0.5rem 0.9rem;
+      background: var(--ink);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border-radius: 2px;
+    }
+    .tt-inspect-open:hover { background: #2c5d8f; }
+    
+  </style>
+</head>
+<body>
+  
+  
+    <header style="max-width:1180px; margin:0 auto; padding:1.35rem clamp(20px,4vw,48px) 0;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem 1.5rem; flex-wrap:wrap;">
+        <a href="/previews/terminal-tree/" data-tt-dir="" style="display:inline-flex; align-items:center; gap:0.65rem; text-decoration:none; color:var(--ink); font-size:0.9rem; font-weight:600; letter-spacing:0.02em;">
+          <img src="/images/audubon-feather-transparent.png" alt="Yellow Wing Roasters" style="height:26px; width:auto;">
+          <span><span style="color:#2c5d8f;">~</span> Yellow Wing Roasters</span>
+        </a>
+        <div id="ttHeaderSearchWrap" style="position:relative; flex:1 1 240px; max-width:360px;">
+          <form id="ttHeaderSearchForm" action="/previews/terminal-tree/" method="get" style="display:flex; align-items:center; gap:0.55rem; background:var(--surface); padding:0.42rem 0.75rem; border-radius:2px;">
+            <span style="font-size:0.78rem; color:#2c5d8f; font-weight:600; white-space:nowrap;">$ find</span>
+            <input type="text" id="ttSearch" name="q" placeholder='"filter..." (/)' autocomplete="off" aria-label="Search site directory" style="flex:1 1 auto; min-width:80px; background:transparent; border:none; outline:none; font-family:inherit; font-size:0.82rem; color:var(--ink);">
+            <span id="ttCount" style="font-size:0.72rem; color:var(--muted); white-space:nowrap;"></span>
+          </form>
+          
+        </div>
+      </div>
+    </header>
+  
+    <main class="tt-wrap">
+      <div class="tt-grid">
+        <section aria-label="Site directory graph">
+          <nav aria-label="Directory path" id="ttCrumbNav" style="display:flex; align-items:center; flex-wrap:wrap; font-size:0.9rem; margin:0 0 0.75rem;"></nav>
+          <div class="tt-doc" id="ttDoc"></div>
+          <div class="tt-children" id="ttTree">
+            <div class="tt-folder" data-folder="roasts">
+              <div class="tt-folder-head">
+                <button type="button" class="tt-caret-btn" aria-label="Toggle roasts folder">▾</button>
+                <button type="button" class="tt-folder-name" data-dir="roasts">roasts/ <span class="tt-count">(10)</span></button>
+              </div>
+              <div class="tt-children">
+                <div class="tt-folder" data-folder="blends">
+                  <div class="tt-folder-head">
+                    <button type="button" class="tt-caret-btn" aria-label="Toggle blends folder">▾</button>
+                    <button type="button" class="tt-folder-name" data-dir="blends">blends/ <span class="tt-count">(4)</span></button>
+                  </div>
+                  <div class="tt-children">
+        <a href="/previews/terminal-tree/roasts/chimney-sweep/" class="tt-leaf" data-path="roasts/blends/chimney-sweep.md" data-search="roasts/blends/chimney-sweep.md chimney sweep dark chocolate, stone fruit, brown sugar medium"
+           data-title="Chimney Sweep" data-meta="Blend · Medium Roast"
+           data-notes="dark chocolate, stone fruit, brown sugar" data-desc="This is our everyday espresso—smooth, rich, and balanced. It’s got a rich milk chocolate base that feels clean and polished, with just enough sweetness to keep it interesting. It’s smooth enough to drink as a straight shot, but it has the bright, balanced finish that makes a great, punchy cappuccino."
+           data-price-html="$12" data-img="/images/audubon-chimney-swift-2-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">chimney-sweep.md</span>
+          <span class="tt-sub">dark chocolate, stone fruit, brown sugar</span>
+        </a>
+        <a href="/previews/terminal-tree/roasts/early-bird/" class="tt-leaf" data-path="roasts/blends/early-bird.md" data-search="roasts/blends/early-bird.md early bird milk chocolate, caramel, smooth body medium-light"
+           data-title="Early Bird" data-meta="Blend · Medium-Light Roast"
+           data-notes="milk chocolate, caramel, smooth body" data-desc="Our signature house blend, modeled after Willoughby&#x27;s. It&#x27;s balanced and smooth, pairing a rich cocoa and caramel sweetness with just a hint of bright fruit to keep things interesting. Easy-drinking, consistent, and great however you like to brew it."
+           data-price-html="&lt;s&gt;$12&lt;/s&gt; &lt;strong&gt;$10&lt;/strong&gt;" data-img="/images/american-robin-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">early-bird.md</span>
+          <span class="tt-sub">milk chocolate, caramel, smooth body</span>
+        </a>
+        <a href="/previews/terminal-tree/roasts/feather-soot/" class="tt-leaf" data-path="roasts/blends/feather-soot.md" data-search="roasts/blends/feather-soot.md feather soot creamy, sweet milk chocolate dark"
+           data-title="Feather Soot" data-meta="Blend · Dark Roast"
+           data-notes="creamy, sweet milk chocolate" data-desc="A rich, classic dark roast with a smooth milk chocolate finish and a heavy, satisfying body."
+           data-price-html="$12" data-img="/images/audubon-canary-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">feather-soot.md</span>
+          <span class="tt-sub">creamy, sweet milk chocolate</span>
+        </a>
+        <a href="/previews/terminal-tree/roasts/lil-sipper/" class="tt-leaf" data-path="roasts/blends/lil-sipper.md" data-search="roasts/blends/lil-sipper.md lil&#x27; sipper peach, brown sugar light"
+           data-title="Lil&#x27; Sipper" data-meta="Blend · Light Roast"
+           data-notes="peach, brown sugar" data-desc="Our lightest blend—crisp, refreshing, and easy-drinking. Built for anyone who enjoys a brighter cup with a clean, smooth finish and zero bitter bite. Great brewed as a pour-over, drip, or a lighter espresso."
+           data-price-html="&lt;s&gt;$12&lt;/s&gt; &lt;strong&gt;$10&lt;/strong&gt;" data-img="/images/audubon-hummingbird-transparent.png">
+          <span class="tt-branch">└──</span>
+          <span class="tt-name">lil-sipper.md</span>
+          <span class="tt-sub">peach, brown sugar</span>
+        </a></div>
+                </div>
+                <div class="tt-folder" data-folder="single-origins">
+                  <div class="tt-folder-head">
+                    <button type="button" class="tt-caret-btn" aria-label="Toggle single-origins folder">▾</button>
+                    <button type="button" class="tt-folder-name" data-dir="single-origins">single-origins/ <span class="tt-count">(6)</span></button>
+                  </div>
+                  <div class="tt-children">
+        <a href="/previews/terminal-tree/roasts/brazil-faz-santa-ines/" class="tt-leaf" data-path="roasts/single-origins/brazil-faz-santa-ines.md" data-search="roasts/single-origins/brazil-faz-santa-ines.md brazil faz santa ines dark berry, cocoa, sweet finish medium"
+           data-title="Brazil Faz Santa Ines" data-meta="Single Origin · Medium Roast"
+           data-notes="dark berry, cocoa, sweet finish" data-desc="Rich and full-bodied with a long, mouth-coating finish and subtle dark berry sweetness. Smooth, clean, and well-suited for espresso as well as drip or French press."
+           data-price-html="$12" data-img="/images/black-capped-chickadee-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">brazil-faz-santa-ines.md</span>
+          <span class="tt-sub">dark berry, cocoa, sweet finish</span>
+        </a>
+        <a href="/previews/terminal-tree/roasts/colombia-supremo/" class="tt-leaf" data-path="roasts/single-origins/colombia-supremo.md" data-search="roasts/single-origins/colombia-supremo.md colombia supremo cocoa, peach, apricot, sweet finish medium-light"
+           data-title="Colombia Supremo" data-meta="Single Origin · Medium-Light Roast"
+           data-notes="cocoa, peach, apricot, sweet finish" data-desc="A crisp, sweet Colombian coffee with a cocoa aroma. Easy to drink, with flavors of fresh peach and apricot and a bright, clean finish."
+           data-price-html="$12" data-img="/images/audubon-bluebird-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">colombia-supremo.md</span>
+          <span class="tt-sub">cocoa, peach, apricot, sweet finish</span>
+        </a>
+        <a href="/previews/terminal-tree/roasts/ethiopia-yirgacheffe/" class="tt-leaf" data-path="roasts/single-origins/ethiopia-yirgacheffe.md" data-search="roasts/single-origins/ethiopia-yirgacheffe.md ethiopia yirgacheffe jasmine, lemon, light cocoa, warm spice light"
+           data-title="Ethiopia Yirgacheffe" data-meta="Single Origin · Light Roast"
+           data-notes="jasmine, lemon, light cocoa, warm spice" data-desc="A light, crisp, and easy-drinking cup with a floral jasmine aroma, bright lemon notes, and a smooth finish with a hint of cocoa and warm spice."
+           data-price-html="$12" data-img="/images/common-grackle-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">ethiopia-yirgacheffe.md</span>
+          <span class="tt-sub">jasmine, lemon, light cocoa, warm spice</span>
+        </a>
+        <a href="/previews/terminal-tree/roasts/guatemala-antigua/" class="tt-leaf" data-path="roasts/single-origins/guatemala-antigua.md" data-search="roasts/single-origins/guatemala-antigua.md guatemala antigua dark chocolate, toasted nut, caramel medium"
+           data-title="Guatemala Antigua" data-meta="Single Origin · Medium Roast"
+           data-notes="dark chocolate, toasted nut, caramel" data-desc="A rich, comforting cup with a deep, velvety body. You&#x27;ll get classic notes of dark chocolate and toasted spice, with a smooth, lingering sweetness."
+           data-price-html="$12" data-img="/images/audubon-osprey-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">guatemala-antigua.md</span>
+          <span class="tt-sub">dark chocolate, toasted nut, caramel</span>
+        </a>
+        <a href="/previews/terminal-tree/roasts/peru-fair-trade-organic/" class="tt-leaf" data-path="roasts/single-origins/peru-fair-trade-organic.md" data-search="roasts/single-origins/peru-fair-trade-organic.md peru fair trade organic dark chocolate, red apple, berry medium"
+           data-title="Peru Fair Trade Organic" data-meta="Single Origin · Medium Roast"
+           data-notes="dark chocolate, red apple, berry" data-desc="A balanced, easy-drinking cup pairing smooth dark chocolate with crisp red apple and sweet berries."
+           data-price-html="$12" data-img="/images/audubon-killdeer-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">peru-fair-trade-organic.md</span>
+          <span class="tt-sub">dark chocolate, red apple, berry</span>
+        </a>
+        <a href="/previews/terminal-tree/roasts/sumatra-mandheling/" class="tt-leaf" data-path="roasts/single-origins/sumatra-mandheling.md" data-search="roasts/single-origins/sumatra-mandheling.md sumatra mandheling fair trade organic earthy, smoky, hazelnut, cedar dark"
+           data-title="Sumatra Mandheling Fair Trade Organic" data-meta="Single Origin · Dark Roast"
+           data-notes="earthy, smoky, hazelnut, cedar" data-desc="A full-bodied, earthy coffee with rich notes of smoky cedar, tobacco, and roasted hazelnut, balanced by a deep, syrupy mouthfeel and a smooth, low-acidity finish."
+           data-price-html="$12" data-img="/images/audubon-grey-catbird-transparent.png">
+          <span class="tt-branch">└──</span>
+          <span class="tt-name">sumatra-mandheling.md</span>
+          <span class="tt-sub">earthy, smoky, hazelnut, cedar</span>
+        </a></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tt-folder" data-folder="subscriptions">
+              <div class="tt-folder-head">
+                <button type="button" class="tt-caret-btn" aria-label="Toggle subscriptions folder">▾</button>
+                <button type="button" class="tt-folder-name" data-dir="subscriptions">subscriptions/ <span class="tt-count">(7)</span></button>
+              </div>
+              <div class="tt-children">
+        <a href="/previews/terminal-tree/subscriptions/the-migrator/" class="tt-leaf" data-path="subscriptions/the-migrator.md" data-search="subscriptions/the-migrator.md the migrator rotating single origin curated club"
+           data-title="The Migrator" data-meta="Curated Club · Rotating Single Origin"
+           data-notes="12oz · Monthly" data-desc="Each month, we pick a different single origin coffee and roast a fresh 12oz bag for you. A great way to explore new flavors — you never know what&#x27;s coming next."
+           data-price-html="$15/mo &amp;middot; 12oz · Monthly" data-img="/images/audubon-arctic-tern-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">the-migrator.md</span>
+          <span class="tt-sub">Rotating Single Origin</span>
+        </a>
+        <a href="/previews/terminal-tree/subscriptions/wingshot-collective/" class="tt-leaf" data-path="subscriptions/wingshot-collective.md" data-search="subscriptions/wingshot-collective.md wingshot collective espresso subscription curated club"
+           data-title="Wingshot Collective" data-meta="Curated Club · Espresso Subscription"
+           data-notes="12oz · Monthly" data-desc="Our espresso-focused monthly subscription. Each month, we pick a fresh 12oz bag of the roaster&#x27;s choice espresso exploration — built for espresso lovers."
+           data-price-html="$15/mo &amp;middot; 12oz · Monthly" data-img="/images/audubon-crosshair-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">wingshot-collective.md</span>
+          <span class="tt-sub">Espresso Subscription</span>
+        </a>
+        <a href="/previews/terminal-tree/subscriptions/fledglings/" class="tt-leaf" data-path="subscriptions/fledglings.md" data-search="subscriptions/fledglings.md fledglings coffee 101 curated club"
+           data-title="Fledglings" data-meta="Curated Club · Coffee 101"
+           data-notes="12oz · Monthly" data-desc="Your guided entry into specialty coffee. Each month, you&#x27;ll get a 12oz bag of one of our most approachable beans, paired with a simple brew guide."
+           data-price-html="$15/mo &amp;middot; 12oz · Monthly" data-img="/images/audubon-chicks-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">fledglings.md</span>
+          <span class="tt-sub">Coffee 101</span>
+        </a>
+        <a href="/previews/terminal-tree/subscriptions/murmurations/" class="tt-leaf" data-path="subscriptions/murmurations.md" data-search="subscriptions/murmurations.md murmurations leftover beans roastery lab"
+           data-title="Murmurations" data-meta="Roastery Lab · Leftover Beans"
+           data-notes="12oz · Monthly" data-desc="The bits and pieces left over after mixing batches — not enough for a full run, but too good to waste. No two bags are quite the same."
+           data-price-html="$8/mo &amp;middot; 12oz · Monthly" data-img="/images/flock-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">murmurations.md</span>
+          <span class="tt-sub">Leftover Beans</span>
+        </a>
+        <a href="/previews/terminal-tree/subscriptions/runts-rations/" class="tt-leaf" data-path="subscriptions/runts-rations.md" data-search="subscriptions/runts-rations.md runt&#x27;s rations test beans roastery lab"
+           data-title="Runt&#x27;s Rations" data-meta="Roastery Lab · Test Beans"
+           data-notes="12oz · Monthly" data-desc="Beans that didn&#x27;t make the cut — test roasts, experimental profiles, and one-off batches. Every one is a little different, and that&#x27;s the fun of it."
+           data-price-html="$5/mo &amp;middot; 12oz · Monthly" data-img="/images/audubon-runt-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">runts-rations.md</span>
+          <span class="tt-sub">Test Beans</span>
+        </a>
+        <a href="/previews/terminal-tree/subscriptions/rubber-duck-club/" class="tt-leaf" data-path="subscriptions/rubber-duck-club.md" data-search="subscriptions/rubber-duck-club.md rubber duck club the debugging roast roastery lab"
+           data-title="Rubber Duck Club" data-meta="Roastery Lab · The Debugging Roast"
+           data-notes="12oz · Monthly" data-desc="Help us debug our roasts. Every month we send our latest experimental profile or test roast so you can brew it, ponder it, and share tasting notes."
+           data-price-html="$10/mo &amp;middot; 12oz · Monthly" data-img="/images/audubon-rubber-duck-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">rubber-duck-club.md</span>
+          <span class="tt-sub">The Debugging Roast</span>
+        </a>
+        <a href="/previews/terminal-tree/subscriptions/manage/" class="tt-leaf" data-path="subscriptions/manage.md" data-search="subscriptions/manage.md manage subscriptions portal subscription portal"
+           data-title="Manage Subscriptions" data-meta="Portal"
+           data-notes="Subscription Portal" data-desc="Pause, skip a month, swap your roast, or cancel your recurring coffee delivery anytime."
+           data-price-html="Portal" data-img="/images/ledger-transparent.png">
+          <span class="tt-branch">└──</span>
+          <span class="tt-name">manage.md</span>
+          <span class="tt-sub">Subscription Portal</span>
+        </a></div>
+            </div>
+
+            <div class="tt-folder" data-folder="custom">
+              <div class="tt-folder-head">
+                <button type="button" class="tt-caret-btn" aria-label="Toggle custom folder">▾</button>
+                <button type="button" class="tt-folder-name" data-dir="custom">custom/ <span class="tt-count">(4)</span></button>
+              </div>
+              <div class="tt-children">
+        <a href="/previews/terminal-tree/custom/build-your-own-blend/" class="tt-leaf" data-path="custom/build-your-own-blend.md" data-search="custom/build-your-own-blend.md byob — build your own blend custom roast custom batch"
+           data-title="BYOB — Build Your Own Blend" data-meta="Custom Roast"
+           data-notes="Custom Batch" data-desc="Combine up to three varieties of green beans, select individual roast levels and percentage ratios, and design a custom coffee profile exactly to your taste."
+           data-price-html="$32" data-img="/images/build-a-bird-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">build-your-own-blend.md</span>
+          <span class="tt-sub">Custom Batch</span>
+        </a>
+        <a href="/previews/terminal-tree/custom/bring-your-own-beans/" class="tt-leaf" data-path="custom/bring-your-own-beans.md" data-search="custom/bring-your-own-beans.md byob — bring your own beans custom roast custom sourced"
+           data-title="BYOB — Bring Your Own Beans" data-meta="Custom Roast"
+           data-notes="Custom Sourced" data-desc="Have a specific green coffee you&#x27;ve been eyeing? Pick any green (unroasted) bean from one of our suppliers, tell us how you&#x27;d like it roasted, and we&#x27;ll handle the rest."
+           data-price-html="Custom Quote" data-img="/images/binocular-birds-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">bring-your-own-beans.md</span>
+          <span class="tt-sub">Custom Sourced</span>
+        </a>
+        <a href="/previews/terminal-tree/custom/bank-your-own-burner/" class="tt-leaf" data-path="custom/bank-your-own-burner.md" data-search="custom/bank-your-own-burner.md byob — bank your own burner custom roast profile spec"
+           data-title="BYOB — Bank Your Own Burner" data-meta="Custom Roast"
+           data-notes="Profile Spec" data-desc="Love one of our single-origin coffees, but want to explore it at a different roast level? Pick any available single-origin bean, choose City to Vienna, and we&#x27;ll custom-fire it fresh to order."
+           data-price-html="Cost of Selected Bean" data-img="/images/bird-on-spit-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">bank-your-own-burner.md</span>
+          <span class="tt-sub">Profile Spec</span>
+        </a>
+        <a href="/previews/terminal-tree/custom/book-your-own-bootcamp/" class="tt-leaf" data-path="custom/book-your-own-bootcamp.md" data-search="custom/book-your-own-bootcamp.md byob — book your own bootcamp custom roast hands-on session"
+           data-title="BYOB — Book Your Own Bootcamp" data-meta="Custom Roast"
+           data-notes="Hands-On Session" data-desc="Want to step behind the roaster yourself? Pick any 12oz single-origin coffee, bring up to three people total, and join us for a personalized, hands-on roasting session."
+           data-price-html="$30 + $15/guest" data-img="/images/teacher-transparent.png">
+          <span class="tt-branch">└──</span>
+          <span class="tt-name">book-your-own-bootcamp.md</span>
+          <span class="tt-sub">Hands-On Session</span>
+        </a></div>
+            </div>
+
+            <div class="tt-folder" data-folder="flights">
+              <div class="tt-folder-head">
+                <button type="button" class="tt-caret-btn" aria-label="Toggle flights folder">▾</button>
+                <button type="button" class="tt-folder-name" data-dir="flights">flights/ <span class="tt-count">(2)</span></button>
+              </div>
+              <div class="tt-children">
+        <a href="/previews/terminal-tree/flights/the-aviary/" class="tt-leaf" data-path="flights/the-aviary.md" data-search="flights/the-aviary.md the aviary tasting flight · 4 x 8oz four blends, one box"
+           data-title="The Aviary" data-meta="Tasting Flight · 4 x 8oz"
+           data-notes="Four blends, one box" data-desc="Our four &quot;nest&quot; blends, ranging from bright and floral to dark and smoky — Early Bird, Feather Soot, Chimney Sweep, and Lil&#x27; Sipper, each in its own 8oz bag."
+           data-price-html="$38" data-img="/images/audubon-cage-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">the-aviary.md</span>
+          <span class="tt-sub">Four blends, one box</span>
+        </a>
+        <a href="/previews/terminal-tree/flights/peck-your-own/" class="tt-leaf" data-path="flights/peck-your-own.md" data-search="flights/peck-your-own.md peck your own tasting flight · custom sampler sample flight"
+           data-title="Peck Your Own" data-meta="Tasting Flight · Custom Sampler"
+           data-notes="Sample Flight" data-desc="Build your own custom sampler flight: pick any 4 or more of our fresh coffees in 8oz bags ($10/bag)."
+           data-price-html="$10 / 8oz bag (min 4)" data-img="/images/peck-your-own-transparent.png">
+          <span class="tt-branch">└──</span>
+          <span class="tt-name">peck-your-own.md</span>
+          <span class="tt-sub">Sample Flight</span>
+        </a></div>
+            </div>
+
+            <div class="tt-folder" data-folder="order">
+              <div class="tt-folder-head">
+                <button type="button" class="tt-caret-btn" aria-label="Toggle order folder">▾</button>
+                <button type="button" class="tt-folder-name" data-dir="order">order/ <span class="tt-count">(2)</span></button>
+              </div>
+              <div class="tt-children">
+        <a href="/previews/terminal-tree/order/" class="tt-leaf" data-path="order/checkout.md" data-search="order/checkout.md order &amp; cart checkout checkout"
+           data-title="Order &amp; Cart" data-meta="Checkout"
+           data-notes="Checkout" data-desc="Review your bag, choose whole bean or custom grind, and place your order for fresh roasting and free local delivery."
+           data-price-html="Free local delivery" data-img="/images/delivery-box-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">checkout.md</span>
+          <span class="tt-sub">Checkout</span>
+        </a>
+        <a href="/previews/terminal-tree/order/manage/" class="tt-leaf" data-path="order/manage.md" data-search="order/manage.md manage orders portal order lookup"
+           data-title="Manage Orders" data-meta="Portal"
+           data-notes="Order Lookup" data-desc="Look up your active or past roast orders by email magic link, check roast status, or update delivery details."
+           data-price-html="Portal" data-img="/images/ledger-transparent.png">
+          <span class="tt-branch">└──</span>
+          <span class="tt-name">manage.md</span>
+          <span class="tt-sub">Order Lookup</span>
+        </a></div>
+            </div>
+
+            
+        <a href="/previews/terminal-tree/about/" class="tt-leaf" data-path="about.md" data-search="about.md about us info small-batch roastery"
+           data-title="About Us" data-meta="Info"
+           data-notes="Small-batch roastery" data-desc="Established in 2026, Yellow Wing Roasters is a small-batch coffee roaster located in Guilford, Connecticut, dedicated to fresh, carefully roasted coffees."
+           data-price-html="Est. 2026" data-img="/images/albatross-family-transparent.png">
+          <span class="tt-branch">├──</span>
+          <span class="tt-name">about.md</span>
+          <span class="tt-sub">Small-batch roastery</span>
+        </a>
+        <a href="/previews/terminal-tree/partners/" class="tt-leaf" data-path="partners.md" data-search="partners.md partner roasts community &amp; collaborations wholesale &amp; cafes"
+           data-title="Partner Roasts" data-meta="Community &amp; Collaborations"
+           data-notes="Wholesale &amp; Cafes" data-desc="We work directly with local businesses, gyms, clubs, non-profits, and community organizations to develop exclusive custom blends and single-origin offerings."
+           data-price-html="Custom Program" data-img="/images/handshake-transparent.png">
+          <span class="tt-branch">└──</span>
+          <span class="tt-name">partners.md</span>
+          <span class="tt-sub">Wholesale &amp; Cafes</span>
+        </a>
+          </div>
+          <div class="tt-empty" id="ttEmpty">0 matches found. Press Esc to clear filter.</div>
+        </section>
+
+        <aside class="tt-inspect" aria-label="Selected node inspector">
+          <div class="tt-inspect-path" id="ttInsPath">cat ./single-origins/brazil-faz-santa-ines.md</div>
+          <div class="tt-inspect-art"><img id="ttInsImg" src="/images/black-capped-chickadee-transparent.png" alt="Brazil Faz Santa Ines"></div>
+          <h2 class="tt-inspect-title" id="ttInsTitle">Brazil Faz Santa Ines</h2>
+          <div class="tt-inspect-meta" id="ttInsMeta">Single Origin &middot; Medium Roast</div>
+          <p class="tt-inspect-desc" id="ttInsDesc">Rich and full-bodied with a long, mouth-coating finish and subtle dark berry sweetness. Smooth, clean, and well-suited for espresso as well as drip or French press.</p>
+          <div class="tt-inspect-foot">
+            <span class="tt-inspect-price" id="ttInsPrice">$12</span>
+            <a href="/previews/terminal-tree/roasts/brazil-faz-santa-ines/" class="tt-inspect-open" id="ttInsOpen">[open &rarr;]</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Console Tree Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/terminal-tree/">Homepage</a>
+          <a href="/previews/terminal-tree/shop/">Shop Coffees</a>
+          <a href="/previews/terminal-tree/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/terminal-tree/roasts/early-bird/">Early Bird</a><a href="/previews/terminal-tree/roasts/feather-soot/">Feather Soot</a><a href="/previews/terminal-tree/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/terminal-tree/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/terminal-tree/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+    <script>
+    (function() {
+      const search = document.getElementById('ttSearch');
+      const countEl = document.getElementById('ttCount');
+      const emptyEl = document.getElementById('ttEmpty');
+      const crumbNav = document.getElementById('ttCrumbNav');
+      const docEl = document.getElementById('ttDoc');
+      const leaves = Array.from(document.querySelectorAll('.tt-leaf'));
+      const folders = Array.from(document.querySelectorAll('.tt-folder'));
+
+      const insPath = document.getElementById('ttInsPath');
+      const insArt = document.querySelector('.tt-inspect-art');
+      const insImg = document.getElementById('ttInsImg');
+      const insTitle = document.getElementById('ttInsTitle');
+      const insMeta = document.getElementById('ttInsMeta');
+      const insDesc = document.getElementById('ttInsDesc');
+      const insPrice = document.getElementById('ttInsPrice');
+      const insOpen = document.getElementById('ttInsOpen');
+
+      const DIR_TRAILS = {
+        '': [['home', '']],
+        'roasts': [['home', ''], ['roasts', 'roasts']],
+        'blends': [['home', ''], ['roasts', 'roasts'], ['blends', 'blends']],
+        'single-origins': [['home', ''], ['roasts', 'roasts'], ['single-origins', 'single-origins']],
+        'subscriptions': [['home', ''], ['subscriptions', 'subscriptions']],
+        'custom': [['home', ''], ['custom', 'custom']],
+        'flights': [['home', ''], ['flights', 'flights']],
+        'order': [['home', ''], ['order', 'order']]
+      };
+
+      const DIR_DOCS = {
+        '': 'Small-batch coffee delivered free to your door, with flexible subscriptions and custom, collaborative roasting',
+        'roasts': 'Small-batch coffee roasted to order, whole bean or custom ground, with free local delivery.',
+        'blends': 'Balanced, approachable house blends roasted to order with free local delivery.',
+        'single-origins': 'Rotating single-origin lots highlighting distinct terroir and process, roasted to order.',
+        'subscriptions': 'Roasted to order once per month with free local delivery. Pause, skip, or cancel anytime.',
+        'custom': 'Build your own blend, bring green beans, pick a roast level, or book a hands-on roasting session.',
+        'flights': 'Sample multiple small-batch roasts side by side.',
+        'order': 'Review your bag, schedule free local delivery, or manage an existing order.'
+      };
+
+      const DIR_INSPECT = {
+        'roasts': { path: 'roasts/', title: 'Roasts', meta: 'Directory · House Blends & Single Origins', price: '10 coffees' },
+        'blends': { path: 'roasts/blends/', title: 'Blends', meta: 'Directory · House Blends', price: '4 blends' },
+        'single-origins': { path: 'roasts/single-origins/', title: 'Single Origins', meta: 'Directory · Single-Origin Lots', price: '6 origins' },
+        'subscriptions': { path: 'subscriptions/', title: 'Subscriptions', meta: 'Directory · Monthly Coffee Clubs', price: '$5 – $15 / mo' },
+        'custom': { path: 'custom/', title: 'Custom Roasts', meta: 'Directory · BYOB Experiences', price: '4 options' },
+        'flights': { path: 'flights/', title: 'Flights', meta: 'Directory · Tasting Samplers', price: '$38 – $40+' },
+        'order': { path: 'order/', title: 'Order & Checkout', meta: 'Directory · Bag & Order Portal', price: 'Free local delivery' }
+      };
+
+      let activeDir = '';
+      const folderBtns = Array.from(document.querySelectorAll('.tt-folder-name'));
+
+      function updateInspector(el) {
+        leaves.forEach(l => l.classList.remove('is-selected'));
+        folderBtns.forEach(b => b.classList.remove('is-selected'));
+        el.classList.add('is-selected');
+        insPath.textContent = 'cat ./' + el.dataset.path;
+        if (insArt) insArt.style.display = 'flex';
+        insImg.src = el.dataset.img;
+        insImg.alt = el.dataset.title;
+        insTitle.textContent = el.dataset.title;
+        insMeta.textContent = el.dataset.meta;
+        insDesc.textContent = el.dataset.desc;
+        insPrice.innerHTML = el.dataset.priceHtml;
+        insOpen.href = el.getAttribute('href');
+        insOpen.textContent = '[open →]';
+        delete insOpen.dataset.dir;
+      }
+
+      function updateFolderInspector(dir, btn) {
+        const info = DIR_INSPECT[dir];
+        if (!info) return;
+        leaves.forEach(l => l.classList.remove('is-selected'));
+        folderBtns.forEach(b => b.classList.remove('is-selected'));
+        if (btn) btn.classList.add('is-selected');
+        insPath.textContent = 'ls ./' + info.path;
+        if (insArt) insArt.style.display = 'none';
+        insTitle.textContent = info.title;
+        insMeta.textContent = info.meta;
+        insDesc.textContent = DIR_DOCS[dir] || '';
+        insPrice.textContent = info.price;
+        insOpen.href = '?dir=' + encodeURIComponent(dir);
+        insOpen.textContent = '[open ./' + dir + '/ →]';
+        insOpen.dataset.dir = dir;
+      }
+
+      function renderBreadcrumbs() {
+        if (!crumbNav) return;
+        const trail = DIR_TRAILS[activeDir] || DIR_TRAILS[''];
+        crumbNav.innerHTML = '';
+        trail.forEach((seg, idx) => {
+          if (idx > 0) {
+            const slash = document.createElement('span');
+            slash.textContent = '/';
+            slash.style.cssText = 'color:var(--muted); margin:0 0.25rem;';
+            crumbNav.appendChild(slash);
+          }
+          const isLast = idx === trail.length - 1;
+          if (isLast) {
+            const span = document.createElement('span');
+            span.textContent = seg[0];
+            span.style.cssText = 'color:var(--ink); font-weight:600;';
+            crumbNav.appendChild(span);
+          } else {
+            const a = document.createElement('a');
+            a.textContent = seg[0];
+            a.href = seg[1] ? ('?dir=' + encodeURIComponent(seg[1])) : window.location.pathname;
+            a.style.cssText = 'color:#2c5d8f; text-decoration:none; font-weight:600;';
+            a.addEventListener('click', (ev) => {
+              ev.preventDefault();
+              setActiveDir(seg[1], true);
+            });
+            crumbNav.appendChild(a);
+          }
+        });
+      }
+
+      function setActiveDir(dir, pushUrl) {
+        activeDir = DIR_TRAILS[dir] ? dir : '';
+        if (pushUrl) {
+          const url = activeDir ? ('?dir=' + encodeURIComponent(activeDir)) : window.location.pathname;
+          history.pushState({ dir: activeDir }, '', url);
+        }
+        if (docEl) {
+          const docText = DIR_DOCS[activeDir] || '';
+          docEl.innerHTML = '';
+          if (docText) {
+            const slash = document.createElement('span');
+            slash.className = 'tt-doc-mark';
+            slash.textContent = '// ';
+            const txt = document.createElement('span');
+            txt.textContent = docText;
+            docEl.appendChild(slash);
+            docEl.appendChild(txt);
+            docEl.style.display = 'block';
+          } else {
+            docEl.style.display = 'none';
+          }
+        }
+        renderBreadcrumbs();
+        applyFilter();
+        const firstVisible = leaves.find(el => !el.classList.contains('tt-is-hidden'));
+        if (firstVisible) updateInspector(firstVisible);
+      }
+
+      leaves.forEach(el => {
+        el.addEventListener('mouseenter', () => updateInspector(el));
+        el.addEventListener('focus', () => updateInspector(el));
+      });
+
+      folders.forEach(folder => {
+        const caret = folder.querySelector(':scope > .tt-folder-head .tt-caret-btn');
+        const nameBtn = folder.querySelector(':scope > .tt-folder-head .tt-folder-name');
+        caret.addEventListener('click', () => {
+          const collapsed = folder.classList.toggle('is-collapsed');
+          caret.textContent = collapsed ? '▸' : '▾';
+        });
+        nameBtn.addEventListener('mouseenter', () => updateFolderInspector(nameBtn.dataset.dir, nameBtn));
+        nameBtn.addEventListener('focus', () => updateFolderInspector(nameBtn.dataset.dir, nameBtn));
+        nameBtn.addEventListener('click', () => {
+          setActiveDir(nameBtn.dataset.dir, true);
+        });
+      });
+
+      insOpen.addEventListener('click', (ev) => {
+        if (insOpen.dataset.dir) {
+          ev.preventDefault();
+          setActiveDir(insOpen.dataset.dir, true);
+        }
+      });
+
+      document.querySelectorAll('[data-tt-dir]').forEach(el => {
+        el.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          setActiveDir(el.dataset.ttDir, true);
+        });
+      });
+
+      function inActiveDir(el) {
+        if (!activeDir) return true;
+        if (activeDir === 'roasts') return el.dataset.path.startsWith('roasts/');
+        if (activeDir === 'blends') return el.dataset.path.startsWith('roasts/blends/');
+        if (activeDir === 'single-origins') return el.dataset.path.startsWith('roasts/single-origins/');
+        return el.dataset.path.startsWith(activeDir + '/');
+      }
+
+      function applyFilter() {
+        const q = search.value.trim().toLowerCase();
+        let visible = 0;
+        let scopedTotal = 0;
+        leaves.forEach(el => {
+          const inScope = inActiveDir(el);
+          if (inScope) scopedTotal++;
+          const match = inScope && (!q || el.dataset.search.includes(q));
+          el.classList.toggle('tt-is-hidden', !match);
+          if (match) visible++;
+        });
+        const scopedRoots = activeDir
+          ? ((activeDir === 'blends' || activeDir === 'single-origins') ? ['roasts', activeDir] : [activeDir])
+          : [];
+        folders.slice().reverse().forEach(f => {
+          const hasVisible = f.querySelector('.tt-leaf:not(.tt-is-hidden)') !== null;
+          f.classList.toggle('tt-is-hidden', !hasVisible);
+          f.classList.toggle('is-scoped-root', scopedRoots.includes(f.dataset.folder));
+          if ((q || activeDir) && hasVisible) {
+            f.classList.remove('is-collapsed');
+            f.querySelector(':scope > .tt-folder-head .tt-caret-btn').textContent = '▾';
+          }
+        });
+        countEl.textContent = visible + '/' + scopedTotal + ' nodes';
+        emptyEl.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      const searchForm = document.getElementById('ttHeaderSearchForm');
+      if (searchForm) {
+        searchForm.addEventListener('submit', (ev) => ev.preventDefault());
+      }
+      search.addEventListener('input', applyFilter);
+      window.addEventListener('popstate', () => {
+        const params = new URLSearchParams(window.location.search);
+        search.value = params.get('q') || '';
+        setActiveDir(params.get('dir') || '', false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== search) {
+          e.preventDefault();
+          search.focus();
+        } else if (e.key === 'Escape' && document.activeElement === search) {
+          search.value = '';
+          applyFilter();
+          search.blur();
+        }
+      });
+
+      const initialParams = new URLSearchParams(window.location.search);
+      search.value = initialParams.get('q') || '';
+      setActiveDir(initialParams.get('dir') || '', false);
+    })();
+    </script>
+</body>
+</html>

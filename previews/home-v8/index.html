@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Home v8 Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #fcfbfa;
+      --surface: #f6f3ef;
+      --surface2: #ede7de;
+      --ink: #2c1e14;
+      --muted: #6e5e54;
+      --rule: rgba(44, 30, 20, 0.16);
+      --accent: #9c6d12;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+    .v8-console {
+      background: #fcfbfa;
+      color: #2c1e14;
+      border-bottom: 1px solid var(--rule);
+      min-height: calc(100vh - 65px);
+      display: flex;
+      align-items: center;
+      padding: clamp(3rem, 7vw, 6rem) clamp(24px, 5vw, 72px);
+    }
+    .v8-inner { max-width: 1240px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
+    @media (min-width: 860px) { .v8-inner { grid-template-columns: 1.05fr 0.95fr; gap: 5rem; } }
+    .v8-dial { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 1.75rem 0 2.25rem; }
+    .v8-stop {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0 0 0.4rem;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .v8-stop:hover { opacity: 0.9; }
+    .v8-stop.is-on { border-bottom-color: #f0c838; opacity: 1; font-weight: 700; }
+    .v8-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+    }
+    .v8-stage img { max-height: min(460px, 54vh); object-fit: contain; transition: transform 0.35s ease; }
+    .v8-band {
+      padding: clamp(4.5rem, 9vw, 8rem) clamp(24px, 5vw, 72px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    @media (min-width: 820px) { .v8-band { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+    .v8-band-wrap { background: var(--surface); }
+    .v8-band img { max-height: 320px; object-fit: contain; margin: 0 auto; }
+    
+        .yw-ed-band { border-top: 1px solid var(--rule); padding: clamp(3rem, 6vw, 5rem) clamp(20px, 4vw, 56px); max-width: 1240px; margin: 0 auto; }
+        .yw-ed-approach { text-align: center; max-width: 58ch; margin: 0 auto; }
+        .yw-ed-approach p { color: var(--muted); line-height: 1.8; margin: 0 0 1.25rem; font-size: 1.02rem; }
+        .yw-ed-spot { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+        @media (min-width: 820px) { .yw-ed-spot { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+        .yw-ed-spot__media { background: var(--surface); border-radius: var(--radius); padding: 2.5rem; display: flex; align-items: center; justify-content: center; min-height: 320px; }
+        .yw-ed-spot__media img { max-height: 260px; object-fit: contain; }
+        .yw-ed-spot h2 { font-family: var(--font-display); font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 500; margin: 0 0 0.85rem; }
+        .yw-ed-spot p { color: var(--muted); line-height: 1.7; margin: 0 0 1.5rem; max-width: 44ch; }
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/home-v8/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/home-v8/" class="is-active">Home</a>
+          <a href="/previews/home-v8/shop/">Shop</a>
+          <a href="/previews/home-v8/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+    <main>
+      <section class="v8-console" id="v8Console">
+        <div class="v8-inner">
+          <div>
+            <p class="yw-kicker" style="color:inherit; opacity:0.7;">Dial Your Roast &middot; Small-Batch Roastery</p>
+            <h1 style="font-size:clamp(2.6rem,5.5vw,4.6rem); font-weight:600; margin:0 0 0.5rem; line-height:1.02; letter-spacing:-0.025em;" id="v8Title">Early Bird</h1>
+            <p style="font-family:var(--font-italic); font-size:1.2rem; margin:0 0 1.25rem; opacity:0.85;" id="v8Notes">milk chocolate, caramel, smooth body</p>
+            <div class="v8-dial" role="group" aria-label="Roast Spectrum Dial">
+        <button type="button" class="v8-stop"
+          data-title="Lil&#x27; Sipper"
+          data-notes="peach, brown sugar"
+          data-desc="Our lightest blend—crisp, refreshing, and easy-drinking. Built for anyone who enjoys a brighter cup with a clean, smooth finish and zero bitter bite. Great brewed as a pour-over, drip, or a lighter espresso."
+          data-img="/images/audubon-hummingbird-transparent.png"
+          data-url="/previews/home-v8/roasts/lil-sipper/">
+          L1 · Light
+        </button>
+        <button type="button" class="v8-stop is-on"
+          data-title="Early Bird"
+          data-notes="milk chocolate, caramel, smooth body"
+          data-desc="Our signature house blend, modeled after Willoughby&#x27;s. It&#x27;s balanced and smooth, pairing a rich cocoa and caramel sweetness with just a hint of bright fruit to keep things interesting. Easy-drinking, consistent, and great however you like to brew it."
+          data-img="/images/american-robin-transparent.png"
+          data-url="/previews/home-v8/roasts/early-bird/">
+          L2 · Light-Med
+        </button>
+        <button type="button" class="v8-stop"
+          data-title="Chimney Sweep"
+          data-notes="dark chocolate, stone fruit, brown sugar"
+          data-desc="This is our everyday espresso—smooth, rich, and balanced. It’s got a rich milk chocolate base that feels clean and polished, with just enough sweetness to keep it interesting. It’s smooth enough to drink as a straight shot, but it has the bright, balanced finish that makes a great, punchy cappuccino."
+          data-img="/images/audubon-chimney-swift-2-transparent.png"
+          data-url="/previews/home-v8/roasts/chimney-sweep/">
+          L3 · Medium
+        </button>
+        <button type="button" class="v8-stop"
+          data-title="Sumatra Mandheling Fair Trade Organic"
+          data-notes="earthy, smoky, hazelnut, cedar"
+          data-desc="A full-bodied, earthy coffee with rich notes of smoky cedar, tobacco, and roasted hazelnut, balanced by a deep, syrupy mouthfeel and a smooth, low-acidity finish."
+          data-img="/images/audubon-grey-catbird-transparent.png"
+          data-url="/previews/home-v8/roasts/sumatra-mandheling/">
+          L4 · Med-Dark
+        </button>
+        <button type="button" class="v8-stop"
+          data-title="Feather Soot"
+          data-notes="creamy, sweet milk chocolate"
+          data-desc="A rich, classic dark roast with a smooth milk chocolate finish and a heavy, satisfying body."
+          data-img="/images/audubon-canary-transparent.png"
+          data-url="/previews/home-v8/roasts/feather-soot/">
+          L5 · Dark
+        </button></div>
+            <p style="max-width:44ch; line-height:1.75; margin:0 0 2rem; opacity:0.88;" id="v8Desc">Our signature house blend, modeled after Willoughby&#x27;s. It&#x27;s balanced and smooth, pairing a rich cocoa and caramel sweetness with just a hint of bright fruit to keep things interesting. Easy-drinking, consistent, and great however you like to brew it.</p>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+              <a id="v8Link" href="/previews/home-v8/roasts/early-bird/" class="yw-btn" style="background:#f0c838; border-color:#f0c838; color:#302010;">Inspect Roast &rarr;</a>
+              <a href="/previews/home-v8/shop/" class="yw-btn yw-btn--ghost" style="border-color:currentColor; color:inherit;">Full Shop</a>
+            </div>
+          </div>
+          <div class="v8-stage">
+            <img id="v8Img" src="/images/american-robin-transparent.png" alt="Early Bird">
+          </div>
+        </div>
+      </section>
+
+      <div class="v8-band-wrap">
+        <section class="v8-band">
+          <img src="/images/audubon-delivery-box-transparent.png" alt="Yellow Wing Subscriptions">
+          <div>
+            <p class="yw-kicker">Every Four Weeks</p>
+            <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:600; margin:0 0 0.75rem;">Subscriptions</h2>
+            <p style="color:var(--muted); margin:0 0 1.75rem; max-width:42ch; line-height:1.75;">Curated clubs or your favorite roast on autopilot. Free local delivery, pause anytime.</p>
+            <a href="/previews/home-v8/subscriptions/" class="yw-btn" style="background:#302010; border-color:#302010;">Explore Subscriptions</a>
+          </div>
+        </section>
+      </div>
+
+      <section class="v8-band">
+        <div>
+          <p class="yw-kicker">Roasted to Order</p>
+          <h2 style="font-size:clamp(1.8rem,3.5vw,2.6rem); font-weight:600; margin:0 0 0.75rem;">Wake up with a chirp</h2>
+          <p style="color:var(--muted); margin:0 0 1.75rem; max-width:42ch; line-height:1.75;">Small-batch coffee roasted to order &mdash; never sitting on a shelf.</p>
+          <a href="/previews/home-v8/shop/" class="yw-btn yw-btn--ghost">Open Coffee Menu</a>
+        </div>
+        <img src="/images/audubon-peck-your-own-transparent.png" alt="Yellow Wing Coffee Menu">
+      </section>
+    
+            <section class="yw-ed-band">
+              <div class="yw-ed-approach">
+                <p class="yw-kicker">Our Approach</p>
+                <p>Yellow Wing Roasters roasts every bag to order in small batches for clarity, sweetness, and balance &mdash; delivered locally for free.</p>
+                <a href="/about/" style="color:var(--accent); font-weight:600; text-decoration:none; font-size:0.88rem;">About Us &rarr;</a>
+              </div>
+            </section>
+            <section class="yw-ed-band">
+              <div class="yw-ed-spot">
+                <div class="yw-ed-spot__media">
+                  <img src="/images/common-grackle-transparent.png" alt="Ethiopia Yirgacheffe" loading="lazy">
+                </div>
+                <div>
+                  <p class="yw-kicker">Spotlight</p>
+                  <h2>Ethiopia Yirgacheffe</h2>
+                  <p>A light, crisp, and easy-drinking cup with a floral jasmine aroma, bright lemon notes, and a smooth finish with a hint of cocoa and warm spice.</p>
+                  <a href="/previews/home-v8/roasts/ethiopia-yirgacheffe/" class="yw-btn">Shop Ethiopia Yirgacheffe</a>
+                </div>
+              </div>
+            </section>
+    </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Home v8 Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/home-v8/">Homepage</a>
+          <a href="/previews/home-v8/shop/">Shop Coffees</a>
+          <a href="/previews/home-v8/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/home-v8/roasts/early-bird/">Early Bird</a><a href="/previews/home-v8/roasts/feather-soot/">Feather Soot</a><a href="/previews/home-v8/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/home-v8/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/home-v8/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  <script>
+    (function(){
+      document.querySelectorAll('.v8-stop').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          document.querySelectorAll('.v8-stop').forEach(function(b){b.classList.remove('is-on');});
+          btn.classList.add('is-on');
+          document.getElementById('v8Title').textContent = btn.dataset.title;
+          document.getElementById('v8Notes').textContent = btn.dataset.notes;
+          document.getElementById('v8Desc').textContent = btn.dataset.desc;
+          document.getElementById('v8Img').src = btn.dataset.img;
+          document.getElementById('v8Img').alt = btn.dataset.title;
+          document.getElementById('v8Link').href = btn.dataset.url;
+        });
+      });
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wingshot Collective — The Reach Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #ffffff;
+      --surface: #e1dfd5;
+      --surface2: #d4d1c4;
+      --ink: #1b1a18;
+      --muted: #6c655a;
+      --rule: rgba(27, 26, 24, 0.14);
+      --accent: #975428;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-italic: 'Newsreader', Georgia, serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+        .rd-crumb {
+          padding: 1.5rem 0 0;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 1rem;
+          flex-wrap: wrap;
+          font-size: 0.74rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--muted);
+        }
+        .rd-crumb a { text-decoration: none; }
+        .rd-crumb a:hover { color: var(--ink); }
+        .rd-switcher { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .rd-other { padding: 0.25rem 0.6rem; border: 1px solid var(--rule); }
+        .rd-other.is-current { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+        .rd-hero {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 3rem;
+          padding: 2.5rem 0 4rem;
+          align-items: start;
+          border-bottom: 1px solid var(--rule);
+        }
+        @media (min-width: 860px) {
+          .rd-hero { grid-template-columns: 1.05fr 0.95fr; gap: 4.5rem; }
+        }
+        .rd-stage {
+          background: var(--surface);
+          padding: clamp(2.5rem, 6vw, 4.5rem);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          min-height: 440px;
+          position: relative;
+        }
+        .rd-stage img { max-height: 360px; width: auto; object-fit: contain; }
+        .rd-stage__caption { margin-top: 1.5rem; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+        .rd-title {
+          font-family: var(--font-display);
+          font-size: clamp(2.1rem, 4vw, 3.2rem);
+          font-weight: 500;
+          margin: 0 0 0.5rem;
+          line-height: 1.08;
+        }
+        .rd-notes { font-family: var(--font-italic); font-size: 1.1rem; color: var(--muted); margin: 0 0 1.25rem; }
+        .rd-price-row {
+          display: flex;
+          align-items: baseline;
+          gap: 0.75rem;
+          font-family: var(--font-mono);
+          font-size: 1.45rem;
+          font-weight: 600;
+          margin-bottom: 1.5rem;
+          padding-bottom: 1.25rem;
+          border-bottom: 1px solid var(--rule);
+        }
+        .rd-price-row s { color: var(--muted); font-size: 1rem; font-weight: 400; }
+        .rd-desc { color: var(--ink); line-height: 1.7; margin: 0 0 1.75rem; }
+        .rd-group { margin-bottom: 1.35rem; }
+        .rd-label {
+          display: block;
+          font-family: var(--font-mono);
+          font-size: 0.68rem;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: var(--muted);
+          margin-bottom: 0.55rem;
+        }
+        .rd-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .rd-opt {
+          padding: 0.55rem 0.9rem;
+          border: 1px solid var(--rule);
+          background: transparent;
+          color: var(--ink);
+          font-family: var(--font-body);
+          font-size: 0.82rem;
+          cursor: pointer;
+        }
+        .rd-opt.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+        .rd-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+        .rd-specs {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 2rem;
+          padding: 3rem 0;
+        }
+        .rd-spec-box { border-top: 1px solid var(--rule); padding-top: 1rem; }
+        .rd-spec-box ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.92rem; }
+        .rd-dots { display: inline-flex; gap: 5px; align-items: center; }
+        .rd-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--ink); opacity: 0.25; }
+        .rd-dot.is-on { background: var(--ink); opacity: 1; }
+        
+            @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap');
+            .rd-stage { background: #e1dfd5; }
+            .rd-opt.is-active { background: #975428; border-color: #975428; color: #ffffff; }
+            #rdAddBtn { background: #975428; border-color: #975428; }
+            
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/thereach/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/thereach/">Home</a>
+          <a href="/previews/thereach/shop/">Shop</a>
+          <a href="/previews/thereach/subscriptions/" class="is-active">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+        <main class="yw-wrap">
+          
+          <div class="rd-crumb">
+            <div><a href="/previews/thereach/subscriptions/">&larr; All Subscriptions</a> &middot; Curated Club</div>
+            <div class="rd-switcher" aria-label="Switch sample roast"><a href="/previews/thereach/subscriptions/the-migrator/" class="rd-other">The Migrator</a><a href="/previews/thereach/subscriptions/wingshot-collective/" class="rd-other is-current">Wingshot Collective</a><a href="/previews/thereach/subscriptions/fledglings/" class="rd-other">Fledglings</a><a href="/previews/thereach/subscriptions/murmurations/" class="rd-other">Murmurations</a><a href="/previews/thereach/subscriptions/runts-rations/" class="rd-other">Runt&#x27;s Rations</a><a href="/previews/thereach/subscriptions/rubber-duck-club/" class="rd-other">Rubber Duck Club</a></div>
+          </div>
+
+          <section class="rd-hero">
+            <div class="rd-stage">
+              <img src="/images/audubon-crosshair-transparent.png" alt="Wingshot Collective">
+              <div class="rd-stage__caption">Mascot: Wingshot Collective</div>
+            </div>
+
+            <div>
+              <p class="yw-kicker">Curated Club &middot; Espresso Subscription</p>
+              <h1 class="rd-title">Wingshot Collective</h1>
+              <p class="rd-notes">12oz · Monthly</p>
+
+              <div class="rd-price-row">
+                <s id="rdOrigPrice" style="display:none;"></s><span id="rdPrice">$15</span>
+                <span style="font-size:.75rem; color: var(--muted); font-weight:400;" id="rdSizeLabel">12oz</span>
+              </div>
+
+              <p class="rd-desc">Our espresso-focused monthly subscription. Each month, we pick a fresh 12oz bag of the roaster&#x27;s choice espresso exploration — built for espresso lovers.</p>
+
+              <div class="rd-group">
+                <span class="rd-label">Bag Size</span>
+                <div class="rd-opts" id="rdSizes"><button type="button" class="rd-opt is-active" data-size="12oz" data-cups="~18 cups" data-price="15" data-orig="15">12oz</button></div>
+              </div>
+
+              <div class="rd-group">
+                <span class="rd-label">Grind</span>
+                <div class="rd-opts" id="rdGrinds"><button type="button" class="rd-opt is-active" data-grind="Whole Bean">Whole Bean</button><button type="button" class="rd-opt" data-grind="Pour Over">Pour Over</button><button type="button" class="rd-opt" data-grind="Drip">Drip</button><button type="button" class="rd-opt" data-grind="Espresso">Espresso</button><button type="button" class="rd-opt" data-grind="French Press">French Press</button></div>
+              </div>
+
+              <div class="rd-actions">
+                <button type="button" class="yw-btn" id="rdAddBtn">Start Subscription (Preview)</button>
+                <a href="/previews/thereach/subscriptions/" class="yw-btn yw-btn--ghost">Subscribe Monthly</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="rd-specs">
+            <div class="rd-spec-box">
+              <span class="rd-label">Cadence</span>
+              <span class="rd-dots" title="Every 4 Weeks" aria-label="Roast level 3 of 5"><span class="rd-dot is-on"></span><span class="rd-dot is-on"></span><span class="rd-dot is-on"></span><span class="rd-dot"></span><span class="rd-dot"></span></span>
+            </div>
+            <div class="rd-spec-box">
+              <span class="rd-label">Recommended Brewing</span>
+              <p style="margin:0; color: var(--muted);">Free local delivery · Pause or cancel anytime</p>
+            </div>
+            <div class="rd-spec-box">
+              <span class="rd-label">Origins &amp; Components</span>
+              <ul><li>Roasted to order every four weeks</li></ul>
+            </div>
+            <div class="rd-spec-box">
+              <span class="rd-label">Ornithology Field Note</span>
+              <p style="margin:0; color: var(--muted); font-size: .92rem;">Many birds of prey possess two foveae in each eye, giving them simultaneous telephoto and wide-angle vision to track fast-moving targets on the wing.</p>
+            </div>
+          </section>
+        </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; The Reach Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/thereach/">Homepage</a>
+          <a href="/previews/thereach/shop/">Shop Coffees</a>
+          <a href="/previews/thereach/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/thereach/roasts/early-bird/">Early Bird</a><a href="/previews/thereach/roasts/feather-soot/">Feather Soot</a><a href="/previews/thereach/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/thereach/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/thereach/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+    <script>
+      (function () {
+        var priceEl = document.getElementById('rdPrice');
+        var origEl = document.getElementById('rdOrigPrice');
+        var sizeLabelEl = document.getElementById('rdSizeLabel');
+        var addBtn = document.getElementById('rdAddBtn');
+        function syncSaleState(btn) {
+          var isSale = btn.dataset.price !== btn.dataset.orig;
+          priceEl.classList.toggle('is-sale', isSale);
+          if (origEl) {
+            if (isSale) {
+              origEl.textContent = '$' + btn.dataset.orig;
+              origEl.style.display = 'inline';
+            } else {
+              origEl.style.display = 'none';
+            }
+          }
+        }
+        var initBtn = document.querySelector('#rdSizes .rd-opt.is-active');
+        if (initBtn) { syncSaleState(initBtn); }
+        document.querySelectorAll('#rdSizes .rd-opt').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#rdSizes .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            priceEl.textContent = '$' + btn.dataset.price;
+            sizeLabelEl.textContent = btn.dataset.size;
+            syncSaleState(btn);
+          });
+        });
+        document.querySelectorAll('#rdGrinds .rd-opt').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#rdGrinds .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+          });
+        });
+        addBtn.addEventListener('click', function () {
+          var szBtn = document.querySelector('#rdSizes .rd-opt.is-active');
+          var grBtn = document.querySelector('#rdGrinds .rd-opt.is-active');
+          var itemTitle = "Wingshot Collective";
+          var itemMascot = "/images/audubon-crosshair-transparent.png";
+          var unitPrice = szBtn ? Number(szBtn.dataset.price) : Number((priceEl.textContent || '0').replace(/[^0-9.]/g, ''));
+          var meta = [szBtn ? szBtn.dataset.size : '', grBtn ? grBtn.textContent.trim() : ''].filter(Boolean).join(' · ');
+          try {
+            var key = 'ywr_ma_preview_cart';
+            var items = JSON.parse(localStorage.getItem(key)) || [];
+            var existing = items.find(function (x) { return x.title === itemTitle && x.meta === meta; });
+            if (existing) { existing.qty = (existing.qty || 1) + 1; }
+            else { items.push({ title: itemTitle, meta: meta, price: unitPrice, mascot: itemMascot, qty: 1 }); }
+            localStorage.setItem(key, JSON.stringify(items));
+            window.dispatchEvent(new Event('ywr-ma-cart-updated'));
+          } catch (e) {}
+          var prev = addBtn.textContent;
+          addBtn.textContent = 'Added to Preview Cart ✓';
+          setTimeout(function () { addBtn.textContent = prev; }, 1400);
+        });
+      })();
+    </script>
+</body>
+</html>

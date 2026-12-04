@@ -216,3 +216,8 @@ exclude:
   - "feather-colors.markdown"
   - "subscriptions-menu.markdown"
   - "quiz.markdown"
+  - "previews"
+  - "home-*.html"
+  - "footer-options.html"
+  - "shop-left-header.html"
+  - "reusability_and_agents_audit.md"

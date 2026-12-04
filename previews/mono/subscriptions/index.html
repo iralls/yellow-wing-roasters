@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscriptions — Mono Ledger Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #ffffff;
+      --surface: #f5f5f3;
+      --surface2: #eaeae6;
+      --ink: #111111;
+      --muted: #6b6b6b;
+      --rule: #111111;
+      --accent: #111111;
+      --font-body: 'Figtree', -apple-system, sans-serif;
+      --font-display: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      --font-italic: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+        .yw-header { border-bottom: 2px solid var(--rule) !important; }
+        .yw-btn { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; }
+        
+    
+    
+        .mn-head { padding: 2.5rem 0 1.5rem; border-bottom: 2px solid var(--rule); display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; }
+        .mn-head h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); margin: 0; text-transform: uppercase; }
+        .mn-bar { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
+        .mn-pills { display:flex; gap:0.4rem; flex-wrap:wrap; }
+        .mn-pill { border:1px solid var(--rule); background:transparent; padding:0.4rem 0.75rem; font-family:var(--font-mono); font-size:0.72rem; text-transform:uppercase; cursor:pointer; }
+        .mn-pill.is-on { background:var(--ink); color:var(--bg); }
+        .mn-row { display:grid; grid-template-columns: 56px 1.2fr 1.4fr auto; gap:1rem; align-items:center; padding:1rem 0; border-bottom:1px solid var(--rule); text-decoration:none; }
+        .mn-row:hover { background:var(--surface); }
+        .mn-thumb { width:48px; height:48px; object-fit:contain; }
+        .mn-title { font-weight:700; }
+        .mn-cat { font-family:var(--font-mono); font-size:0.68rem; text-transform:uppercase; color:var(--muted); }
+        .mn-notes { font-size:0.88rem; color:var(--muted); }
+        .mn-price { font-family:var(--font-mono); font-weight:700; }
+        @media (max-width:680px) { .mn-row { grid-template-columns: 44px 1fr auto; } .mn-notes { display:none; } }
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/mono/" class="yw-logo">YWR // GUILFORD.CT</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/mono/">Home</a>
+          <a href="/previews/mono/shop/">Shop</a>
+          <a href="/previews/mono/subscriptions/" class="is-active">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+        <main class="yw-wrap">
+          <header class="mn-head">
+            <div><p class="yw-kicker">Every Four Weeks · Pause or Cancel Anytime</p><h1>Subscriptions</h1></div>
+            <span style="font-family:var(--font-mono); font-size:0.78rem;">6 ACTIVE ITEMS</span>
+          </header>
+          <div class="mn-bar">
+            <div class="mn-pills" id="mnCats">
+              <button type="button" class="mn-pill is-on" data-cat="all">All</button>
+              <button type="button" class="mn-pill" data-cat="curated club">Curated Club</button><button type="button" class="mn-pill" data-cat="roastery lab">Roastery Lab</button>
+            </div>
+            
+          </div>
+          <section>
+            <a href="/previews/mono/subscriptions/the-migrator/" class="mn-row" data-cat="curated club">
+              <img src="/images/audubon-arctic-tern-transparent.png" alt="The Migrator" class="mn-thumb">
+              <div><div class="mn-title">The Migrator</div><div class="mn-cat">Curated Club &middot; 12oz · Monthly</div></div>
+              <div class="mn-notes">Rotating Single Origin</div>
+              <div class="mn-price">$15/mo</div>
+            </a>
+            <a href="/previews/mono/subscriptions/wingshot-collective/" class="mn-row" data-cat="curated club">
+              <img src="/images/audubon-crosshair-transparent.png" alt="Wingshot Collective" class="mn-thumb">
+              <div><div class="mn-title">Wingshot Collective</div><div class="mn-cat">Curated Club &middot; 12oz · Monthly</div></div>
+              <div class="mn-notes">Espresso Subscription</div>
+              <div class="mn-price">$15/mo</div>
+            </a>
+            <a href="/previews/mono/subscriptions/fledglings/" class="mn-row" data-cat="curated club">
+              <img src="/images/audubon-chicks-transparent.png" alt="Fledglings" class="mn-thumb">
+              <div><div class="mn-title">Fledglings</div><div class="mn-cat">Curated Club &middot; 12oz · Monthly</div></div>
+              <div class="mn-notes">Coffee 101</div>
+              <div class="mn-price">$15/mo</div>
+            </a>
+            <a href="/previews/mono/subscriptions/murmurations/" class="mn-row" data-cat="roastery lab">
+              <img src="/images/flock-transparent.png" alt="Murmurations" class="mn-thumb">
+              <div><div class="mn-title">Murmurations</div><div class="mn-cat">Roastery Lab &middot; 12oz · Monthly</div></div>
+              <div class="mn-notes">Leftover Beans</div>
+              <div class="mn-price">$8/mo</div>
+            </a>
+            <a href="/previews/mono/subscriptions/runts-rations/" class="mn-row" data-cat="roastery lab">
+              <img src="/images/audubon-runt-transparent.png" alt="Runt&#x27;s Rations" class="mn-thumb">
+              <div><div class="mn-title">Runt&#x27;s Rations</div><div class="mn-cat">Roastery Lab &middot; 12oz · Monthly</div></div>
+              <div class="mn-notes">Test Beans</div>
+              <div class="mn-price">$5/mo</div>
+            </a>
+            <a href="/previews/mono/subscriptions/rubber-duck-club/" class="mn-row" data-cat="roastery lab">
+              <img src="/images/audubon-rubber-duck-transparent.png" alt="Rubber Duck Club" class="mn-thumb">
+              <div><div class="mn-title">Rubber Duck Club</div><div class="mn-cat">Roastery Lab &middot; 12oz · Monthly</div></div>
+              <div class="mn-notes">The Debugging Roast</div>
+              <div class="mn-price">$10/mo</div>
+            </a></section>
+        </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Mono Ledger Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/mono/">Homepage</a>
+          <a href="/previews/mono/shop/">Shop Coffees</a>
+          <a href="/previews/mono/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/mono/roasts/early-bird/">Early Bird</a><a href="/previews/mono/roasts/feather-soot/">Feather Soot</a><a href="/previews/mono/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/mono/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/mono/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  <script>
+        (function(){
+          document.querySelectorAll('#mnCats .mn-pill').forEach(function(b){
+            b.addEventListener('click', function(){
+              document.querySelectorAll('#mnCats .mn-pill').forEach(function(x){x.classList.remove('is-on');});
+              b.classList.add('is-on');
+              var c = b.dataset.cat;
+              document.querySelectorAll('.mn-row').forEach(function(r){ r.style.display = (c==='all'||r.dataset.cat===c)?'':'none'; });
+            });
+          });
+          document.querySelectorAll('#mnSizes .mn-pill').forEach(function(b){
+            b.addEventListener('click', function(){
+              document.querySelectorAll('#mnSizes .mn-pill').forEach(function(x){x.classList.remove('is-on');});
+              b.classList.add('is-on');
+              var k = b.dataset.sz;
+              document.querySelectorAll('.mn-row').forEach(function(r){ if(r.dataset[k]) r.querySelector('.mn-price').textContent = '$' + r.dataset[k]; });
+            });
+          });
+        })();
+        </script>
+</body>
+</html>

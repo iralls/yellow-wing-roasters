@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Migrator — Console Tree Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #fcfbfa;
+      --surface: #f6f3ef;
+      --surface2: #e8e4db;
+      --ink: #181816;
+      --muted: #63635d;
+      --rule: rgba(24, 24, 22, 0.14);
+      --accent: #2c5d8f;
+      --font-body: 'Ubuntu Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      --font-display: 'Ubuntu Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      --font-italic: 'Ubuntu Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+        .rd-crumb {
+          padding: 1.5rem 0 0;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 1rem;
+          flex-wrap: wrap;
+          font-size: 0.74rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: var(--muted);
+        }
+        .rd-crumb a { text-decoration: none; }
+        .rd-crumb a:hover { color: var(--ink); }
+        .rd-switcher { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+        .rd-other { padding: 0.25rem 0.6rem; border: 1px solid var(--rule); }
+        .rd-other.is-current { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+        .rd-hero {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 3rem;
+          padding: 2.5rem 0 4rem;
+          align-items: start;
+          border-bottom: 1px solid var(--rule);
+        }
+        @media (min-width: 860px) {
+          .rd-hero { grid-template-columns: 1.05fr 0.95fr; gap: 4.5rem; }
+        }
+        .rd-stage {
+          background: var(--surface);
+          padding: clamp(2.5rem, 6vw, 4.5rem);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          min-height: 440px;
+          position: relative;
+        }
+        .rd-stage img { max-height: 360px; width: auto; object-fit: contain; }
+        .rd-stage__caption { margin-top: 1.5rem; font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+        .rd-title {
+          font-family: var(--font-display);
+          font-size: clamp(2.1rem, 4vw, 3.2rem);
+          font-weight: 500;
+          margin: 0 0 0.5rem;
+          line-height: 1.08;
+        }
+        .rd-notes { font-family: var(--font-italic); font-size: 1.1rem; color: var(--muted); margin: 0 0 1.25rem; }
+        .rd-price-row {
+          display: flex;
+          align-items: baseline;
+          gap: 0.75rem;
+          font-family: var(--font-mono);
+          font-size: 1.45rem;
+          font-weight: 600;
+          margin-bottom: 1.5rem;
+          padding-bottom: 1.25rem;
+          border-bottom: 1px solid var(--rule);
+        }
+        .rd-price-row s { color: var(--muted); font-size: 1rem; font-weight: 400; }
+        .rd-desc { color: var(--ink); line-height: 1.7; margin: 0 0 1.75rem; }
+        .rd-group { margin-bottom: 1.35rem; }
+        .rd-label {
+          display: block;
+          font-family: var(--font-mono);
+          font-size: 0.68rem;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: var(--muted);
+          margin-bottom: 0.55rem;
+        }
+        .rd-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .rd-opt {
+          padding: 0.55rem 0.9rem;
+          border: 1px solid var(--rule);
+          background: transparent;
+          color: var(--ink);
+          font-family: var(--font-body);
+          font-size: 0.82rem;
+          cursor: pointer;
+        }
+        .rd-opt.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+        .rd-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.75rem; }
+        .rd-specs {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+          gap: 2rem;
+          padding: 3rem 0;
+        }
+        .rd-spec-box { border-top: 1px solid var(--rule); padding-top: 1rem; }
+        .rd-spec-box ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.92rem; }
+        .rd-dots { display: inline-flex; gap: 5px; align-items: center; }
+        .rd-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--ink); opacity: 0.25; }
+        .rd-dot.is-on { background: var(--ink); opacity: 1; }
+        @import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+            .rd-stage { background: var(--surface); border: none; border-radius: 2px; }
+            .rd-opt { border-radius: 2px; }
+            .rd-opt.is-active { background: #181816; border-color: #181816; color: #ffffff; }
+            #rdAddBtn { background: #2c5d8f; border-color: #2c5d8f; border-radius: 2px; }
+            .rd-price-row #rdPrice.is-sale { color: #b83227; }
+            
+                .yw-wrap { max-width: 1180px; margin: 0 auto; padding: clamp(1.25rem, 3vw, 2rem) clamp(20px, 4vw, 48px) 5rem; }
+                .rd-hero { border-bottom: none; padding: 0.75rem 0 2.25rem; gap: 2.5rem; }
+                @media (min-width: 860px) { .rd-hero { grid-template-columns: 0.9fr 1.1fr; gap: 3.5rem; } }
+                .rd-stage { min-height: 440px; padding: clamp(2.5rem, 6vw, 4.5rem); }
+                .rd-stage img { max-height: 360px; }
+                .rd-stage__caption { font-size: 0.72rem; letter-spacing: 0.06em; margin-top: 1rem; }
+                .rd-title { font-size: clamp(1.75rem, 3.2vw, 2.35rem); font-weight: 600; margin: 0 0 0.45rem; }
+                .rd-notes { font-size: 0.95rem; font-style: normal; margin: 0 0 1rem; }
+                .rd-price-row { border-bottom: none; padding-bottom: 0; margin-bottom: 1.1rem; font-size: 1.25rem; }
+                .rd-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin: 0 0 1.4rem; }
+                .rd-opt { background: var(--surface); border: none; padding: 0.5rem 0.85rem; }
+                .rd-opt:hover { background: var(--surface2); }
+                .rd-opt.is-active:hover { background: #181816; }
+                #rdAddBtn { border: none; padding: 0.7rem 1.25rem; font-size: 0.84rem; }
+                .rd-actions .yw-btn--ghost { background: var(--surface); border: none; border-radius: 2px; padding: 0.7rem 1.1rem; font-size: 0.84rem; }
+                .rd-specs { padding: 0; gap: 1rem; }
+                .rd-spec-box { border-top: none; background: var(--surface); padding: 1.1rem 1.25rem; border-radius: 2px; }
+                
+  </style>
+</head>
+<body>
+  
+  
+    <header style="max-width:1180px; margin:0 auto; padding:1.35rem clamp(20px,4vw,48px) 0;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem 1.5rem; flex-wrap:wrap;">
+        <a href="/previews/terminal-tree/" data-tt-dir="" style="display:inline-flex; align-items:center; gap:0.65rem; text-decoration:none; color:var(--ink); font-size:0.9rem; font-weight:600; letter-spacing:0.02em;">
+          <img src="/images/audubon-feather-transparent.png" alt="Yellow Wing Roasters" style="height:26px; width:auto;">
+          <span><span style="color:#2c5d8f;">~</span> Yellow Wing Roasters</span>
+        </a>
+        <div id="ttHeaderSearchWrap" style="position:relative; flex:1 1 240px; max-width:360px;">
+          <form id="ttHeaderSearchForm" action="/previews/terminal-tree/" method="get" style="display:flex; align-items:center; gap:0.55rem; background:var(--surface); padding:0.42rem 0.75rem; border-radius:2px;">
+            <span style="font-size:0.78rem; color:#2c5d8f; font-weight:600; white-space:nowrap;">$ find</span>
+            <input type="text" id="ttSearch" name="q" placeholder='"filter..." (/)' autocomplete="off" aria-label="Search site directory" style="flex:1 1 auto; min-width:80px; background:transparent; border:none; outline:none; font-family:inherit; font-size:0.82rem; color:var(--ink);">
+            <span id="ttCount" style="font-size:0.72rem; color:var(--muted); white-space:nowrap;"></span>
+          </form>
+          
+    <style>
+      .tt-drop {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        width: min(540px, 92vw);
+        max-height: 70vh;
+        overflow-y: auto;
+        background: var(--bg);
+        border: 1px solid var(--rule);
+        border-radius: 2px;
+        padding: 0.85rem 1rem;
+        z-index: 80;
+        box-shadow: 0 12px 32px rgba(24, 24, 22, 0.1);
+      }
+      .tt-drop[hidden] { display: none; }
+      .tt-drop-dir { display: inline-block; font-size: 0.8rem; font-weight: 600; color: #2c5d8f; text-decoration: none; padding: 0.2rem 0.35rem; margin-left: -0.35rem; border-radius: 2px; }
+      .tt-drop-dir:hover { background: var(--surface); }
+      .tt-drop-children { padding-left: 1rem; }
+      .tt-drop-leaf { display: grid; grid-template-columns: auto auto 1fr; gap: 0.55rem; align-items: baseline; padding: 0.24rem 0.4rem; margin-left: -0.4rem; border-radius: 2px; text-decoration: none; color: var(--ink); font-size: 0.79rem; }
+      .tt-drop-leaf:hover { background: var(--surface); }
+      .tt-drop-branch { color: var(--muted); }
+      .tt-drop-name { font-weight: 500; white-space: nowrap; }
+      .tt-drop-sub { color: var(--muted); font-size: 0.72rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .tt-drop-hidden { display: none !important; }
+      .tt-drop-empty { font-size: 0.78rem; color: var(--muted); padding: 0.5rem 0; display: none; }
+    </style>
+    <div id="ttHeaderDrop" class="tt-drop" hidden>
+      <div style="font-size:0.78rem; font-weight:600; color:var(--ink); margin-bottom:0.35rem;">yellow-wing-roasters/</div>
+      <div class="tt-drop-children"><div class="tt-drop-folder" data-drop-folder><a href="/previews/terminal-tree/?dir=roasts" class="tt-drop-dir">roasts/</a><div class="tt-drop-children"><div class="tt-drop-folder" data-drop-folder><a href="/previews/terminal-tree/?dir=blends" class="tt-drop-dir">blends/</a><div class="tt-drop-children"><a href="/previews/terminal-tree/roasts/chimney-sweep/" class="tt-drop-leaf" data-drop-leaf data-search="roasts/blends/chimney-sweep.md dark chocolate, stone fruit, brown sugar chimney sweep medium"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">chimney-sweep.md</span><span class="tt-drop-sub">dark chocolate, stone fruit, brown sugar</span></a><a href="/previews/terminal-tree/roasts/early-bird/" class="tt-drop-leaf" data-drop-leaf data-search="roasts/blends/early-bird.md milk chocolate, caramel, smooth body early bird medium-light"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">early-bird.md</span><span class="tt-drop-sub">milk chocolate, caramel, smooth body</span></a><a href="/previews/terminal-tree/roasts/feather-soot/" class="tt-drop-leaf" data-drop-leaf data-search="roasts/blends/feather-soot.md creamy, sweet milk chocolate feather soot dark"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">feather-soot.md</span><span class="tt-drop-sub">creamy, sweet milk chocolate</span></a><a href="/previews/terminal-tree/roasts/lil-sipper/" class="tt-drop-leaf" data-drop-leaf data-search="roasts/blends/lil-sipper.md peach, brown sugar lil&#x27; sipper light"><span class="tt-drop-branch">└──</span><span class="tt-drop-name">lil-sipper.md</span><span class="tt-drop-sub">peach, brown sugar</span></a></div></div><div class="tt-drop-folder" data-drop-folder><a href="/previews/terminal-tree/?dir=single-origins" class="tt-drop-dir">single-origins/</a><div class="tt-drop-children"><a href="/previews/terminal-tree/roasts/brazil-faz-santa-ines/" class="tt-drop-leaf" data-drop-leaf data-search="roasts/single-origins/brazil-faz-santa-ines.md dark berry, cocoa, sweet finish brazil faz santa ines medium"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">brazil-faz-santa-ines.md</span><span class="tt-drop-sub">dark berry, cocoa, sweet finish</span></a><a href="/previews/terminal-tree/roasts/colombia-supremo/" class="tt-drop-leaf" data-drop-leaf data-search="roasts/single-origins/colombia-supremo.md cocoa, peach, apricot, sweet finish colombia supremo medium-light"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">colombia-supremo.md</span><span class="tt-drop-sub">cocoa, peach, apricot, sweet finish</span></a><a href="/previews/terminal-tree/roasts/ethiopia-yirgacheffe/" class="tt-drop-leaf" data-drop-leaf data-search="roasts/single-origins/ethiopia-yirgacheffe.md jasmine, lemon, light cocoa, warm spice ethiopia yirgacheffe light"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">ethiopia-yirgacheffe.md</span><span class="tt-drop-sub">jasmine, lemon, light cocoa, warm spice</span></a><a href="/previews/terminal-tree/roasts/guatemala-antigua/" class="tt-drop-leaf" data-drop-leaf data-search="roasts/single-origins/guatemala-antigua.md dark chocolate, toasted nut, caramel guatemala antigua medium"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">guatemala-antigua.md</span><span class="tt-drop-sub">dark chocolate, toasted nut, caramel</span></a><a href="/previews/terminal-tree/roasts/peru-fair-trade-organic/" class="tt-drop-leaf" data-drop-leaf data-search="roasts/single-origins/peru-fair-trade-organic.md dark chocolate, red apple, berry peru fair trade organic medium"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">peru-fair-trade-organic.md</span><span class="tt-drop-sub">dark chocolate, red apple, berry</span></a><a href="/previews/terminal-tree/roasts/sumatra-mandheling/" class="tt-drop-leaf" data-drop-leaf data-search="roasts/single-origins/sumatra-mandheling.md earthy, smoky, hazelnut, cedar sumatra mandheling fair trade organic dark"><span class="tt-drop-branch">└──</span><span class="tt-drop-name">sumatra-mandheling.md</span><span class="tt-drop-sub">earthy, smoky, hazelnut, cedar</span></a></div></div></div></div><div class="tt-drop-folder" data-drop-folder><a href="/previews/terminal-tree/?dir=subscriptions" class="tt-drop-dir">subscriptions/</a><div class="tt-drop-children"><a href="/previews/terminal-tree/subscriptions/the-migrator/" class="tt-drop-leaf" data-drop-leaf data-search="subscriptions/the-migrator.md rotating single origin the migrator curated club"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">the-migrator.md</span><span class="tt-drop-sub">Rotating Single Origin</span></a><a href="/previews/terminal-tree/subscriptions/wingshot-collective/" class="tt-drop-leaf" data-drop-leaf data-search="subscriptions/wingshot-collective.md espresso subscription wingshot collective curated club"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">wingshot-collective.md</span><span class="tt-drop-sub">Espresso Subscription</span></a><a href="/previews/terminal-tree/subscriptions/fledglings/" class="tt-drop-leaf" data-drop-leaf data-search="subscriptions/fledglings.md coffee 101 fledglings curated club"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">fledglings.md</span><span class="tt-drop-sub">Coffee 101</span></a><a href="/previews/terminal-tree/subscriptions/murmurations/" class="tt-drop-leaf" data-drop-leaf data-search="subscriptions/murmurations.md leftover beans murmurations roastery lab"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">murmurations.md</span><span class="tt-drop-sub">Leftover Beans</span></a><a href="/previews/terminal-tree/subscriptions/runts-rations/" class="tt-drop-leaf" data-drop-leaf data-search="subscriptions/runts-rations.md test beans runt&#x27;s rations roastery lab"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">runts-rations.md</span><span class="tt-drop-sub">Test Beans</span></a><a href="/previews/terminal-tree/subscriptions/rubber-duck-club/" class="tt-drop-leaf" data-drop-leaf data-search="subscriptions/rubber-duck-club.md the debugging roast rubber duck club roastery lab"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">rubber-duck-club.md</span><span class="tt-drop-sub">The Debugging Roast</span></a><a href="/previews/terminal-tree/subscriptions/manage/" class="tt-drop-leaf" data-drop-leaf data-search="subscriptions/manage.md subscription portal manage"><span class="tt-drop-branch">└──</span><span class="tt-drop-name">manage.md</span><span class="tt-drop-sub">Subscription Portal</span></a></div></div><div class="tt-drop-folder" data-drop-folder><a href="/previews/terminal-tree/?dir=custom" class="tt-drop-dir">custom/</a><div class="tt-drop-children"><a href="/previews/terminal-tree/custom/build-your-own-blend/" class="tt-drop-leaf" data-drop-leaf data-search="custom/build-your-own-blend.md custom batch byob — build your own blend"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">build-your-own-blend.md</span><span class="tt-drop-sub">Custom Batch</span></a><a href="/previews/terminal-tree/custom/bring-your-own-beans/" class="tt-drop-leaf" data-drop-leaf data-search="custom/bring-your-own-beans.md custom sourced byob — bring your own beans"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">bring-your-own-beans.md</span><span class="tt-drop-sub">Custom Sourced</span></a><a href="/previews/terminal-tree/custom/bank-your-own-burner/" class="tt-drop-leaf" data-drop-leaf data-search="custom/bank-your-own-burner.md profile spec byob — bank your own burner"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">bank-your-own-burner.md</span><span class="tt-drop-sub">Profile Spec</span></a><a href="/previews/terminal-tree/custom/book-your-own-bootcamp/" class="tt-drop-leaf" data-drop-leaf data-search="custom/book-your-own-bootcamp.md hands-on session byob — book your own bootcamp"><span class="tt-drop-branch">└──</span><span class="tt-drop-name">book-your-own-bootcamp.md</span><span class="tt-drop-sub">Hands-On Session</span></a></div></div><div class="tt-drop-folder" data-drop-folder><a href="/previews/terminal-tree/?dir=flights" class="tt-drop-dir">flights/</a><div class="tt-drop-children"><a href="/previews/terminal-tree/flights/the-aviary/" class="tt-drop-leaf" data-drop-leaf data-search="flights/the-aviary.md four blends, one box the aviary"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">the-aviary.md</span><span class="tt-drop-sub">Four blends, one box</span></a><a href="/previews/terminal-tree/flights/peck-your-own/" class="tt-drop-leaf" data-drop-leaf data-search="flights/peck-your-own.md sample flight peck your own"><span class="tt-drop-branch">└──</span><span class="tt-drop-name">peck-your-own.md</span><span class="tt-drop-sub">Sample Flight</span></a></div></div><div class="tt-drop-folder" data-drop-folder><a href="/previews/terminal-tree/?dir=order" class="tt-drop-dir">order/</a><div class="tt-drop-children"><a href="/previews/terminal-tree/order/" class="tt-drop-leaf" data-drop-leaf data-search="order/checkout.md checkout order &amp; cart"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">checkout.md</span><span class="tt-drop-sub">Checkout</span></a><a href="/previews/terminal-tree/order/manage/" class="tt-drop-leaf" data-drop-leaf data-search="order/manage.md order lookup manage orders"><span class="tt-drop-branch">└──</span><span class="tt-drop-name">manage.md</span><span class="tt-drop-sub">Order Lookup</span></a></div></div><a href="/previews/terminal-tree/about/" class="tt-drop-leaf" data-drop-leaf data-search="about.md small-batch roastery about us"><span class="tt-drop-branch">├──</span><span class="tt-drop-name">about.md</span><span class="tt-drop-sub">Small-batch roastery</span></a><a href="/previews/terminal-tree/partners/" class="tt-drop-leaf" data-drop-leaf data-search="partners.md wholesale &amp; cafes partner roasts"><span class="tt-drop-branch">└──</span><span class="tt-drop-name">partners.md</span><span class="tt-drop-sub">Wholesale &amp; Cafes</span></a></div>
+      <div id="ttDropEmpty" class="tt-drop-empty">0 matches found.</div>
+    </div>
+    <script>
+    (function() {
+      const wrap = document.getElementById('ttHeaderSearchWrap');
+      const form = document.getElementById('ttHeaderSearchForm');
+      const input = document.getElementById('ttSearch');
+      const drop = document.getElementById('ttHeaderDrop');
+      const countEl = document.getElementById('ttCount');
+      const emptyEl = document.getElementById('ttDropEmpty');
+      if (!wrap || !input || !drop) return;
+      const leaves = Array.from(drop.querySelectorAll('[data-drop-leaf]'));
+      const folders = Array.from(drop.querySelectorAll('[data-drop-folder]'));
+
+      function filterDrop() {
+        const q = input.value.trim().toLowerCase();
+        let vis = 0;
+        leaves.forEach(el => {
+          const m = !q || el.dataset.search.includes(q);
+          el.classList.toggle('tt-drop-hidden', !m);
+          if (m) vis++;
+        });
+        folders.slice().reverse().forEach(f => {
+          const has = f.querySelector('[data-drop-leaf]:not(.tt-drop-hidden)') !== null;
+          f.classList.toggle('tt-drop-hidden', !has);
+        });
+        if (countEl) countEl.textContent = vis + '/' + leaves.length;
+        emptyEl.style.display = vis === 0 ? 'block' : 'none';
+      }
+
+      function openDrop() {
+        filterDrop();
+        drop.hidden = false;
+      }
+
+      input.addEventListener('focus', openDrop);
+      input.addEventListener('input', openDrop);
+      form.addEventListener('submit', (ev) => {
+        const first = leaves.find(el => !el.classList.contains('tt-drop-hidden'));
+        if (first) {
+          ev.preventDefault();
+          window.location.href = first.getAttribute('href');
+        }
+      });
+      document.addEventListener('click', (ev) => {
+        if (!wrap.contains(ev.target)) drop.hidden = true;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== input) {
+          e.preventDefault();
+          input.focus();
+          openDrop();
+        } else if (e.key === 'Escape') {
+          drop.hidden = true;
+          if (document.activeElement === input) input.blur();
+        }
+      });
+    })();
+    </script>
+        </div>
+      </div>
+    </header>
+  
+        <main class="yw-wrap">
+          <nav aria-label="Directory path" id="ttCrumbNav" style="display:flex; align-items:center; flex-wrap:wrap; font-size:0.9rem; margin:0 0 0.85rem;"><a href="/previews/terminal-tree/" style="color:#2c5d8f; text-decoration:none; font-weight:600;">home</a><span style="color:var(--muted); margin:0 0.25rem;">/</span><a href="/previews/terminal-tree/?dir=subscriptions" style="color:#2c5d8f; text-decoration:none; font-weight:600;">subscriptions</a><span style="color:var(--muted); margin:0 0.25rem;">/</span><span style="color:var(--ink); font-weight:600;">the-migrator</span></nav>
+
+          <section class="rd-hero">
+            <div class="rd-stage">
+              <img src="/images/audubon-arctic-tern-transparent.png" alt="The Migrator">
+              <div class="rd-stage__caption">Mascot: The Migrator</div>
+            </div>
+
+            <div>
+              <p class="yw-kicker">Curated Club &middot; Rotating Single Origin</p>
+              <h1 class="rd-title">The Migrator</h1>
+              <p class="rd-notes">12oz · Monthly</p>
+
+              <div class="rd-price-row">
+                <s id="rdOrigPrice" style="display:none;"></s><span id="rdPrice">$15</span>
+                <span style="font-size:.75rem; color: var(--muted); font-weight:400;" id="rdSizeLabel">12oz</span>
+              </div>
+
+              <p class="rd-desc">Each month, we pick a different single origin coffee and roast a fresh 12oz bag for you. A great way to explore new flavors — you never know what&#x27;s coming next.</p>
+
+              <div class="rd-group">
+                <span class="rd-label">Bag Size</span>
+                <div class="rd-opts" id="rdSizes"><button type="button" class="rd-opt is-active" data-size="12oz" data-cups="~18 cups" data-price="15" data-orig="15">12oz</button></div>
+              </div>
+
+              <div class="rd-group">
+                <span class="rd-label">Grind</span>
+                <div class="rd-opts" id="rdGrinds"><button type="button" class="rd-opt is-active" data-grind="Whole Bean">Whole Bean</button><button type="button" class="rd-opt" data-grind="Pour Over">Pour Over</button><button type="button" class="rd-opt" data-grind="Drip">Drip</button><button type="button" class="rd-opt" data-grind="Espresso">Espresso</button><button type="button" class="rd-opt" data-grind="French Press">French Press</button></div>
+              </div>
+
+              <div class="rd-actions">
+                <button type="button" class="yw-btn" id="rdAddBtn">Start Subscription (Preview)</button>
+                <a href="/previews/terminal-tree/subscriptions/" class="yw-btn yw-btn--ghost">Subscribe Monthly</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="rd-specs">
+            <div class="rd-spec-box">
+              <span class="rd-label">Cadence</span>
+              <span class="rd-dots" title="Every 4 Weeks" aria-label="Roast level 3 of 5"><span class="rd-dot is-on"></span><span class="rd-dot is-on"></span><span class="rd-dot is-on"></span><span class="rd-dot"></span><span class="rd-dot"></span></span>
+            </div>
+            <div class="rd-spec-box">
+              <span class="rd-label">Recommended Brewing</span>
+              <p style="margin:0; color: var(--muted);">Free local delivery · Pause or cancel anytime</p>
+            </div>
+            <div class="rd-spec-box">
+              <span class="rd-label">Origins &amp; Components</span>
+              <ul><li>Roasted to order every four weeks</li></ul>
+            </div>
+            <div class="rd-spec-box">
+              <span class="rd-label">Ornithology Field Note</span>
+              <p style="margin:0; color: var(--muted); font-size: .92rem;">The Arctic tern completes the longest migration of any animal on Earth, flying pole-to-pole each year — roughly 55,000 miles — and experiencing two summers a year.</p>
+            </div>
+          </section>
+        </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Console Tree Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/terminal-tree/">Homepage</a>
+          <a href="/previews/terminal-tree/shop/">Shop Coffees</a>
+          <a href="/previews/terminal-tree/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/terminal-tree/roasts/early-bird/">Early Bird</a><a href="/previews/terminal-tree/roasts/feather-soot/">Feather Soot</a><a href="/previews/terminal-tree/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/terminal-tree/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/terminal-tree/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+    <script>
+      (function () {
+        var priceEl = document.getElementById('rdPrice');
+        var origEl = document.getElementById('rdOrigPrice');
+        var sizeLabelEl = document.getElementById('rdSizeLabel');
+        var addBtn = document.getElementById('rdAddBtn');
+        function syncSaleState(btn) {
+          var isSale = btn.dataset.price !== btn.dataset.orig;
+          priceEl.classList.toggle('is-sale', isSale);
+          if (origEl) {
+            if (isSale) {
+              origEl.textContent = '$' + btn.dataset.orig;
+              origEl.style.display = 'inline';
+            } else {
+              origEl.style.display = 'none';
+            }
+          }
+        }
+        var initBtn = document.querySelector('#rdSizes .rd-opt.is-active');
+        if (initBtn) { syncSaleState(initBtn); }
+        document.querySelectorAll('#rdSizes .rd-opt').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#rdSizes .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            priceEl.textContent = '$' + btn.dataset.price;
+            sizeLabelEl.textContent = btn.dataset.size;
+            syncSaleState(btn);
+          });
+        });
+        document.querySelectorAll('#rdGrinds .rd-opt').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#rdGrinds .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+          });
+        });
+        addBtn.addEventListener('click', function () {
+          var szBtn = document.querySelector('#rdSizes .rd-opt.is-active');
+          var grBtn = document.querySelector('#rdGrinds .rd-opt.is-active');
+          var itemTitle = "The Migrator";
+          var itemMascot = "/images/audubon-arctic-tern-transparent.png";
+          var unitPrice = szBtn ? Number(szBtn.dataset.price) : Number((priceEl.textContent || '0').replace(/[^0-9.]/g, ''));
+          var meta = [szBtn ? szBtn.dataset.size : '', grBtn ? grBtn.textContent.trim() : ''].filter(Boolean).join(' · ');
+          try {
+            var key = 'ywr_ma_preview_cart';
+            var items = JSON.parse(localStorage.getItem(key)) || [];
+            var existing = items.find(function (x) { return x.title === itemTitle && x.meta === meta; });
+            if (existing) { existing.qty = (existing.qty || 1) + 1; }
+            else { items.push({ title: itemTitle, meta: meta, price: unitPrice, mascot: itemMascot, qty: 1 }); }
+            localStorage.setItem(key, JSON.stringify(items));
+            window.dispatchEvent(new Event('ywr-ma-cart-updated'));
+          } catch (e) {}
+          var prev = addBtn.textContent;
+          addBtn.textContent = 'Added to Preview Cart ✓';
+          setTimeout(function () { addBtn.textContent = prev; }, 1400);
+        });
+      })();
+    </script>
+</body>
+</html>

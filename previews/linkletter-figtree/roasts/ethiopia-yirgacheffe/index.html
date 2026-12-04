@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethiopia Yirgacheffe — Linkletter × Figtree Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f5f5;
+      --surface2: #eceae8;
+      --ink: #1a1a1a;
+      --muted: #534a39;
+      --rule: #e1e1e1;
+      --accent: #3b2c20;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-italic: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+        .lk-det-wrap { max-width: 1040px; margin: 0 auto; padding: 2rem 24px 5rem; }
+        .lk-det-crumb { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+        .lk-det-back { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border-radius: 999px; background: #f6f5f5; color: #3b2c20; text-decoration: none; font-size: 0.86rem; font-weight: 500; transition: background 0.15s ease; }
+        .lk-det-back:hover { background: #eceae8; }
+        .lk-det-pill { display: inline-block; padding: 0.35rem 0.85rem; border-radius: 999px; background: rgba(106, 117, 66, 0.12); color: #6a7542; font-size: 0.78rem; font-weight: 600; }
+        .lk-det-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: start; margin-bottom: 3rem; }
+        @media (min-width: 820px) { .lk-det-grid { grid-template-columns: 1fr 1.05fr; gap: 3.5rem; } }
+        .lk-det-stage {
+          background: #f3f1ee;
+          border: 1px solid rgba(59, 44, 32, 0.08);
+          border-radius: 22px;
+          aspect-ratio: 1 / 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 2.5rem;
+          box-shadow: 0 2px 14px rgba(59, 44, 32, 0.04);
+        }
+        .lk-det-stage img { max-width: 82%; max-height: 82%; object-fit: contain; }
+        .lk-det-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.08; letter-spacing: -0.02em; color: #3b2c20; margin: 0 0 0.5rem; }
+        .lk-det-notes { font-family: var(--font-italic); font-style: italic; font-size: 1.05rem; color: #534a39; margin: 0 0 1rem; }
+        .lk-det-price-row { display: flex; align-items: baseline; gap: 0.5rem; font-family: var(--font-body); font-size: 1.5rem; font-weight: 600; color: #241d17; margin-bottom: 1.25rem; }
+        .lk-det-price-row #rdPrice.is-sale { color: #b75131; }
+        .lk-det-desc { font-family: var(--font-body); color: #534a39; line-height: 1.65; margin: 0 0 1.75rem; }
+        .lk-det-box {
+          background: #faf9f7;
+          border: 1px solid rgba(59, 44, 32, 0.08);
+          border-radius: 18px;
+          padding: 1.5rem;
+          box-shadow: 0 2px 12px rgba(59, 44, 32, 0.04);
+        }
+        .rd-label { display: block; font-family: var(--font-body); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #6a7542; margin: 0.85rem 0 0.45rem; }
+        .rd-label:first-child { margin-top: 0; }
+        .rd-opts { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .rd-opt { padding: 0.5rem 0.95rem; border-radius: 12px; border: 1px solid rgba(59, 44, 32, 0.14); background: #ffffff; color: #3b2c20; font-family: var(--font-body); font-size: 0.86rem; font-weight: 500; cursor: pointer; transition: all 0.15s ease; }
+        .rd-opt:hover { border-color: #3b2c20; }
+        .rd-opt.is-active { background: #3b2c20; border-color: #3b2c20; color: #ffffff; }
+        .lk-det-cta { width: 100%; margin-top: 1.35rem; background: #3b2c20; color: #ffffff; border: none; border-radius: 12px; padding: 0.9rem 1.25rem; font-family: var(--font-body); font-size: 0.98rem; font-weight: 600; cursor: pointer; transition: background 0.15s ease; }
+        .lk-det-cta:hover { background: #1a1a1a; }
+        .lk-det-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+        .lk-det-spec { background: #f6f5f5; border-radius: 16px; padding: 1.25rem 1.35rem; }
+        .lk-det-spec-k { font-family: var(--font-body); font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #6a7542; margin-bottom: 0.35rem; }
+        .lk-det-spec-v { font-family: var(--font-body); font-size: 0.96rem; color: #3b2c20; font-weight: 500; line-height: 1.45; }
+        .lk-det-note { background: #faf9f7; border: 1px solid rgba(59, 44, 32, 0.08); border-radius: 16px; padding: 1.25rem 1.4rem; color: #534a39; font-size: 0.92rem; line-height: 1.6; }
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/linkletter-figtree/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/linkletter-figtree/">Home</a>
+          <a href="/previews/linkletter-figtree/shop/">Shop</a>
+          <a href="/previews/linkletter-figtree/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+        <main class="lk-det-wrap">
+          <div class="lk-det-crumb">
+            <a href="/previews/linkletter-figtree/shop/" class="lk-det-back">&larr; Back to Shop</a>
+            <span class="lk-det-pill">Light</span>
+          </div>
+          <div class="lk-det-grid">
+            <div class="lk-det-stage">
+              <img src="/images/common-grackle-transparent.png" alt="Ethiopia Yirgacheffe">
+            </div>
+            <div>
+              <h1 class="lk-det-title">Ethiopia Yirgacheffe</h1>
+              <p class="lk-det-notes">floral and delicate &mdash; jasmine, lemon, light cocoa, warm spice</p>
+              <div class="lk-det-price-row">
+                <s id="rdOrigPrice" style="display:none;"></s><span id="rdPrice">$12</span>
+                <span id="rdSizeLabel" style="font-size:0.86rem; font-weight:500; color:#534a39;">12oz</span>
+              </div>
+              <p class="lk-det-desc">A light, crisp, and easy-drinking cup with a floral jasmine aroma, bright lemon notes, and a smooth finish with a hint of cocoa and warm spice.</p>
+              <div class="lk-det-box">
+                <span class="rd-label">Bag Size</span>
+                <div class="rd-opts" id="rdSizes"><button type="button" class="rd-opt is-active" data-size="12oz" data-cups="~18 cups" data-price="12" data-orig="12">12oz</button><button type="button" class="rd-opt" data-size="1lb" data-cups="~24 cups" data-price="16" data-orig="16">1lb</button><button type="button" class="rd-opt" data-size="2lb" data-cups="~48 cups" data-price="32" data-orig="32">2lb</button><button type="button" class="rd-opt" data-size="5lb" data-cups="~120 cups" data-price="80" data-orig="80">5lb</button></div>
+                <span class="rd-label">Grind</span>
+                <div class="rd-opts" id="rdGrinds"><button type="button" class="rd-opt is-active" data-grind="Whole Bean">Whole Bean</button><button type="button" class="rd-opt" data-grind="Pour Over">Pour Over</button><button type="button" class="rd-opt" data-grind="Drip">Drip</button><button type="button" class="rd-opt" data-grind="Espresso">Espresso</button><button type="button" class="rd-opt" data-grind="French Press">French Press</button></div>
+                <button type="button" class="lk-det-cta" id="rdAddBtn">Add to Cart (Preview)</button>
+              </div>
+            </div>
+          </div>
+          <div class="lk-det-specs">
+            <div class="lk-det-spec">
+              <div class="lk-det-spec-k">Origins</div>
+              <div class="lk-det-spec-v">Ethiopia Washed</div>
+            </div>
+            <div class="lk-det-spec">
+              <div class="lk-det-spec-k">Roast Level</div>
+              <div class="lk-det-spec-v">Light</div>
+            </div>
+            <div class="lk-det-spec">
+              <div class="lk-det-spec-k">Brewing</div>
+              <div class="lk-det-spec-v">Pour-over, Drip, Chemex, Espresso</div>
+            </div>
+          </div>
+          <div class="lk-det-note"><strong style="color:#3b2c20;">Field Note (common-grackle):</strong> Common grackles appear black from afar, but sunlight reveals an iridescent purple and bronze sheen across their plumage; they are also known for &quot;anting,&quot; allowing ants to crawl through their feathers to secrete parasite-repelling formic acid.</div>
+        </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Linkletter × Figtree Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/linkletter-figtree/">Homepage</a>
+          <a href="/previews/linkletter-figtree/shop/">Shop Coffees</a>
+          <a href="/previews/linkletter-figtree/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/linkletter-figtree/roasts/early-bird/">Early Bird</a><a href="/previews/linkletter-figtree/roasts/feather-soot/">Feather Soot</a><a href="/previews/linkletter-figtree/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/linkletter-figtree/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/linkletter-figtree/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+    <script>
+      (function () {
+        var priceEl = document.getElementById('rdPrice');
+        var origEl = document.getElementById('rdOrigPrice');
+        var sizeLabelEl = document.getElementById('rdSizeLabel');
+        var addBtn = document.getElementById('rdAddBtn');
+        function syncSaleState(btn) {
+          var isSale = btn.dataset.price !== btn.dataset.orig;
+          priceEl.classList.toggle('is-sale', isSale);
+          if (origEl) {
+            if (isSale) {
+              origEl.textContent = '$' + btn.dataset.orig;
+              origEl.style.display = 'inline';
+            } else {
+              origEl.style.display = 'none';
+            }
+          }
+        }
+        var initBtn = document.querySelector('#rdSizes .rd-opt.is-active');
+        if (initBtn) { syncSaleState(initBtn); }
+        document.querySelectorAll('#rdSizes .rd-opt').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#rdSizes .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            priceEl.textContent = '$' + btn.dataset.price;
+            sizeLabelEl.textContent = btn.dataset.size;
+            syncSaleState(btn);
+          });
+        });
+        document.querySelectorAll('#rdGrinds .rd-opt').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#rdGrinds .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+          });
+        });
+        addBtn.addEventListener('click', function () {
+          var szBtn = document.querySelector('#rdSizes .rd-opt.is-active');
+          var grBtn = document.querySelector('#rdGrinds .rd-opt.is-active');
+          var itemTitle = "Ethiopia Yirgacheffe";
+          var itemMascot = "/images/common-grackle-transparent.png";
+          var unitPrice = szBtn ? Number(szBtn.dataset.price) : Number((priceEl.textContent || '0').replace(/[^0-9.]/g, ''));
+          var meta = [szBtn ? szBtn.dataset.size : '', grBtn ? grBtn.textContent.trim() : ''].filter(Boolean).join(' · ');
+          try {
+            var key = 'ywr_ma_preview_cart';
+            var items = JSON.parse(localStorage.getItem(key)) || [];
+            var existing = items.find(function (x) { return x.title === itemTitle && x.meta === meta; });
+            if (existing) { existing.qty = (existing.qty || 1) + 1; }
+            else { items.push({ title: itemTitle, meta: meta, price: unitPrice, mascot: itemMascot, qty: 1 }); }
+            localStorage.setItem(key, JSON.stringify(items));
+            window.dispatchEvent(new Event('ywr-ma-cart-updated'));
+          } catch (e) {}
+          var prev = addBtn.textContent;
+          addBtn.textContent = 'Added to Preview Cart ✓';
+          setTimeout(function () { addBtn.textContent = prev; }, 1400);
+        });
+      })();
+    </script>
+</body>
+</html>

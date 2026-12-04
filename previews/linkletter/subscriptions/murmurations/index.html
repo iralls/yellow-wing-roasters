@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Murmurations — Linkletter Press Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #ffffff;
+      --surface: #f6f5f5;
+      --surface2: #eceae8;
+      --ink: #1a1a1a;
+      --muted: #534a39;
+      --rule: #e1e1e1;
+      --accent: #3b2c20;
+      --font-body: 'Instrument Sans', 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-italic: 'Fraunces', Georgia, serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+        .fg-wrap { max-width:920px; margin:0 auto; padding:2.5rem 20px 4rem; }
+        .fg-head { text-align:center; border-bottom:1px solid var(--rule); padding-bottom:2rem; margin-bottom:2.5rem; }
+        .fg-head img { max-height:220px; margin:0 auto 1.25rem; object-fit:contain; }
+        .fg-head h1 { font-family:var(--font-display); font-weight:400; font-size:clamp(2.2rem,4.5vw,3.3rem); margin:0 0 0.4rem; }
+        .fg-cols { display:grid; grid-template-columns:1fr; gap:3rem; }
+        @media (min-width:760px) { .fg-cols { grid-template-columns:1fr 1fr; } }
+        .fg-row { display:flex; justify-content:space-between; gap:1rem; padding:0.75rem 0; border-bottom:1px solid var(--rule); font-size:0.9rem; }
+        .rd-label { display:block; font-family:var(--font-mono); font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin:1rem 0 0.5rem; }
+        .rd-opts { display:flex; flex-wrap:wrap; gap:0.45rem; }
+        .rd-opt { padding:0.5rem 0.85rem; border:1px solid var(--rule); background:transparent; color:var(--ink); font-family:var(--font-body); font-size:0.82rem; cursor:pointer; }
+        .rd-opt.is-active { background:var(--accent); border-color:var(--accent); color:#fff; }
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/linkletter/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/linkletter/">Home</a>
+          <a href="/previews/linkletter/shop/">Shop</a>
+          <a href="/previews/linkletter/subscriptions/" class="is-active">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+        <main class="fg-wrap">
+          <div class="fg-head">
+            <p class="yw-kicker"><a href="/previews/linkletter/shop/" style="text-decoration:none;">&larr; Menu</a> &middot; Roastery Lab</p>
+            <img src="/images/flock-transparent.png" alt="Murmurations">
+            <h1>Murmurations</h1>
+            <p style="font-family:var(--font-italic); color:var(--muted); margin:0;">12oz · Monthly</p>
+          </div>
+          <div class="fg-cols">
+            <div>
+              <p style="line-height:1.75; margin:0 0 1.5rem;">The bits and pieces left over after mixing batches — not enough for a full run, but too good to waste. No two bags are quite the same.</p>
+              <div class="fg-row"><span>Origins</span><strong>Roasted to order every four weeks</strong></div>
+              <div class="fg-row"><span>Roast Level</span><strong>Every 4 Weeks (3/5)</strong></div>
+              <div class="fg-row"><span>Brewing</span><strong>Free local delivery · Pause or cancel anytime</strong></div>
+              <p style="color:var(--muted); font-size:0.88rem; margin-top:1.25rem; line-height:1.65;"><em>Field Note:</em> In a starling murmuration, each bird tracks its seven nearest neighbors, reacting to turns in under 100 milliseconds so thousands of birds wheel across the sky as a single liquid cloud.</p>
+            </div>
+            <div style="background:var(--surface); padding:1.75rem; border:1px solid var(--rule);">
+              <div style="font-family:var(--font-mono); font-size:1.5rem; font-weight:600; margin-bottom:1rem;"><s id="rdOrigPrice" style="display:none;"></s><span id="rdPrice">$8</span> <span id="rdSizeLabel" style="font-size:0.78rem; color:var(--muted);">12oz</span></div>
+              <span class="rd-label">Bag Size</span>
+              <div class="rd-opts" id="rdSizes"><button type="button" class="rd-opt is-active" data-size="12oz" data-cups="~18 cups" data-price="8" data-orig="8">12oz</button></div>
+              <span class="rd-label">Grind</span>
+              <div class="rd-opts" id="rdGrinds"><button type="button" class="rd-opt is-active" data-grind="Whole Bean">Whole Bean</button><button type="button" class="rd-opt" data-grind="Pour Over">Pour Over</button><button type="button" class="rd-opt" data-grind="Drip">Drip</button><button type="button" class="rd-opt" data-grind="Espresso">Espresso</button><button type="button" class="rd-opt" data-grind="French Press">French Press</button></div>
+              <button type="button" class="yw-btn" id="rdAddBtn" style="width:100%; margin-top:1.5rem;">Start Subscription (Preview)</button>
+            </div>
+          </div>
+        </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; Linkletter Press Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/linkletter/">Homepage</a>
+          <a href="/previews/linkletter/shop/">Shop Coffees</a>
+          <a href="/previews/linkletter/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/linkletter/roasts/early-bird/">Early Bird</a><a href="/previews/linkletter/roasts/feather-soot/">Feather Soot</a><a href="/previews/linkletter/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/linkletter/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/linkletter/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+    <script>
+      (function () {
+        var priceEl = document.getElementById('rdPrice');
+        var origEl = document.getElementById('rdOrigPrice');
+        var sizeLabelEl = document.getElementById('rdSizeLabel');
+        var addBtn = document.getElementById('rdAddBtn');
+        function syncSaleState(btn) {
+          var isSale = btn.dataset.price !== btn.dataset.orig;
+          priceEl.classList.toggle('is-sale', isSale);
+          if (origEl) {
+            if (isSale) {
+              origEl.textContent = '$' + btn.dataset.orig;
+              origEl.style.display = 'inline';
+            } else {
+              origEl.style.display = 'none';
+            }
+          }
+        }
+        var initBtn = document.querySelector('#rdSizes .rd-opt.is-active');
+        if (initBtn) { syncSaleState(initBtn); }
+        document.querySelectorAll('#rdSizes .rd-opt').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#rdSizes .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            priceEl.textContent = '$' + btn.dataset.price;
+            sizeLabelEl.textContent = btn.dataset.size;
+            syncSaleState(btn);
+          });
+        });
+        document.querySelectorAll('#rdGrinds .rd-opt').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#rdGrinds .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+          });
+        });
+        addBtn.addEventListener('click', function () {
+          var szBtn = document.querySelector('#rdSizes .rd-opt.is-active');
+          var grBtn = document.querySelector('#rdGrinds .rd-opt.is-active');
+          var itemTitle = "Murmurations";
+          var itemMascot = "/images/flock-transparent.png";
+          var unitPrice = szBtn ? Number(szBtn.dataset.price) : Number((priceEl.textContent || '0').replace(/[^0-9.]/g, ''));
+          var meta = [szBtn ? szBtn.dataset.size : '', grBtn ? grBtn.textContent.trim() : ''].filter(Boolean).join(' · ');
+          try {
+            var key = 'ywr_ma_preview_cart';
+            var items = JSON.parse(localStorage.getItem(key)) || [];
+            var existing = items.find(function (x) { return x.title === itemTitle && x.meta === meta; });
+            if (existing) { existing.qty = (existing.qty || 1) + 1; }
+            else { items.push({ title: itemTitle, meta: meta, price: unitPrice, mascot: itemMascot, qty: 1 }); }
+            localStorage.setItem(key, JSON.stringify(items));
+            window.dispatchEvent(new Event('ywr-ma-cart-updated'));
+          } catch (e) {}
+          var prev = addBtn.textContent;
+          addBtn.textContent = 'Added to Preview Cart ✓';
+          setTimeout(function () { addBtn.textContent = prev; }, 1400);
+        });
+      })();
+    </script>
+</body>
+</html>

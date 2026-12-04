@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — The Reach Preview | Yellow Wing Roasters</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon.png">
+  <style>
+    
+    @font-face {
+      font-family: 'Figtree';
+      font-style: normal;
+      font-weight: 300 800;
+      font-display: swap;
+      src: url('/fonts/figtree-latin.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Lora';
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+      src: url('/fonts/lora-italic-latin.woff2') format('woff2');
+    }
+    :root {
+      --bg: #ffffff;
+      --surface: #e1dfd5;
+      --surface2: #d4d1c4;
+      --ink: #1b1a18;
+      --muted: #6c655a;
+      --rule: rgba(27, 26, 24, 0.14);
+      --accent: #975428;
+      --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+      --font-italic: 'Newsreader', Georgia, serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .yw-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .yw-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .yw-header__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(20px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .yw-logo {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .yw-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1rem, 2.2vw, 2rem);
+      flex-wrap: wrap;
+    }
+    .yw-nav a {
+      font-family: var(--font-body);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .yw-nav a:hover, .yw-nav a.is-active { color: var(--ink); }
+    .yw-nav a.yw-back {
+      border: 1px solid var(--rule);
+      padding: 0.35rem 0.65rem;
+      font-size: 0.68rem;
+    }
+    .yw-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+    .yw-btn {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .yw-btn:hover { opacity: 0.82; }
+    .yw-btn--ghost { background: transparent; color: var(--ink); }
+    .yw-btn--ghost:hover { background: var(--ink); color: var(--bg); opacity: 1; }
+    .yw-footer {
+      border-top: 1px solid var(--rule);
+      padding: 3rem clamp(20px, 4vw, 56px);
+      margin-top: 5rem;
+    }
+    .yw-footer__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .yw-footer__links { display: flex; flex-direction: column; gap: 0.45rem; }
+    .yw-footer__links a { text-decoration: none; color: var(--ink); font-size: 0.82rem; }
+    .yw-footer__links a:hover { text-decoration: underline; }
+    
+    
+    
+    @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap');
+    .tr-wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .tr-hero {
+      background: #e1dfd5;
+      min-height: 78vh;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      padding: clamp(3.5rem, 8vw, 6.5rem) clamp(20px, 4vw, 56px);
+      gap: 2.5rem;
+    }
+    @media (min-width: 860px) { .tr-hero { grid-template-columns: 1.15fr 0.85fr; } }
+    .tr-hero-title {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(3rem, 6.5vw, 5.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: #1b1a18;
+      margin: 0 0 1.25rem;
+    }
+    .tr-hero-sub {
+      font-family: var(--font-italic);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      color: #6c655a;
+      margin: 0 0 2.25rem;
+    }
+    .tr-hero-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .tr-hero-art img { max-height: min(440px, 52vh); object-fit: contain; }
+
+    .tr-section { padding: clamp(4.5rem, 8vw, 7rem) 0; border-bottom: 1px solid var(--rule); }
+    .tr-section--stone { background: #e1dfd5; border-bottom: none; }
+    .tr-split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (min-width: 860px) { .tr-split-grid { grid-template-columns: 280px 1fr; gap: 4rem; } }
+    .tr-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6c655a;
+      margin: 0;
+    }
+    .tr-statement {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.65rem, 3vw, 2.5rem);
+      line-height: 1.24;
+      color: #1b1a18;
+      margin: 0 0 1.5rem;
+      max-width: 34ch;
+    }
+    .tr-body-copy { color: #6c655a; line-height: 1.75; max-width: 58ch; margin: 0; font-size: 1.02rem; }
+
+    .tr-dest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.75rem;
+      margin-top: 2.5rem;
+    }
+    .tr-dest-card { text-decoration: none; color: inherit; display: block; }
+    .tr-dest-media {
+      background: #e1dfd5;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      margin-bottom: 1rem;
+      transition: background 0.2s ease;
+    }
+    .tr-dest-card:hover .tr-dest-media { background: #d4d1c4; }
+    .tr-dest-media img { max-height: 75%; object-fit: contain; }
+    .tr-dest-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem; color: #6c655a; margin-bottom: 0.35rem; }
+    .tr-dest-price { color: #975428; font-weight: 600; }
+    .tr-dest-card h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 400; margin: 0 0 0.3rem; color: #1b1a18; }
+    .tr-dest-card p { font-size: 0.9rem; color: #6c655a; margin: 0; line-height: 1.5; }
+
+    .tr-services { margin-top: 1.5rem; }
+    .tr-srv-row {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 1.5rem;
+      padding: 1.65rem 0;
+      border-top: 1px solid var(--rule);
+      align-items: baseline;
+    }
+    .tr-srv-num { font-family: var(--font-mono); font-size: 0.85rem; color: #975428; }
+    .tr-srv-row h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.45rem; margin: 0 0 0.35rem; color: #1b1a18; }
+    .tr-srv-row p { margin: 0; color: #6c655a; line-height: 1.6; max-width: 56ch; }
+    
+        .yw-ed-band { border-top: 1px solid var(--rule); padding: clamp(3rem, 6vw, 5rem) clamp(20px, 4vw, 56px); max-width: 1240px; margin: 0 auto; }
+        .yw-ed-approach { text-align: center; max-width: 58ch; margin: 0 auto; }
+        .yw-ed-approach p { color: var(--muted); line-height: 1.8; margin: 0 0 1.25rem; font-size: 1.02rem; }
+        .yw-ed-spot { display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: center; }
+        @media (min-width: 820px) { .yw-ed-spot { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+        .yw-ed-spot__media { background: var(--surface); border-radius: var(--radius); padding: 2.5rem; display: flex; align-items: center; justify-content: center; min-height: 320px; }
+        .yw-ed-spot__media img { max-height: 260px; object-fit: contain; }
+        .yw-ed-spot h2 { font-family: var(--font-display); font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 500; margin: 0 0 0.85rem; }
+        .yw-ed-spot p { color: var(--muted); line-height: 1.7; margin: 0 0 1.5rem; max-width: 44ch; }
+        
+  </style>
+</head>
+<body>
+  
+  
+    <header class="yw-header">
+      <div class="yw-header__inner">
+        <a href="/previews/thereach/" class="yw-logo">Yellow Wing Roasters</a>
+        <nav class="yw-nav" aria-label="Primary Navigation">
+          <a href="/previews/thereach/" class="is-active">Home</a>
+          <a href="/previews/thereach/shop/">Shop</a>
+          <a href="/previews/thereach/subscriptions/">Subscriptions</a>
+          
+        </nav>
+      </div>
+    </header>
+  
+    <main>
+      <section class="tr-hero">
+        <div class="tr-wrap" style="padding:0;">
+          <p class="tr-label" style="margin-bottom:1.25rem;">Yellow Wing Roasters</p>
+          <h1 class="tr-hero-title">Coffee, edited.</h1>
+          <p class="tr-hero-sub">For those who know the difference.</p>
+          <div style="display:flex; gap:0.85rem; flex-wrap:wrap;">
+            <a href="/previews/thereach/shop/" class="yw-btn" style="background:#975428; border-color:#975428;">Explore Coffees</a>
+            <a href="/previews/thereach/subscriptions/" class="yw-btn yw-btn--ghost">Subscriptions</a>
+          </div>
+        </div>
+        <div class="tr-hero-art">
+          <img src="/images/audubon-feather-transparent.png" alt="Yellow Wing Roasters">
+        </div>
+      </section>
+
+      <section class="tr-section">
+        <div class="tr-wrap">
+          <div class="tr-split-grid">
+            <h2 class="tr-label">About</h2>
+            <div>
+              <p class="tr-statement">Yellow Wing is built for coffee drinkers who value freshness over shelf life. Every roast is approached as an edit &mdash; purposeful, balanced, and roasted to order.</p>
+              <p class="tr-body-copy">Rather than warehousing bags for months, we roast in small batches to order and deliver locally for free, so every cup tastes bright, sweet, and alive.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tr-section">
+        <div class="tr-wrap">
+          <div class="tr-split-grid">
+            <h2 class="tr-label">Selection</h2>
+            <div>
+              <p class="tr-statement" style="margin-bottom:0.5rem;">A considered selection of roasts.</p>
+              <a href="/previews/thereach/shop/" style="color:#975428; font-weight:600; text-decoration:none; font-size:0.95rem;">View full catalog &rarr;</a>
+            </div>
+          </div>
+          <div class="tr-dest-grid">
+            
+        <a href="/previews/thereach/roasts/early-bird/" class="tr-dest-card">
+          <div class="tr-dest-media">
+            <img src="/images/american-robin-transparent.png" alt="Early Bird" loading="lazy">
+          </div>
+          <div class="tr-dest-meta">
+            <span class="tr-dest-num">01</span>
+            <span class="tr-dest-price">$12</span>
+          </div>
+          <h3>Early Bird</h3>
+          <p>milk chocolate, caramel, smooth body</p>
+        </a>
+        <a href="/previews/thereach/roasts/feather-soot/" class="tr-dest-card">
+          <div class="tr-dest-media">
+            <img src="/images/audubon-canary-transparent.png" alt="Feather Soot" loading="lazy">
+          </div>
+          <div class="tr-dest-meta">
+            <span class="tr-dest-num">02</span>
+            <span class="tr-dest-price">$12</span>
+          </div>
+          <h3>Feather Soot</h3>
+          <p>creamy, sweet milk chocolate</p>
+        </a>
+        <a href="/previews/thereach/roasts/chimney-sweep/" class="tr-dest-card">
+          <div class="tr-dest-media">
+            <img src="/images/audubon-chimney-swift-2-transparent.png" alt="Chimney Sweep" loading="lazy">
+          </div>
+          <div class="tr-dest-meta">
+            <span class="tr-dest-num">03</span>
+            <span class="tr-dest-price">$12</span>
+          </div>
+          <h3>Chimney Sweep</h3>
+          <p>dark chocolate, stone fruit, brown sugar</p>
+        </a>
+        <a href="/previews/thereach/roasts/lil-sipper/" class="tr-dest-card">
+          <div class="tr-dest-media">
+            <img src="/images/audubon-hummingbird-transparent.png" alt="Lil&#x27; Sipper" loading="lazy">
+          </div>
+          <div class="tr-dest-meta">
+            <span class="tr-dest-num">04</span>
+            <span class="tr-dest-price">$12</span>
+          </div>
+          <h3>Lil&#x27; Sipper</h3>
+          <p>peach, brown sugar</p>
+        </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="tr-section tr-section--stone">
+        <div class="tr-wrap">
+          <div class="tr-split-grid">
+            <h2 class="tr-label">How we work</h2>
+            <div class="tr-services">
+              <div class="tr-srv-row" style="border-top:none; padding-top:0;">
+                <span class="tr-srv-num">01</span>
+                <div>
+                  <h3>Small-batch precision</h3>
+                  <p>Each single origin and blend is profiled to highlight natural sweetness and clean structure.</p>
+                </div>
+              </div>
+              <div class="tr-srv-row">
+                <span class="tr-srv-num">02</span>
+                <div>
+                  <h3>Roasted to order</h3>
+                  <p>Your coffee is roasted after you order &mdash; whole bean or ground for your exact brew method.</p>
+                </div>
+              </div>
+              <div class="tr-srv-row">
+                <span class="tr-srv-num">03</span>
+                <div>
+                  <h3>Free local delivery</h3>
+                  <p>Every bag, flight, and recurring four-week subscription is delivered locally at no cost.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+            <section class="yw-ed-band">
+              <div class="yw-ed-approach">
+                <p class="yw-kicker">Our Approach</p>
+                <p>Yellow Wing Roasters roasts every bag to order in small batches for clarity, sweetness, and balance &mdash; delivered locally for free.</p>
+                <a href="/about/" style="color:var(--accent); font-weight:600; text-decoration:none; font-size:0.88rem;">About Us &rarr;</a>
+              </div>
+            </section>
+            <section class="yw-ed-band">
+              <div class="yw-ed-spot">
+                <div class="yw-ed-spot__media">
+                  <img src="/images/common-grackle-transparent.png" alt="Ethiopia Yirgacheffe" loading="lazy">
+                </div>
+                <div>
+                  <p class="yw-kicker">Spotlight</p>
+                  <h2>Ethiopia Yirgacheffe</h2>
+                  <p>A light, crisp, and easy-drinking cup with a floral jasmine aroma, bright lemon notes, and a smooth finish with a hint of cocoa and warm spice.</p>
+                  <a href="/previews/thereach/roasts/ethiopia-yirgacheffe/" class="yw-btn">Shop Ethiopia Yirgacheffe</a>
+                </div>
+              </div>
+            </section>
+    </main>
+  
+    <footer class="yw-footer">
+      <div class="yw-footer__inner">
+        <div>
+          <p class="yw-kicker">Yellow Wing Roasters &middot; The Reach Preview</p>
+          <p>Guilford, Connecticut &middot; Roasted to order.<br>Free local delivery.</p>
+        </div>
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Pages in This Style</p>
+          <a href="/previews/thereach/">Homepage</a>
+          <a href="/previews/thereach/shop/">Shop Coffees</a>
+          <a href="/previews/thereach/subscriptions/">Subscriptions</a>
+          <a href="/previews/">&larr; Back to Preview Hub</a>
+        </div>
+        
+        <div class="yw-footer__links">
+          <p class="yw-kicker">Featured Roasts</p>
+          <a href="/previews/thereach/roasts/early-bird/">Early Bird</a><a href="/previews/thereach/roasts/feather-soot/">Feather Soot</a><a href="/previews/thereach/roasts/chimney-sweep/">Chimney Sweep</a><a href="/previews/thereach/roasts/lil-sipper/">Lil&#x27; Sipper</a><a href="/previews/thereach/roasts/brazil-faz-santa-ines/">Brazil Faz Santa Ines</a>
+        </div>
+      </div>
+    </footer>
+  
+  
+</body>
+</html>
