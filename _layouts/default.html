@@ -38,6 +38,16 @@
     </div>
   </header>
 
+  {% if cfg.promo.enabled %}
+    <div class="ywr-band-wrap ywr-band-wrap--promo">
+      <div class="ywr-promo-bar">
+        <span class="ywr-promo-bar__kicker">{{ cfg.promo.kicker }}</span>
+        <span>{{ cfg.promo.text }}{% if cfg.promo.dates and cfg.promo.dates != "" %} &middot; {{ cfg.promo.dates }}{% endif %}</span>
+        <a href="{{ cfg.promo.cta_url | relative_url }}">{{ cfg.promo.cta_label }}</a>
+      </div>
+    </div>
+  {% endif %}
+
   {{ content }}
 
   <footer class="ywr-footer">

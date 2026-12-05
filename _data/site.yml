@@ -17,6 +17,14 @@ cart:
   label: "Cart"
   url: "/cart/"
 
+promo:
+  enabled: true
+  kicker: "Holiday Promo"
+  text: "$5 off with code HOLIDAYS-2026"
+  dates: ""
+  cta_label: "Shop Now →"
+  cta_url: "/shop/?code=HOLIDAYS-2026"
+
 home:
   hero:
     heading: "Wake up with a chirp"

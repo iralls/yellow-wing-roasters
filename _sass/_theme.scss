@@ -339,6 +339,39 @@ img { display: block; max-width: 100%; }
 /* Homepage bands */
 .ywr-band-wrap { width: 100%; border-bottom: 1px solid var(--ywr-rule); background: var(--ywr-bg); }
 .ywr-band-wrap--tint { background: var(--ywr-surface); }
+.ywr-band-wrap--promo { background: #3f5e4d; border-bottom-color: #3f5e4d; }
+
+.ywr-promo-bar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.7rem clamp(20px, 4vw, 56px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.85rem;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--ywr-bg);
+}
+.ywr-promo-bar__kicker {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f0c838;
+}
+.ywr-promo-bar a {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ywr-bg);
+  border-bottom: 1px solid var(--ywr-bg);
+  padding-bottom: 1px;
+}
+.ywr-promo-bar a:hover { opacity: 0.65; }
 
 .ywr-hero-inner {
   max-width: 1200px;
