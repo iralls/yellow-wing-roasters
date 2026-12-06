@@ -21,7 +21,6 @@ history:
       - name: Ethiopia Yirgacheffe
         slug: ethiopia-yirgacheffe
         ratio: 50%
-status: mid_molt
 price:
   12oz: 12
   1lb: 15
@@ -31,11 +30,6 @@ price:
 subscription:
   frequencies:
     - Monthly
-temporary_price:
-  12oz: 10
-  1lb: 13
-  2lb: 26
-  5lb: 66
 description: >-
   Our lightest blend—crisp, refreshing, and easy-drinking. Built for anyone who enjoys a brighter cup with a clean, smooth finish and zero bitter bite. Great brewed as a pour-over, drip, or a lighter espresso.
 fun_fact: >-
