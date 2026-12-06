@@ -252,6 +252,56 @@ img { display: block; max-width: 100%; }
 .ywr-piece__meta s { color: var(--ywr-muted); font-weight: 400; margin-right: 0.25rem; }
 .ywr-piece__meta strong { color: var(--ywr-sale); font-weight: 600; }
 
+.ywr-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.65rem 0 0;
+}
+
+@media (min-width: 720px) {
+  .ywr-piece--alt .ywr-pills { justify-content: flex-end; }
+}
+
+.ywr-piece__meta .ywr-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.6rem;
+  border: 1px solid rgba(29, 29, 27, 0.16);
+  border-radius: 0;
+  background: var(--ywr-surface2);
+  color: var(--ywr-ink);
+  font-size: 0.65rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ywr-piece__meta .ywr-pill--mid_molt {
+  background: transparent;
+  color: var(--ywr-ink);
+  border-color: var(--ywr-ink);
+}
+
+.ywr-piece__meta .ywr-pill--just_hatched {
+  background: var(--ywr-ink);
+  color: var(--ywr-bg);
+  border-color: var(--ywr-ink);
+}
+
+.ywr-piece__meta .ywr-pill--migrating_soon {
+  background: transparent;
+  color: var(--ywr-sale);
+  border-color: var(--ywr-sale);
+}
+
+.ywr-piece__meta .ywr-pill--low_stock {
+  background: var(--ywr-sale);
+  color: var(--ywr-bg);
+  border-color: var(--ywr-sale);
+}
+
 .ywr-footer {
   border-top: 1px solid var(--ywr-rule);
   padding: 3rem clamp(20px, 4vw, 56px);

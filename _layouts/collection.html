@@ -46,6 +46,15 @@ layout: default
         {% endif %}
       {% endcapture %}
 
+      {% assign status_info = nil %}
+      {% if item.status and site.data.statuses[item.status] %}
+        {% assign status_info = site.data.statuses[item.status] %}
+      {% endif %}
+      {% assign is_decaf = false %}
+      {% if item.decaf or item.processing_method contains 'Decaf' %}
+        {% assign is_decaf = true %}
+      {% endif %}
+
       <a href="{{ item.url | relative_url }}" class="ywr-piece{% if mod == 0 %} ywr-piece--alt{% endif %}">
         <div class="ywr-piece__frame">
           <img src="{{ '/images/' | append: item.mascot_file | relative_url }}" alt="{{ item.mascot_alt | default: item.title | escape }}" loading="lazy">
@@ -55,6 +64,12 @@ layout: default
           <h2>{{ item.title }}</h2>
           {% if sub_copy %}<p>{{ sub_copy }}</p>{% endif %}
           <span>{{ price_html | strip }}</span>
+          {% if is_decaf or status_info.badge %}
+            <div class="ywr-pills">
+              {% if is_decaf %}<span class="ywr-pill ywr-pill--decaf">Decaf</span>{% endif %}
+              {% if status_info.badge %}<span class="ywr-pill ywr-pill--{{ item.status }}">{{ status_info.badge }}</span>{% endif %}
+            </div>
+          {% endif %}
         </div>
       </a>
     {% endfor %}
