@@ -9,7 +9,6 @@ tasting_notes: milk chocolate, caramel, smooth body
 brewing_method: Pour-over, Espresso, Drip, French Press
 mascot: robin
 mascot_file: american-robin-transparent.png
-status: mid_molt
 price:
   12oz: 12
   1lb: 14
@@ -19,11 +18,6 @@ price:
 subscription:
   frequencies:
     - Monthly
-temporary_price:
-  12oz: 10
-  1lb: 13
-  2lb: 26
-  5lb: 66
 
 origins:
   - Colombia Washed
