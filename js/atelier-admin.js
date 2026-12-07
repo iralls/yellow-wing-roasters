@@ -15,8 +15,6 @@
   'use strict';
 
   var STORAGE_KEY = 'ywr_admin_passcode';
-  var ADMIN_PASSWORD_HASH = 'fe65aec7e9795f3d9f4d55755b8c3bc82818e8955ac270c5ab5ebc09e28b3de9';
-  var DEFAULT_SALT = 'yellow-wing-roasters-auth-v1';
   var GRAMS_PER_LB = 453.592;
 
   function recomputeActiveBeanStocksLocal(state) {
@@ -109,19 +107,6 @@
       });
     }
     return state.greenBeans;
-  }
-
-  function computeBrowserHash(key, salt) {
-    var s = salt || DEFAULT_SALT;
-    var rawText = s + (key || '').trim();
-    if (typeof crypto !== 'undefined' && crypto.subtle) {
-      var msg = new TextEncoder().encode(rawText);
-      return crypto.subtle.digest('SHA-256', msg).then(function (buf) {
-        var arr = Array.from(new Uint8Array(buf));
-        return arr.map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-      });
-    }
-    return Promise.resolve('');
   }
 
   function escapeHtml(str) {
@@ -538,14 +523,6 @@
       '</div>';
   }
 
-  function resolveAdminHash(passcode) {
-    var trimmed = String(passcode || '').trim();
-    if (/^[0-9a-f]{64}$/i.test(trimmed)) {
-      return Promise.resolve(trimmed.toLowerCase());
-    }
-    return computeBrowserHash(trimmed);
-  }
-
   function parseCurrencyVal(str) {
     var val = parseFloat(String(str || '0').replace(/[^0-9.-]/g, ''));
     return isNaN(val) ? 0 : val;
@@ -786,7 +763,6 @@
     var roastsApiUrl = cfg.roastsApiUrl;
     var subsApiUrl = cfg.subsApiUrl;
     var giftCodesApiUrl = cfg.giftCodesApiUrl;
-    var giftSubsApiUrl = cfg.giftSubsApiUrl;
     var orderManageBaseUrl = cfg.orderManageBaseUrl || '/order/manage/';
     var subManageBaseUrl = cfg.subManageBaseUrl || '/subscriptions/manage/';
     var orderApplyBaseUrl = cfg.orderApplyBaseUrl || '/order/';
@@ -797,7 +773,6 @@
     var ordersData = [];
     var roastsData = null;
     var subsData = [];
-    var giftSubsData = [];
     var giftCodesData = { giftCards: [], promoCodes: [] };
     var selectedItem = null;
 
@@ -805,14 +780,12 @@
       orders: false,
       roasts: false,
       subs: false,
-      giftSubs: false,
       giftCodes: false
     };
     var errorState = {
       orders: null,
       roasts: null,
       subs: null,
-      giftSubs: null,
       giftCodes: null
     };
 
@@ -839,7 +812,6 @@
       roasts: { col: 'date', dir: 'desc' },
       packaging: { col: 'date', dir: 'desc' },
       subscriptions: { col: 'orderId', dir: 'desc' },
-      gift_subs: { col: 'orderId', dir: 'desc' },
       gift_codes: { col: 'code', dir: 'asc' },
       groups: { col: 'revenue', dir: 'desc' }
     };
@@ -854,7 +826,7 @@
 
     function getStoredKey() {
       try {
-        return sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY) || '';
+        return sessionStorage.getItem(STORAGE_KEY) || '';
       } catch (e) {
         return '';
       }
@@ -863,7 +835,7 @@
     function saveKey(k) {
       try {
         sessionStorage.setItem(STORAGE_KEY, k);
-        localStorage.setItem(STORAGE_KEY, k);
+        localStorage.removeItem(STORAGE_KEY);
       } catch (e) {}
     }
 
@@ -878,7 +850,15 @@
       if (!ordersApiUrl) return cb('Missing ordersApiUrl');
       loadingState.orders = true;
       errorState.orders = null;
-      fetch(ordersApiUrl + '?action=admin_list&adminKey=' + encodeURIComponent(key), { credentials: 'omit' })
+      fetch(ordersApiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'admin_list',
+          adminKey: key
+        }),
+        credentials: 'omit'
+      })
         .then(function (res) { return res.json(); })
         .then(function (data) {
           loadingState.orders = false;
@@ -900,118 +880,104 @@
       if (!roastsApiUrl) return cb('Missing roastsApiUrl');
       loadingState.roasts = true;
       errorState.roasts = null;
-      resolveAdminHash(key).then(function (token) {
-        fetch(roastsApiUrl, {
-          method: 'POST',
-          mode: 'cors',
-          credentials: 'omit',
-          body: JSON.stringify({
-            action: 'list_inventory',
-            adminKey: token
-          })
-        })
-          .then(function (res) { return res.json(); })
-          .then(function (data) {
-            loadingState.roasts = false;
-            if (data.error) {
-              errorState.roasts = data.error;
-              cb(data.error);
-            } else {
-              var state = {
-                greenBeans: data.greenBeans || [],
-                greenBeanOrders: data.greenBeanOrders || [],
-                roastLogs: data.roastLogs || [],
-                blendPackagingLogs: data.blendPackagingLogs || []
-              };
-              try {
-                recomputeActiveBeanStocksLocal(state);
-              } catch (e) {
-                console.error('Error recomputing bean stocks:', e);
-              }
-              cb(null, state);
+      fetch(roastsApiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'list_inventory',
+          adminKey: key
+        }),
+        credentials: 'omit'
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          loadingState.roasts = false;
+          if (data.error) {
+            errorState.roasts = data.error;
+            cb(data.error);
+          } else {
+            var state = {
+              greenBeans: data.greenBeans || [],
+              greenBeanOrders: data.greenBeanOrders || [],
+              roastLogs: data.roastLogs || [],
+              blendPackagingLogs: data.blendPackagingLogs || []
+            };
+            try {
+              recomputeActiveBeanStocksLocal(state);
+            } catch (e) {
+              console.error('Error recomputing bean stocks:', e);
             }
-          })
-          .catch(function (err) {
-            loadingState.roasts = false;
-            errorState.roasts = err.message || 'Network error';
-            cb(errorState.roasts);
-          });
-      });
+            cb(null, state);
+          }
+        })
+        .catch(function (err) {
+          loadingState.roasts = false;
+          errorState.roasts = err.message || 'Network error';
+          cb(errorState.roasts);
+        });
     }
 
     function loadSubscriptions(key, cb) {
       if (!subsApiUrl) return cb('Missing subsApiUrl');
       loadingState.subs = true;
       errorState.subs = null;
-      resolveAdminHash(key).then(function (adminHash) {
-        fetch(subsApiUrl + '?action=admin_list&adminHash=' + encodeURIComponent(adminHash), { credentials: 'omit' })
-          .then(function (res) { return res.json(); })
-          .then(function (data) {
-            loadingState.subs = false;
-            if (data.error) {
-              errorState.subs = data.error;
-              cb(data.error);
-            } else {
-              cb(null, data.subscriptions || []);
-            }
-          })
-          .catch(function (err) {
-            loadingState.subs = false;
-            errorState.subs = err.message || 'Network error';
-            cb(errorState.subs);
-          });
-      });
-    }
-
-    function loadGiftSubs(key, cb) {
-      if (!giftSubsApiUrl) return cb('Missing giftSubsApiUrl');
-      loadingState.giftSubs = true;
-      errorState.giftSubs = null;
-      resolveAdminHash(key).then(function (adminHash) {
-        fetch(giftSubsApiUrl + '?action=admin_list&adminHash=' + encodeURIComponent(adminHash), { credentials: 'omit' })
-          .then(function (res) { return res.json(); })
-          .then(function (data) {
-            loadingState.giftSubs = false;
-            if (data.error) {
-              errorState.giftSubs = data.error;
-              cb(data.error);
-            } else {
-              cb(null, data.giftSubscriptions || []);
-            }
-          })
-          .catch(function (err) {
-            loadingState.giftSubs = false;
-            errorState.giftSubs = err.message || 'Network error';
-            cb(errorState.giftSubs);
-          });
-      });
+      fetch(subsApiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'admin_list',
+          adminKey: key
+        }),
+        credentials: 'omit'
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          loadingState.subs = false;
+          if (data.error) {
+            errorState.subs = data.error;
+            cb(data.error);
+          } else {
+            cb(null, data.subscriptions || []);
+          }
+        })
+        .catch(function (err) {
+          loadingState.subs = false;
+          errorState.subs = err.message || 'Network error';
+          cb(errorState.subs);
+        });
     }
 
     function loadGiftCodes(key, cb) {
       if (!giftCodesApiUrl) return cb('Missing giftCodesApiUrl');
       loadingState.giftCodes = true;
       errorState.giftCodes = null;
-      resolveAdminHash(key).then(function (adminHash) {
-        fetch(giftCodesApiUrl + '?action=admin_list&adminHash=' + encodeURIComponent(adminHash), { credentials: 'omit' })
-          .then(function (res) { return res.json(); })
-          .then(function (data) {
-            loadingState.giftCodes = false;
-            if (data.error) {
-              errorState.giftCodes = data.error;
-              cb(data.error);
-            } else {
-              cb(null, {
-                giftCards: data.giftCards || [],
-                promoCodes: data.promoCodes || []
-              });
-            }
-          })
-          .catch(function (err) {
-            loadingState.giftCodes = false;
-            errorState.giftCodes = err.message || 'Network error';
-            cb(errorState.giftCodes);
-          });
-      });
+      fetch(giftCodesApiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'admin_list',
+          adminKey: key
+        }),
+        credentials: 'omit'
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          loadingState.giftCodes = false;
+          if (data.error) {
+            errorState.giftCodes = data.error;
+            cb(data.error);
+          } else {
+            cb(null, {
+              giftCards: data.giftCards || [],
+              promoCodes: data.promoCodes || []
+            });
+          }
+        })
+        .catch(function (err) {
+          loadingState.giftCodes = false;
+          errorState.giftCodes = err.message || 'Network error';
+          cb(errorState.giftCodes);
+        });
     }
 
     function renderKPICards() {
@@ -1131,22 +1097,6 @@
             '<div class="atelier-kpi-label">Recurring Cycle Revenue</div>' +
             '<div class="atelier-kpi-val">$' + cycleRev.toFixed(2) + ' <span class="atelier-kpi-unit">/ cycle</span></div>' +
             '<div class="atelier-kpi-sub">Scheduled recurring roast fulfillment</div>' +
-          '</div>';
-      } else if (currentDomain === 'gift_subs') {
-        var gSubRev = giftSubsData.reduce(function (acc, s) {
-          return acc + parseCurrencyVal(s.cost);
-        }, 0);
-
-        kpiWrap.innerHTML = '' +
-          '<div class="atelier-kpi-card atelier-kpi-card--gold">' +
-            '<div class="atelier-kpi-label">Gift Subscriptions</div>' +
-            '<div class="atelier-kpi-val">' + giftSubsData.length + ' <span class="atelier-kpi-unit">purchases</span></div>' +
-            '<div class="atelier-kpi-sub">Total prepaid gift subscriptions logged</div>' +
-          '</div>' +
-          '<div class="atelier-kpi-card atelier-kpi-card--roast">' +
-            '<div class="atelier-kpi-label">Total Prepaid Revenue</div>' +
-            '<div class="atelier-kpi-val">$' + gSubRev.toFixed(2) + '</div>' +
-            '<div class="atelier-kpi-sub">Across all gift subscription purchases</div>' +
           '</div>';
       } else if (currentDomain === 'gift_codes') {
         var cards = giftCodesData.giftCards || [];
@@ -1352,13 +1302,6 @@
               '</div>' +
             '</div>' +
           '</div>';
-      } else if (currentDomain === 'gift_subs') {
-        filtersHtml = '' +
-          '<div class="atelier-query-row">' +
-            '<div class="atelier-search-box" style="flex: 1; max-width: 28rem;">' +
-              '<input type="search" id="atelier-search-input" placeholder="Search recipient, purchaser, roast, duration..." value="' + escapeHtml(searchQuery) + '">' +
-            '</div>' +
-          '</div>';
       } else if (currentDomain === 'gift_codes') {
         filtersHtml = '' +
           '<div class="atelier-query-row">' +
@@ -1456,7 +1399,7 @@
 
     function renderLoadingOrErrorBanner(domainKey, label) {
       var isRoastDomain = (domainKey === 'beans' || domainKey === 'bean_orders' || domainKey === 'roasts' || domainKey === 'packaging');
-      var stateKey = isRoastDomain ? 'roasts' : (domainKey === 'subscriptions' ? 'subs' : (domainKey === 'gift_subs' ? 'giftSubs' : (domainKey === 'gift_codes' ? 'giftCodes' : 'orders')));
+      var stateKey = isRoastDomain ? 'roasts' : (domainKey === 'subscriptions' ? 'subs' : (domainKey === 'gift_codes' ? 'giftCodes' : 'orders'));
       if (loadingState[stateKey]) {
         return '<div class="atelier-pacifier-wrap">' +
           '<div class="atelier-pacifier">' +
@@ -2614,64 +2557,6 @@
           });
         });
 
-      } else if (currentDomain === 'gift_subs') {
-        var filteredGSubs = giftSubsData.filter(function (s) {
-          if (searchQuery.trim()) {
-            var q = searchQuery.toLowerCase();
-            var hay = ((s.orderId || '') + ' ' + (s.recipientName || '') + ' ' + (s.purchaserName || '') + ' ' + (s.roast || '') + ' ' + (s.duration || '')).toLowerCase();
-            if (hay.indexOf(q) === -1) return false;
-          }
-          return true;
-        });
-
-        var gsSort = sortState.gift_subs;
-        filteredGSubs.sort(function (a, b) {
-          var av = gsSort.col === 'cost' ? parseCurrencyVal(a.cost) : (a[gsSort.col] || '');
-          var bv = gsSort.col === 'cost' ? parseCurrencyVal(b.cost) : (b[gsSort.col] || '');
-          if (typeof av === 'number' && typeof bv === 'number') return gsSort.dir === 'asc' ? av - bv : bv - av;
-          return gsSort.dir === 'asc' ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
-        });
-
-        var gsBanner = renderLoadingOrErrorBanner('gift_subs', 'Gift Subscriptions');
-        var gsHtml = '<div class="atelier-table-toolbar">' +
-          '<h3 class="atelier-table-title">Gift Coffee Subscriptions</h3>' +
-          '<span class="atelier-count-pill">' + filteredGSubs.length + ' gift orders</span>' +
-          '</div>' + gsBanner + '<div class="atelier-table-wrap"><table class="atelier-table"><thead><tr>' +
-          renderSortTh('ORDER #', 'orderId', 'gift_subs', false) +
-          renderSortTh('RECIPIENT', 'recipientName', 'gift_subs', false) +
-          renderSortTh('PURCHASER', 'purchaserName', 'gift_subs', false) +
-          renderSortTh('ROAST', 'roast', 'gift_subs', false) +
-          renderSortTh('DURATION', 'duration', 'gift_subs', false) +
-          renderSortTh('TOTAL PAID', 'cost', 'gift_subs', true) +
-          '<th style="text-align: right;">ACTION</th>' +
-          '</tr></thead><tbody>';
-
-        filteredGSubs.forEach(function (s) {
-          var costNum = parseCurrencyVal(s.cost);
-          var isSelected = selectedItem && selectedItem.orderId === s.orderId;
-          gsHtml += '<tr style="' + (isSelected ? 'background: #fcf6e9;' : '') + '">' +
-            '<td><strong style="font-family: monospace;">#' + escapeHtml(s.orderId) + '</strong><div style="font-size: 0.7rem; color: #7d6b5e;">' + escapeHtml(String(s.timestamp || '').split(',')[0]) + '</div></td>' +
-            '<td><strong style="color: #2c1e14;">' + escapeHtml(s.recipientName) + '</strong><div style="font-size: 0.72rem; color: #7d6b5e;">' + escapeHtml(s.recipientEmail) + '</div></td>' +
-            '<td>' + escapeHtml(s.purchaserName) + '<div style="font-size: 0.72rem; color: #7d6b5e;">' + escapeHtml(s.purchaserEmail) + '</div></td>' +
-            '<td><strong>' + escapeHtml(s.roast) + '</strong></td>' +
-            '<td><span class="atelier-item-meta">' + escapeHtml(s.duration) + '</span></td>' +
-            '<td style="text-align: right; font-family: monospace; font-weight: 700; color: #92400e;">$' + costNum.toFixed(2) + '</td>' +
-            '<td style="text-align: right;"><button type="button" class="atelier-btn-action atelier-inspect-gsub-btn" data-id="' + escapeHtml(s.orderId) + '">View</button></td>' +
-            '</tr>';
-        });
-        gsHtml += '</tbody></table></div>';
-        wrap.innerHTML = gsHtml;
-        wireSorting(wrap);
-
-        wrap.querySelectorAll('.atelier-inspect-gsub-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var id = btn.getAttribute('data-id');
-            selectedItem = giftSubsData.find(function (x) { return String(x.orderId) === String(id); }) || null;
-            renderTable();
-            renderInspector();
-          });
-        });
-
       } else if (currentDomain === 'gift_codes') {
         var combinedCodes = [];
         if (activeStatusFilter === 'all' || activeStatusFilter === 'gift_cards') {
@@ -2962,22 +2847,19 @@
           feedbackEl.className = 'atelier-feedback';
           feedbackEl.textContent = '';
 
-          resolveAdminHash(getStoredKey()).then(function (hash) {
-            return fetch(ordersApiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({
-                action: 'admin_update_status',
-                adminKey: getStoredKey(),
-                adminHash: hash,
-                orderId: selectedItem.orderId,
-                status: newStatus,
-                statusDetails: newDetails,
-                items: newItems,
-                notifyCustomer: !!shouldNotify
-              }),
-              credentials: 'omit'
-            });
+          fetch(ordersApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'admin_update_status',
+              adminKey: getStoredKey(),
+              orderId: selectedItem.orderId,
+              status: newStatus,
+              statusDetails: newDetails,
+              items: newItems,
+              notifyCustomer: !!shouldNotify
+            }),
+            credentials: 'omit'
           })
             .then(function (r) { return r.json(); })
             .then(function (res) {
@@ -3082,14 +2964,12 @@
           };
           gboSaveBtn.disabled = true;
           gboSaveBtn.textContent = 'Saving...';
-          resolveAdminHash(getStoredKey()).then(function (token) {
-            payload.adminKey = token;
-            return fetch(roastsApiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(payload),
-              credentials: 'omit'
-            });
+          payload.adminKey = getStoredKey();
+          fetch(roastsApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            credentials: 'omit'
           })
             .then(function (r) { return r.json(); })
             .then(function (res) {
@@ -3251,14 +3131,12 @@
 
           roastSaveBtn.disabled = true;
           roastSaveBtn.textContent = 'Saving...';
-          resolveAdminHash(getStoredKey()).then(function (token) {
-            payload.adminKey = token;
-            return fetch(roastsApiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(payload),
-              credentials: 'omit'
-            });
+          payload.adminKey = getStoredKey();
+          fetch(roastsApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            credentials: 'omit'
           })
             .then(function (r) { return r.json(); })
             .then(function (res) {
@@ -3544,14 +3422,12 @@
 
           pkgSaveBtn.disabled = true;
           pkgSaveBtn.textContent = 'Saving...';
-          resolveAdminHash(getStoredKey()).then(function (token) {
-            payload.adminKey = token;
-            return fetch(roastsApiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(payload),
-              credentials: 'omit'
-            });
+          payload.adminKey = getStoredKey();
+          fetch(roastsApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            credentials: 'omit'
           })
             .then(function (r) { return r.json(); })
             .then(function (res) {
@@ -3642,20 +3518,18 @@
           var notify = document.getElementById('atelier-sub-notify-cb').checked;
           subSaveBtn.disabled = true;
           subSaveBtn.textContent = 'Saving...';
-          resolveAdminHash(getStoredKey()).then(function (hash) {
-            return fetch(subsApiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({
-                action: 'admin_update_status',
-                adminHash: hash,
-                orderId: selectedItem.orderId,
-                status: newStatus,
-                statusDetails: newDetails,
-                notifyCustomer: !!notify
-              }),
-              credentials: 'omit'
-            });
+          fetch(subsApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'admin_update_status',
+              adminKey: getStoredKey(),
+              orderId: selectedItem.orderId,
+              status: newStatus,
+              statusDetails: newDetails,
+              notifyCustomer: !!notify
+            }),
+            credentials: 'omit'
           })
             .then(function (r) { return r.json(); })
             .then(function (res) {
@@ -3680,149 +3554,6 @@
               subFeedback.className = 'atelier-feedback is-error';
               subFeedback.textContent = 'Network error updating subscription.';
             });
-        });
-
-      } else if (currentDomain === 'gift_subs') {
-        var gsStatuses = ['Active', 'Completed', 'Cancelled'];
-        var gsOpts = gsStatuses.map(function (st) {
-          var sel = String(selectedItem.status || 'Active').toLowerCase() === st.toLowerCase() ? ' selected' : '';
-          return '<option value="' + escapeHtml(st) + '"' + sel + '>' + escapeHtml(st) + '</option>';
-        }).join('');
-
-        insp.innerHTML = '' +
-          '<div class="atelier-inspector-header">' +
-            '<div>' +
-              '<div style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; color: #9c6d12; text-transform: uppercase;">Gift Subscription</div>' +
-              '<h3 class="atelier-inspector-title">#' + escapeHtml(selectedItem.orderId) + '</h3>' +
-            '</div>' +
-            '<div class="atelier-inspector-price">$' + parseCurrencyVal(selectedItem.cost).toFixed(2) + '</div>' +
-          '</div>' +
-          '<div class="atelier-inspector-field">' +
-            '<label>Recipient</label>' +
-            '<div class="atelier-inspector-value"><strong>' + escapeHtml(selectedItem.recipientName) + '</strong><br>' +
-              '<a href="mailto:' + escapeHtml(selectedItem.recipientEmail) + '" style="color: #7d6b5e; text-decoration: underline;">' + escapeHtml(selectedItem.recipientEmail) + '</a>' +
-            '</div>' +
-          '</div>' +
-          '<div class="atelier-inspector-field">' +
-            '<label>Purchaser</label>' +
-            '<div class="atelier-inspector-value"><strong>' + escapeHtml(selectedItem.purchaserName) + '</strong> (' + escapeHtml(selectedItem.purchaserEmail) + ')</div>' +
-          '</div>' +
-          '<div class="atelier-inspector-field">' +
-            '<label>Gift Plan</label>' +
-            '<div class="atelier-inspector-value"><strong>' + escapeHtml(selectedItem.roast) + '</strong> • ' + escapeHtml(selectedItem.duration) + '</div>' +
-          '</div>' +
-          (selectedItem.giftMessage ? '<div class="atelier-inspector-field"><label>Gift Message</label><div class="atelier-inspector-value" style="font-style: italic; color: #6e5e54;">"' + escapeHtml(selectedItem.giftMessage) + '"</div></div>' : '') +
-          (selectedItem.notes ? '<div class="atelier-inspector-field"><label>Special Delivery Instructions</label><div class="atelier-inspector-value">' + escapeHtml(selectedItem.notes) + '</div></div>' : '') +
-          '<div class="atelier-inspector-box">' +
-            '<div class="atelier-inspector-field">' +
-              '<label>Plan Status</label>' +
-              '<select id="atelier-gsub-status-select" class="atelier-select">' + gsOpts + '</select>' +
-            '</div>' +
-            '<div class="atelier-inspector-field">' +
-              '<label>Status Note</label>' +
-              '<textarea id="atelier-gsub-details" class="atelier-textarea" rows="2">' + escapeHtml(selectedItem.statusDetails || '') + '</textarea>' +
-            '</div>' +
-            '<label class="atelier-checkbox-label">' +
-              '<input type="checkbox" id="atelier-gsub-notify-recip"> Email Recipient' +
-            '</label>' +
-            '<label class="atelier-checkbox-label">' +
-              '<input type="checkbox" id="atelier-gsub-notify-purch"> Email Purchaser' +
-            '</label>' +
-            '<button type="button" id="atelier-gsub-save-btn" class="atelier-btn-primary" style="width: 100%; margin-top: 0.65rem; padding: 0.55rem;">Save Plan Status</button>' +
-            '<div style="display: flex; gap: 0.4rem; margin-top: 0.5rem;">' +
-              '<button type="button" id="atelier-gsub-resend-recip" class="atelier-btn-action" style="flex: 1; font-size: 0.7rem;">Resend Recipient Email</button>' +
-              '<button type="button" id="atelier-gsub-resend-purch" class="atelier-btn-action" style="flex: 1; font-size: 0.7rem;">Resend Purchaser Receipt</button>' +
-            '</div>' +
-            '<div id="atelier-gsub-feedback" class="atelier-feedback"></div>' +
-          '</div>' +
-          '<div style="margin-top: 0.85rem; text-align: right;">' +
-            '<button type="button" class="atelier-btn-action" id="atelier-close-inspector-btn">Close</button>' +
-          '</div>';
-
-        wireCloseInspectorBtn();
-        var gsubSaveBtn = document.getElementById('atelier-gsub-save-btn');
-        var gsubFeedback = document.getElementById('atelier-gsub-feedback');
-        gsubSaveBtn.addEventListener('click', function () {
-          var newStatus = document.getElementById('atelier-gsub-status-select').value;
-          var newDetails = document.getElementById('atelier-gsub-details').value.trim();
-          var notifyRecip = document.getElementById('atelier-gsub-notify-recip').checked;
-          var notifyPurch = document.getElementById('atelier-gsub-notify-purch').checked;
-          gsubSaveBtn.disabled = true;
-          gsubSaveBtn.textContent = 'Updating...';
-          resolveAdminHash(getStoredKey()).then(function (hash) {
-            return fetch(giftSubsApiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({
-                action: 'admin_update_status',
-                adminHash: hash,
-                orderId: selectedItem.orderId,
-                status: newStatus,
-                statusDetails: newDetails,
-                notifyRecipient: !!notifyRecip,
-                notifyPurchaser: !!notifyPurch
-              }),
-              credentials: 'omit'
-            });
-          })
-            .then(function (r) { return r.json(); })
-            .then(function (res) {
-              gsubSaveBtn.disabled = false;
-              gsubSaveBtn.textContent = 'Update Gift Subscription';
-              if (res && res.success) {
-                selectedItem.status = newStatus;
-                selectedItem.statusDetails = newDetails;
-                gsubFeedback.className = 'atelier-feedback is-success';
-                gsubFeedback.textContent = 'Gift subscription updated!';
-                renderKPICards();
-                renderQueryDeck();
-                renderTable();
-              } else {
-                gsubFeedback.className = 'atelier-feedback is-error';
-                gsubFeedback.textContent = (res && res.error) || 'Failed to update gift subscription.';
-              }
-            })
-            .catch(function () {
-              gsubSaveBtn.disabled = false;
-              gsubSaveBtn.textContent = 'Update Gift Subscription';
-              gsubFeedback.className = 'atelier-feedback is-error';
-              gsubFeedback.textContent = 'Network error.';
-            });
-        });
-
-        function triggerGsubResend(recipientType, btnEl) {
-          btnEl.disabled = true;
-          resolveAdminHash(getStoredKey()).then(function (hash) {
-            return fetch(giftSubsApiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({
-                action: 'admin_resend_email',
-                adminHash: hash,
-                orderId: selectedItem.orderId,
-                recipientType: recipientType
-              }),
-              credentials: 'omit'
-            });
-          })
-            .then(function (r) { return r.json(); })
-            .then(function (res) {
-              btnEl.disabled = false;
-              if (res && res.success) {
-                gsubFeedback.className = 'atelier-feedback is-success';
-                gsubFeedback.textContent = 'Resent email to ' + recipientType + '!';
-              } else {
-                gsubFeedback.className = 'atelier-feedback is-error';
-                gsubFeedback.textContent = (res && res.error) || 'Failed to resend email.';
-              }
-            });
-        }
-
-        document.getElementById('atelier-gsub-resend-recip').addEventListener('click', function () {
-          triggerGsubResend('recipient', this);
-        });
-        document.getElementById('atelier-gsub-resend-purch').addEventListener('click', function () {
-          triggerGsubResend('purchaser', this);
         });
 
       } else if (currentDomain === 'gift_codes') {
@@ -3941,24 +3672,22 @@
 
           gcSaveBtn.disabled = true;
           gcSaveBtn.textContent = 'Saving...';
-          resolveAdminHash(getStoredKey()).then(function (hash) {
-            var payload = {
-              action: isNewCode ? 'admin_create_code' : 'admin_update_code',
-              adminHash: hash,
-              target: isGift ? 'gift' : 'promo',
-              code: codeVal,
-              value: numVal,
-              type: isGift ? 'fixed' : (typeEl ? typeEl.value : 'percent'),
-              startDate: startEl ? startEl.value : '',
-              endDate: endVal,
-              description: descVal
-            };
-            return fetch(giftCodesApiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(payload),
-              credentials: 'omit'
-            });
+          var payload = {
+            action: isNewCode ? 'admin_create_code' : 'admin_update_code',
+            adminKey: getStoredKey(),
+            target: isGift ? 'gift' : 'promo',
+            code: codeVal,
+            value: numVal,
+            type: isGift ? 'fixed' : (typeEl ? typeEl.value : 'percent'),
+            startDate: startEl ? startEl.value : '',
+            endDate: endVal,
+            description: descVal
+          };
+          fetch(giftCodesApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            credentials: 'omit'
           })
             .then(function (r) { return r.json(); })
             .then(function (res) {
@@ -3990,18 +3719,16 @@
 
         function triggerGcResend(recipientType, btnEl) {
           btnEl.disabled = true;
-          resolveAdminHash(getStoredKey()).then(function (hash) {
-            return fetch(giftCodesApiUrl, {
-              method: 'POST',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify({
-                action: 'admin_resend_email',
-                adminHash: hash,
-                code: selectedItem.code,
-                recipientType: recipientType
-              }),
-              credentials: 'omit'
-            });
+          fetch(giftCodesApiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'admin_resend_email',
+              adminKey: getStoredKey(),
+              code: selectedItem.code,
+              recipientType: recipientType
+            }),
+            credentials: 'omit'
           })
             .then(function (r) { return r.json(); })
             .then(function (res) {
@@ -4124,27 +3851,35 @@
     }
 
     function authenticateAndLoad(key) {
-      resolveAdminHash(key).then(function (hash) {
-        if (hash !== ADMIN_PASSWORD_HASH) {
-          showGate('Unauthorized: Invalid Admin Key.');
+      var submitBtn = gateForm ? gateForm.querySelector('button[type="submit"]') : null;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Verifying...';
+      }
+
+      // 1. Verify passcode against server via Customer Orders endpoint before unlocking
+      loadOrders(key, function (err, ords) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Unlock Console';
+        }
+        if (err && /unauthorized/i.test(String(err))) {
+          clearStoredKey();
+          showGate(err);
           return;
         }
+
         saveKey(key);
         showDashboard();
-        renderAll();
-
-        // 1. Load Customer Orders
-        loadOrders(key, function (err, ords) {
-          if (!err) {
-            ordersData = ords;
-            setTabCount('atelier-count-orders', ords.length);
-          }
-          renderAll({ preserveInspector: true });
-        });
+        if (!err) {
+          ordersData = ords;
+          setTabCount('atelier-count-orders', ords.length);
+        }
+        renderAll({ preserveInspector: true });
 
         // 2. Load Green Beans, Green Bean Orders, Roast Logs, and Master Blend Packaging
-        loadRoasts(key, function (err, rData) {
-          if (!err && rData) {
+        loadRoasts(key, function (rErr, rData) {
+          if (!rErr && rData) {
             roastsData = rData;
             var activeLots = (rData.greenBeans || []).filter(function (b) { return (Number(b.activeStockGrams) || 0) > 0; });
             setTabCount('atelier-count-beans', activeLots.length);
@@ -4156,26 +3891,17 @@
         });
 
         // 3. Load Subscriptions
-        loadSubscriptions(key, function (err, subs) {
-          if (!err) {
+        loadSubscriptions(key, function (sErr, subs) {
+          if (!sErr) {
             subsData = subs;
             setTabCount('atelier-count-subscriptions', subs.length);
           }
           renderAll({ preserveInspector: true });
         });
 
-        // 4. Load Gift Subscriptions
-        loadGiftSubs(key, function (err, gSubs) {
-          if (!err) {
-            giftSubsData = gSubs;
-            setTabCount('atelier-count-gift-subs', gSubs.length);
-          }
-          renderAll({ preserveInspector: true });
-        });
-
-        // 5. Load Gift Cards & Promo Codes
-        loadGiftCodes(key, function (err, gCodes) {
-          if (!err && gCodes) {
+        // 4. Load Gift Cards & Promo Codes
+        loadGiftCodes(key, function (gcErr, gCodes) {
+          if (!gcErr && gCodes) {
             giftCodesData = gCodes;
             var totalCodes = (gCodes.giftCards ? gCodes.giftCards.length : 0) + (gCodes.promoCodes ? gCodes.promoCodes.length : 0);
             setTabCount('atelier-count-gift-codes', totalCodes);

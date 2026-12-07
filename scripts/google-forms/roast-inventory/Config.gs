@@ -3,13 +3,12 @@
  */
 
 /**
- * Roaster Admin Security: Salted SHA-256 Hashes.
- * - ADMIN_PASSWORD_HASH: SHA-256(ADMIN_SALT + password)
- * - ADMIN_TOKEN_HASH:    SHA-256(ADMIN_SALT + ADMIN_PASSWORD_HASH)
+ * Roaster Admin Security: Salt for server-side SHA-256 verification.
+ * Expected hash is stored privately in Apps Script Project Settings -> Script Properties
+ * under the key ADMIN_PASSWORD_HASH (never committed to git).
+ * Generate new hashes with: node scripts/generate-admin-hash.js
  */
 var ADMIN_SALT = 'yellow-wing-roasters-auth-v1';
-var ADMIN_PASSWORD_HASH = 'fe65aec7e9795f3d9f4d55755b8c3bc82818e8955ac270c5ab5ebc09e28b3de9';
-var ADMIN_TOKEN_HASH = 'e569d07865394cf70a044cc0aa7ced6b6a3694f5f51ead58da6d6c82c32e1723';
 
 /**
  * Spreadsheet Tab Names

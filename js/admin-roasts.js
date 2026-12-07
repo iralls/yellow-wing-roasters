@@ -17,7 +17,6 @@
 
   var STORAGE_KEY = 'ywr_admin_passcode';
   var DEFAULT_SALT = 'yellow-wing-roasters-auth-v1';
-  var ADMIN_PASSWORD_HASH = 'fe65aec7e9795f3d9f4d55755b8c3bc82818e8955ac270c5ab5ebc09e28b3de9';
   var GRAMS_PER_LB = 453.592;
 
   var DIMENSION_LABELS = {
@@ -2600,19 +2599,17 @@
       if (!key) return;
       gateError.style.display = 'none';
 
-      computeBrowserHash(key).then(function (hash) {
-        if (hash !== ADMIN_PASSWORD_HASH) {
+      loadInventory(key, function (err) {
+        if (err && String(err).indexOf('Unauthorized') !== -1) {
           clearStoredKey();
-          gateError.textContent = 'Unauthorized: Invalid Admin Key.';
+          gateError.textContent = err;
           gateError.style.display = 'block';
           return;
         }
         saveKey(key);
         showDashboard();
         loadCustomerOrders(key);
-        loadInventory(key, function (err) {
-          if (!err) renderAll();
-        });
+        if (!err) renderAll();
       });
     });
 
@@ -2693,24 +2690,17 @@
       var key = passcodeInput.value.trim();
       if (!key) return;
       gateError.style.display = 'none';
-
-      computeBrowserHash(key).then(function (hash) {
-        if (hash === ADMIN_PASSWORD_HASH) {
-          localStorage.setItem(STORAGE_KEY, key);
-          showPortalDashboard();
-        } else {
-          localStorage.removeItem(STORAGE_KEY);
-          showPortalGate('Unauthorized: Invalid Admin Key.');
-        }
-      });
+      sessionStorage.setItem(STORAGE_KEY, key);
+      showPortalDashboard();
     });
 
     logoutBtn.addEventListener('click', function () {
+      sessionStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(STORAGE_KEY);
       showPortalGate();
     });
 
-    if (localStorage.getItem(STORAGE_KEY)) showPortalDashboard();
+    if (sessionStorage.getItem(STORAGE_KEY)) showPortalDashboard();
     else showPortalGate();
   }
 
@@ -2727,7 +2717,6 @@
     parseOrderLineItems: parseOrderLineItems,
     filterSelectOptions: filterSelectOptions,
     computeBrowserHash: computeBrowserHash,
-    ADMIN_PASSWORD_HASH: ADMIN_PASSWORD_HASH,
     DEFAULT_SALT: DEFAULT_SALT
   };
 });

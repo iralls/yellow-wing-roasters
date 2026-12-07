@@ -20,29 +20,27 @@ function computeAdminHash(key) {
 }
 
 /**
- * Validates a provided admin key against Script Properties override or salted SHA-256 hash.
+ * Constant-time string comparison to avoid timing leaks.
+ */
+function timingSafeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) {
+    return false;
+  }
+  var diff = 0;
+  for (var i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+/**
+ * Validates a provided plaintext admin passcode against ADMIN_PASSWORD_HASH
+ * stored privately in Apps Script Script Properties. Fails closed if unset.
  */
 function isValidAdminKey(providedKey) {
   if (!providedKey) return false;
-  var trimmed = providedKey.toString().trim();
-
-  // 1. Direct salted SHA-256 hash check (preferred: plaintext password never leaves browser)
-  if (trimmed === ADMIN_PASSWORD_HASH) {
-    return true;
-  }
-
-  // 2. Check optional Script Properties (Google Cloud secret override)
-  var storedKey = "";
-  try {
-    storedKey = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
-  } catch (err) {
-    console.warn("Could not read ADMIN_KEY from ScriptProperties: " + err.message);
-  }
-
-  if (storedKey && trimmed === storedKey.toString().trim()) {
-    return true;
-  }
-
-  // 3. Validate against salted SHA-256 hash
-  return computeAdminHash(trimmed) === ADMIN_PASSWORD_HASH;
+  var expectedHash = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD_HASH');
+  if (!expectedHash) return false;
+  var computed = computeAdminHash(providedKey);
+  return timingSafeEqual(computed, expectedHash.toString().trim().toLowerCase());
 }

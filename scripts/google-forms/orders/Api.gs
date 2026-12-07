@@ -20,80 +20,7 @@ function doGet(e) {
       return previewTpl.evaluate();
     }
 
-    // 2. Roaster Admin: List all orders with authenticated passcode
-    if (e && e.parameter && (e.parameter.action === 'admin_list' || e.parameter.adminKey)) {
-      var adminKeyParam = e.parameter.adminKey ? e.parameter.adminKey.toString().trim() : "";
-      if (!isValidAdminKey(adminKeyParam)) {
-        return createJsonResponse({ error: "Unauthorized: Invalid Admin Key" });
-      }
-
-      var adminSheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-      var adminData = adminSheet.getDataRange().getValues();
-      if (adminData.length <= 1) {
-        return createJsonResponse({ orders: [] });
-      }
-
-      var aHeaders = adminData[0];
-      var aOrderIdIdx = requireColumnIndex(aHeaders, ["Order ID", "Order #", "Order Number", "orderId"], "adminList");
-      var aManageTokenIdx = findColumnIndex(aHeaders, ["Manage Token", "Token", "Secret Token", "manageToken"]);
-      var aEmailIdx = requireColumnIndex(aHeaders, ["Email", "Email Address"], "adminList");
-      var aTimestampIdx = findColumnIndex(aHeaders, ["Timestamp"]);
-      var aNameIdx = findColumnIndex(aHeaders, ["Name", "Customer Name", "Full Name"]);
-      var aItemsIdx = findColumnIndex(aHeaders, ["Items", "Order Items", "Item"]);
-      var aTotalIdx = findColumnIndex(aHeaders, ["Total", "Price", "Cost", "Order Total"]);
-      var aDeliveryIdx = findColumnIndex(aHeaders, ["Delivery Method", "Delivery"]);
-      var aAddressIdx = findColumnIndex(aHeaders, ["Street address", "Address", "Street Address"]);
-      var aCityIdx = findColumnIndex(aHeaders, ["City"]);
-      var aStateIdx = findColumnIndex(aHeaders, ["State"]);
-      var aZipIdx = findColumnIndex(aHeaders, ["ZIP", "Zip Code", "Postal Code"]);
-      var aNotesIdx = findColumnIndex(aHeaders, ["Notes", "Order Notes", "Special Instructions"]);
-      var aStatusIdx = requireColumnIndex(aHeaders, ["Status", "Order Status"], "adminList");
-      var aStatusDetailsIdx = findColumnIndex(aHeaders, ["Status Details", "Notes / Details", "Status Note", "Status Message"]);
-
-      var allOrders = [];
-      for (var a = 1; a < adminData.length; a++) {
-        var aRow = adminData[a];
-        var oId = aRow[aOrderIdIdx] ? aRow[aOrderIdIdx].toString().trim() : "";
-        var oEmail = aRow[aEmailIdx] ? aRow[aEmailIdx].toString().trim() : "";
-        if (!oId && !oEmail) continue;
-
-        var oStatus = (aRow[aStatusIdx] && aRow[aStatusIdx].toString().trim() !== "")
-          ? aRow[aStatusIdx].toString().trim()
-          : "Received";
-        var oStatusDetails = (aStatusDetailsIdx !== -1 && aRow[aStatusDetailsIdx])
-          ? aRow[aStatusDetailsIdx].toString().trim()
-          : "";
-
-        var oTimestamp = "";
-        if (aTimestampIdx !== -1 && aRow[aTimestampIdx]) {
-          oTimestamp = aRow[aTimestampIdx] instanceof Date
-            ? aRow[aTimestampIdx].toLocaleString()
-            : aRow[aTimestampIdx].toString().trim();
-        }
-
-        allOrders.push({
-          orderId: oId,
-          token: aManageTokenIdx !== -1 && aRow[aManageTokenIdx] ? aRow[aManageTokenIdx].toString().trim() : "",
-          name: aNameIdx !== -1 && aRow[aNameIdx] ? aRow[aNameIdx].toString().trim() : "Customer",
-          email: oEmail,
-          items: aItemsIdx !== -1 && aRow[aItemsIdx] ? aRow[aItemsIdx].toString().trim() : "",
-          total: aTotalIdx !== -1 && aRow[aTotalIdx] ? aRow[aTotalIdx].toString().trim() : "",
-          deliveryMethod: aDeliveryIdx !== -1 && aRow[aDeliveryIdx] ? aRow[aDeliveryIdx].toString().trim() : "Pickup",
-          address: aAddressIdx !== -1 && aRow[aAddressIdx] ? aRow[aAddressIdx].toString().trim() : "",
-          city: aCityIdx !== -1 && aRow[aCityIdx] ? aRow[aCityIdx].toString().trim() : "",
-          state: aStateIdx !== -1 && aRow[aStateIdx] ? aRow[aStateIdx].toString().trim() : "",
-          zip: aZipIdx !== -1 && aRow[aZipIdx] ? aRow[aZipIdx].toString().trim() : "",
-          notes: aNotesIdx !== -1 && aRow[aNotesIdx] ? aRow[aNotesIdx].toString().trim() : "",
-          status: oStatus,
-          statusDetails: oStatusDetails,
-          timestamp: oTimestamp
-        });
-      }
-
-      return createJsonResponse({ orders: allOrders });
-    }
-
-    // 3. Customer Orders Lookup (Requires email + manageToken)
+    // 2. Customer Orders Lookup (Requires email + manageToken)
     var emailParam = e && e.parameter && e.parameter.email ? e.parameter.email.toString().trim().toLowerCase() : null;
     var tokenParam = e && e.parameter && e.parameter.token ? e.parameter.token.toString().trim() : null;
 
@@ -245,6 +172,67 @@ function doPost(e) {
         success: true,
         message: "If an order matches that email, we've emailed a secure link to manage it."
       });
+    }
+
+    // ACTION: ROASTER ADMIN LIST ALL ORDERS (Passcode Protected via POST)
+    if (action === 'admin_list') {
+      var listAdminKey = postData.adminKey ? postData.adminKey.toString().trim() : "";
+      if (!isValidAdminKey(listAdminKey)) {
+        return createJsonResponse({ error: "Unauthorized: Invalid Admin Key" });
+      }
+
+      if (data.length <= 1) {
+        return createJsonResponse({ orders: [] });
+      }
+
+      var aTimestampIdx = findColumnIndex(headers, ["Timestamp"]);
+      var aDeliveryIdx = findColumnIndex(headers, ["Delivery Method", "Delivery"]);
+      var aAddressIdx = findColumnIndex(headers, ["Street address", "Address", "Street Address"]);
+      var aCityIdx = findColumnIndex(headers, ["City"]);
+      var aStateIdx = findColumnIndex(headers, ["State"]);
+      var aZipIdx = findColumnIndex(headers, ["ZIP", "Zip Code", "Postal Code"]);
+
+      var allOrders = [];
+      for (var a = 1; a < data.length; a++) {
+        var aRow = data[a];
+        var oId = aRow[orderIdIdx] ? aRow[orderIdIdx].toString().trim() : "";
+        var oEmail = aRow[emailIdx] ? aRow[emailIdx].toString().trim() : "";
+        if (!oId && !oEmail) continue;
+
+        var oStatus = (aRow[statusIdx] && aRow[statusIdx].toString().trim() !== "")
+          ? aRow[statusIdx].toString().trim()
+          : "Received";
+        var oStatusDetails = (statusDetailsIdx !== -1 && aRow[statusDetailsIdx])
+          ? aRow[statusDetailsIdx].toString().trim()
+          : "";
+
+        var oTimestamp = "";
+        if (aTimestampIdx !== -1 && aRow[aTimestampIdx]) {
+          oTimestamp = aRow[aTimestampIdx] instanceof Date
+            ? aRow[aTimestampIdx].toLocaleString()
+            : aRow[aTimestampIdx].toString().trim();
+        }
+
+        allOrders.push({
+          orderId: oId,
+          token: manageTokenIdx !== -1 && aRow[manageTokenIdx] ? aRow[manageTokenIdx].toString().trim() : "",
+          name: nameIdx !== -1 && aRow[nameIdx] ? aRow[nameIdx].toString().trim() : "Customer",
+          email: oEmail,
+          items: itemsIdx !== -1 && aRow[itemsIdx] ? aRow[itemsIdx].toString().trim() : "",
+          total: totalIdx !== -1 && aRow[totalIdx] ? aRow[totalIdx].toString().trim() : "",
+          deliveryMethod: aDeliveryIdx !== -1 && aRow[aDeliveryIdx] ? aRow[aDeliveryIdx].toString().trim() : "Pickup",
+          address: aAddressIdx !== -1 && aRow[aAddressIdx] ? aRow[aAddressIdx].toString().trim() : "",
+          city: aCityIdx !== -1 && aRow[aCityIdx] ? aRow[aCityIdx].toString().trim() : "",
+          state: aStateIdx !== -1 && aRow[aStateIdx] ? aRow[aStateIdx].toString().trim() : "",
+          zip: aZipIdx !== -1 && aRow[aZipIdx] ? aRow[aZipIdx].toString().trim() : "",
+          notes: notesIdx !== -1 && aRow[notesIdx] ? aRow[notesIdx].toString().trim() : "",
+          status: oStatus,
+          statusDetails: oStatusDetails,
+          timestamp: oTimestamp
+        });
+      }
+
+      return createJsonResponse({ orders: allOrders });
     }
 
     // ACTION: ADMIN UPDATE STATUS (Roaster Passcode Protected)

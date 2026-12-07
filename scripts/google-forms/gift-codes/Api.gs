@@ -11,13 +11,95 @@ function doGet(e) {
   try {
     var action = e && e.parameter && e.parameter.action ? e.parameter.action.trim().toLowerCase() : 'validate';
 
-    // 1. ROASTER ADMIN: List all gift cards and promo codes
-    if (action === 'admin_list' || (e && e.parameter && (e.parameter.adminHash || e.parameter.adminKey))) {
-      var authKey = (e && e.parameter && (e.parameter.adminHash || e.parameter.adminKey) ? e.parameter.adminHash || e.parameter.adminKey : "").toString().trim();
-      if (!isValidAdminKey(authKey)) {
-        return createJsonResponse({ error: "Unauthorized: Invalid Admin Key" });
-      }
+    var code = e && e.parameter && e.parameter.code ? e.parameter.code.trim().toUpperCase() : '';
+    if (!code) {
+      return createJsonResponse({ valid: false, message: "No code provided." });
+    }
 
+    var giftSpreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+    var giftSheet = giftSpreadsheet.getSheetByName("ActiveCodes") || giftSpreadsheet.getActiveSheet();
+
+    // 2. CHECKOUT ACTION: REDEEM BALANCE
+    if (action === 'redeem') {
+      var amountToDeduct = parseFloat(e.parameter.amount || '0');
+      var lastColumn = giftSheet.getLastColumn();
+      var headers = giftSheet.getRange(1, 1, 1, lastColumn).getValues()[0];
+
+      var codeIndex = requireColumnIndex(headers, ["code", "gift code", "gift card code"], "redeem");
+      var valueIndex = requireColumnIndex(headers, ["value", "amount", "balance"], "redeem");
+      var typeIndex = findColumnIndex(headers, ["type", "discount type"]);
+
+      var data = giftSheet.getDataRange().getValues();
+      for (var i = 1; i < data.length; i++) {
+        var rowCode = String(data[i][codeIndex]).trim().toUpperCase();
+        if (rowCode === code) {
+          var type = (typeIndex !== -1 && typeIndex < data[i].length)
+            ? String(data[i][typeIndex]).trim().toLowerCase()
+            : "flat";
+          var currentVal = parseFloat(data[i][valueIndex]) || 0;
+
+          if (type === "flat") {
+            var newVal = Math.max(0, currentVal - amountToDeduct);
+            giftSheet.getRange(i + 1, valueIndex + 1).setValue(newVal);
+            return createJsonResponse({ success: true, remaining: newVal });
+          } else {
+            return createJsonResponse({ success: true, message: "Percentage code applied; no balance deduction needed." });
+          }
+        }
+      }
+      return createJsonResponse({ success: false, message: "Code not found in Gifting sheet." });
+    }
+
+    // 3. CHECKOUT ACTION: VALIDATE CODE
+    var result = lookupCodeInSheet(giftSheet, code);
+    if (result.found) {
+      return createJsonResponse(result.data);
+    }
+
+    // Fall back to General Discounts Spreadsheet ("Discount Codes" sheet tab)
+    try {
+      var generalSpreadsheet = SpreadsheetApp.openById(GENERAL_DISCOUNTS_SPREADSHEET_ID);
+      var generalSheet = generalSpreadsheet.getSheetByName("Discount Codes") || generalSpreadsheet.getSheets()[0];
+      var generalResult = lookupCodeInSheet(generalSheet, code);
+      if (generalResult.found) {
+        return createJsonResponse(generalResult.data);
+      }
+    } catch (err) {
+      console.warn("Could not query general discounts spreadsheet: " + err.message);
+    }
+
+    return createJsonResponse({ valid: false, message: "Invalid discount/gift code." });
+  } catch (err) {
+    console.error("gift-codes doGet Error: " + err.message + "\n" + err.stack);
+    return createJsonResponse({ valid: false, error: err.message });
+  }
+}
+
+/**
+ * Handles Web App POST requests (Roaster Admin Code Updates, Creations, Email Resends).
+ */
+function doPost(e) {
+  try {
+    var postData;
+    try {
+      postData = JSON.parse(e.postData.contents);
+    } catch (parseErr) {
+      postData = e.parameter;
+    }
+
+    if (!postData) {
+      return createJsonResponse({ error: "Missing POST request body" });
+    }
+
+    var authKey = (postData.adminKey || "").toString().trim();
+    if (!isValidAdminKey(authKey)) {
+      return createJsonResponse({ error: "Unauthorized: Invalid Admin Key" });
+    }
+
+    var action = postData.action;
+
+    // ACTION: ROASTER ADMIN LIST ALL GIFT CARDS & PROMO CODES
+    if (action === 'admin_list') {
       var giftSpreadsheet = SpreadsheetApp.getActiveSpreadsheet();
       var activeCodesSheet = giftSpreadsheet.getSheetByName("ActiveCodes") || giftSpreadsheet.getActiveSheet();
 
@@ -182,93 +264,6 @@ function doGet(e) {
         promoCodes: promoCodes
       });
     }
-
-    var code = e && e.parameter && e.parameter.code ? e.parameter.code.trim().toUpperCase() : '';
-    if (!code) {
-      return createJsonResponse({ valid: false, message: "No code provided." });
-    }
-
-    var giftSpreadsheet = SpreadsheetApp.getActiveSpreadsheet();
-    var giftSheet = giftSpreadsheet.getSheetByName("ActiveCodes") || giftSpreadsheet.getActiveSheet();
-
-    // 2. CHECKOUT ACTION: REDEEM BALANCE
-    if (action === 'redeem') {
-      var amountToDeduct = parseFloat(e.parameter.amount || '0');
-      var lastColumn = giftSheet.getLastColumn();
-      var headers = giftSheet.getRange(1, 1, 1, lastColumn).getValues()[0];
-
-      var codeIndex = requireColumnIndex(headers, ["code", "gift code", "gift card code"], "redeem");
-      var valueIndex = requireColumnIndex(headers, ["value", "amount", "balance"], "redeem");
-      var typeIndex = findColumnIndex(headers, ["type", "discount type"]);
-
-      var data = giftSheet.getDataRange().getValues();
-      for (var i = 1; i < data.length; i++) {
-        var rowCode = String(data[i][codeIndex]).trim().toUpperCase();
-        if (rowCode === code) {
-          var type = (typeIndex !== -1 && typeIndex < data[i].length)
-            ? String(data[i][typeIndex]).trim().toLowerCase()
-            : "flat";
-          var currentVal = parseFloat(data[i][valueIndex]) || 0;
-
-          if (type === "flat") {
-            var newVal = Math.max(0, currentVal - amountToDeduct);
-            giftSheet.getRange(i + 1, valueIndex + 1).setValue(newVal);
-            return createJsonResponse({ success: true, remaining: newVal });
-          } else {
-            return createJsonResponse({ success: true, message: "Percentage code applied; no balance deduction needed." });
-          }
-        }
-      }
-      return createJsonResponse({ success: false, message: "Code not found in Gifting sheet." });
-    }
-
-    // 3. CHECKOUT ACTION: VALIDATE CODE
-    var result = lookupCodeInSheet(giftSheet, code);
-    if (result.found) {
-      return createJsonResponse(result.data);
-    }
-
-    // Fall back to General Discounts Spreadsheet ("Discount Codes" sheet tab)
-    try {
-      var generalSpreadsheet = SpreadsheetApp.openById(GENERAL_DISCOUNTS_SPREADSHEET_ID);
-      var generalSheet = generalSpreadsheet.getSheetByName("Discount Codes") || generalSpreadsheet.getSheets()[0];
-      var generalResult = lookupCodeInSheet(generalSheet, code);
-      if (generalResult.found) {
-        return createJsonResponse(generalResult.data);
-      }
-    } catch (err) {
-      console.warn("Could not query general discounts spreadsheet: " + err.message);
-    }
-
-    return createJsonResponse({ valid: false, message: "Invalid discount/gift code." });
-  } catch (err) {
-    console.error("gift-codes doGet Error: " + err.message + "\n" + err.stack);
-    return createJsonResponse({ valid: false, error: err.message });
-  }
-}
-
-/**
- * Handles Web App POST requests (Roaster Admin Code Updates, Creations, Email Resends).
- */
-function doPost(e) {
-  try {
-    var postData;
-    try {
-      postData = JSON.parse(e.postData.contents);
-    } catch (parseErr) {
-      postData = e.parameter;
-    }
-
-    if (!postData) {
-      return createJsonResponse({ error: "Missing POST request body" });
-    }
-
-    var authKey = (postData.adminHash || postData.adminKey || "").toString().trim();
-    if (!isValidAdminKey(authKey)) {
-      return createJsonResponse({ error: "Unauthorized: Invalid Admin Key" });
-    }
-
-    var action = postData.action;
 
     // ACTION: ADMIN UPDATE CODE
     if (action === 'admin_update_code') {
