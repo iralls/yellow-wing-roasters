@@ -9,7 +9,34 @@ intro: "Established in 2026, Yellow Wing Roasters is a small-batch coffee roaste
 ---
 
 <div class="hst-drawers hst-drawers--compact">
+  {% if site.data.charities.size > 0 %}
   <div class="hst-drawer open">
+    <button type="button" class="hst-drawer-head">Giving Back &amp; Supporting Local</button>
+    <div class="hst-drawer-body">
+      We strive to support local businesses whenever possible, which is why we prefer to source our green coffee from local distributors such as <a href="https://www.roastmasters.com/" target="_blank" rel="noopener noreferrer">Roastmasters</a>. Each month, we also donate a portion of proceeds to a charity or community organization &mdash; see the organizations we support below.
+      <div class="about-charity__archive">
+        <div class="about-charity__archive-head">Monthly Charity Archive</div>
+        <ul class="about-charity__archive-list">
+          {% for c in site.data.charities %}
+            <li>
+              <div class="about-charity__archive-info">
+                <span class="about-charity__archive-month">{{ c.month_label }}</span>
+                <a href="{{ c.donate_url | default: c.url }}" target="_blank" rel="noopener noreferrer">{{ c.name }}</a>{% if forloop.first %} <span class="about-charity__archive-tag">Current</span>{% endif %}
+              </div>
+              {% if c.logo %}
+                <a href="{{ c.donate_url | default: c.url }}" target="_blank" rel="noopener noreferrer" class="about-charity__archive-logo">
+                  <img src="{{ '/images/' | append: c.logo | relative_url }}" alt="{{ c.name | escape }}">
+                </a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="hst-drawer">
     <button type="button" class="hst-drawer-head">Community &amp; Partner Roasts</button>
     <div class="hst-drawer-body">
       We're eager to collaborate with local businesses, gyms, clubs, and community organizations to craft custom blends and exclusive roast profiles. Explore our <a href="{{ '/partners/' | relative_url }}">Partner Roasts</a> to see what we can create together.

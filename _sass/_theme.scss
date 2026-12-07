@@ -856,3 +856,78 @@ img { display: block; max-width: 100%; }
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* About Us — Giving Back Archive */
+.about-charity__archive {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ywr-rule);
+}
+
+.about-charity__archive-head {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ywr-muted);
+  margin: 0 0 0.6rem;
+}
+
+.about-charity__archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+}
+
+.about-charity__archive-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.about-charity__archive-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+}
+
+.about-charity__archive-logo {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.about-charity__archive-logo img {
+  max-width: 110px;
+  max-height: 32px;
+  width: auto;
+  height: auto;
+  display: block;
+}
+
+.about-charity__archive-month {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ywr-muted);
+  min-width: 7.5rem;
+}
+
+.about-charity__archive-list a {
+  color: var(--ywr-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-charity__archive-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ywr-muted);
+}
