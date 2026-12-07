@@ -7,5 +7,7 @@ exclude_statuses:
   - flown_south
   - archived
   - incubating
+extra_pages:
+  - /nestlings/
 permalink: /shop/
 ---

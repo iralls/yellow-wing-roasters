@@ -22,6 +22,39 @@ local_delivery_towns:
   - "East Haven"
   - "Northford"
 
+# Nestlings Single Origin Menu (12oz Only)
+nestlings_beans:
+  - name: "Brazil Cerrado"
+    region: "Cerrado Mineiro, Brazil"
+    roast_level: 3
+    notes: "clean, smooth, nutty-chocolate"
+    description: "Clean, smooth, and rich with low acidity and a sweet nutty-chocolate profile — approachable solo or as a blend base."
+  - name: "Bolivia Organic de Apolo"
+    region: "Apolo, La Paz"
+    roast_level: 4
+    notes: "dark chocolate, citrus, brown sugar"
+    description: "High-grown organic Bolivian lot with sweet dark chocolate, gentle citric brightness, and a smooth, creamy body."
+  - name: "Ethiopian Guji Natural Org. Gr. 1"
+    region: "Shakiso, Guji Zone"
+    roast_level: 2
+    notes: "stone fruit, citrus, floral, spiced chocolate"
+    description: "Organic Grade 1 natural from Kayon Mountain Farm in Shakiso — stone fruit, citrus, floral highlights, and spiced chocolate with a jammy body."
+  - name: "Guatemala Huehuetenango"
+    region: "San Mateo, Huehuetenango"
+    roast_level: 3
+    notes: "deep chocolate, fudge, orange zest, cola finish"
+    description: "Washed SHB EP lot from CICONA smallholders in San Mateo Ixtatán, Huehuetenango — round and fudgy at medium roast with deep chocolate, malt, and a cola-like sweetness."
+  - name: "Kenya AB Ichamama"
+    region: "Nyeri, Kenya"
+    roast_level: 1
+    notes: "pomegranate, blackberry jam, blackcurrant, crisp finish"
+    description: "High-grown Kenyan lot with vibrant dark fruit — pomegranate, blackberry jam, and blackcurrant — and a crisp, lively finish."
+  - name: "Brazil Legender Peaberry"
+    region: "Machado, Sul de Minas"
+    roast_level: 3
+    notes: "dark chocolate, toasted almonds"
+    description: "Dense, viscous natural peaberry from Machado, Sul de Minas with rich dark chocolate and toasted almond sweetness."
+
 # Centralized Google Forms Endpoints & Form Entries
 google_forms:
   order:
