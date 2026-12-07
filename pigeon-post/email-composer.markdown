@@ -28,6 +28,9 @@ custom_css: email-composer.css
         <button type="button" role="radio" aria-checked="false" class="pp-mode-btn" data-mode="welcome">
           Welcome
         </button>
+        <button type="button" role="radio" aria-checked="false" class="pp-mode-btn" data-mode="welcome5">
+          Welcome5
+        </button>
         <button type="button" role="radio" aria-checked="false" class="pp-mode-btn" data-mode="holiday_gifts">
           Holiday Gifts
         </button>

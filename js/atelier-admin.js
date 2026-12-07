@@ -826,7 +826,7 @@
 
     function getStoredKey() {
       try {
-        return sessionStorage.getItem(STORAGE_KEY) || '';
+        return localStorage.getItem(STORAGE_KEY) || '';
       } catch (e) {
         return '';
       }
@@ -834,14 +834,12 @@
 
     function saveKey(k) {
       try {
-        sessionStorage.setItem(STORAGE_KEY, k);
-        localStorage.removeItem(STORAGE_KEY);
+        localStorage.setItem(STORAGE_KEY, k);
       } catch (e) {}
     }
 
     function clearStoredKey() {
       try {
-        sessionStorage.removeItem(STORAGE_KEY);
         localStorage.removeItem(STORAGE_KEY);
       } catch (e) {}
     }
@@ -3826,6 +3824,12 @@
         showGate();
       });
     }
+
+    window.addEventListener('storage', function (e) {
+      if (e.key === STORAGE_KEY && !e.newValue) {
+        showGate();
+      }
+    });
 
     function showGate(err) {
       if (gateEl) gateEl.style.display = 'block';

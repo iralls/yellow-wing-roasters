@@ -1069,10 +1069,11 @@ tbody tr.roast-admin-row--under-2lb:hover td {
 }
 
 .pp-mode-group {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.35rem;
   width: 100%;
-  max-width: 32rem;
   background: #f6f2ea;
   padding: 0.35rem;
   border-radius: 0;
@@ -1080,8 +1081,9 @@ tbody tr.roast-admin-row--under-2lb:hover td {
 }
 
 .pp-mode-btn {
-  flex: 1;
-  padding: 0.55rem 1.1rem;
+  flex: 1 1 auto;
+  white-space: nowrap;
+  padding: 0.55rem 0.95rem;
   font-family: var(--admin-font);
   font-size: 0.82rem;
   font-weight: 600;

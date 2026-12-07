@@ -505,6 +505,64 @@
       );
     }
 
+    function renderWelcome5BodyHtml(introText) {
+      var introHtml = '';
+      if (introText && introText.trim()) {
+        introHtml =
+          '<p style="max-width: 420px; margin: 0 auto 16px; font-family: \'Figtree\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.75; color: #1d1d1b;">' +
+            escapeHtml(introText.trim()).replace(/\n/g, '<br>') +
+          '</p>';
+      }
+
+      var badgeStyle = badgeColors.just_hatched;
+
+      return (
+        '<div style="background-color: #fcfbfa; padding: 40px 20px; font-family: \'Figtree\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; color: #1d1d1b; text-align: center;">' +
+          '<div style="max-width: 520px; margin: 0 auto;">' +
+            renderBrandLockupHtml() +
+
+            '<div style="margin: 0 auto 22px;">' +
+              '<a href="' + escapeHtml(siteUrl) + '/shop/?code=WELCOME5" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: inline-block;">' +
+                '<img src="' + escapeHtml(siteUrl) + '/images/audubon-pigeon-post-transparent.png" height="175" alt="Thank You — ' + escapeHtml(siteTitle) + '" style="height: 175px; max-width: 230px; width: auto; display: block; margin: 0 auto;" />' +
+              '</a>' +
+            '</div>' +
+
+            '<div style="margin-bottom: 10px;">' +
+              '<span style="display: inline-block; background-color: ' + badgeStyle.background + '; color: ' + badgeStyle.color + '; font-family: \'Figtree\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; padding: 3px 12px; border-radius: 0;">' +
+                'First Order Thank You' +
+              '</span>' +
+            '</div>' +
+
+            '<h1 style="font-family: \'Figtree\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; font-size: 34px; font-weight: 300; color: #1d1d1b; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 6px;">' +
+              'Enjoy $5 Off Your Next Bag' +
+            '</h1>' +
+            '<div style="font-family: \'Figtree\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; color: #7a7974; line-height: 1.55; margin: 0 auto 24px;">' +
+              'Thanks for Trying ' + escapeHtml(siteTitle) +
+            '</div>' +
+
+            introHtml +
+
+            '<p style="max-width: 420px; margin: 0 auto 26px; font-family: \'Figtree\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.75; color: #1d1d1b;">' +
+              'Thank you for placing your first order with us! We hope you\'re loving your coffee. Whenever you\'re ready for your next roast, take $5 off with the code below.' +
+            '</p>' +
+
+            '<div style="background-color: #f6f3ef; border: 1px solid #e8e4db; max-width: 360px; margin: 0 auto 28px; padding: 20px 24px; border-radius: 0;">' +
+              '<div style="font-family: \'Figtree\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #7a7974; margin-bottom: 8px;">Promo Code &mdash; $5 Off</div>' +
+              '<div style="font-family: \'SF Mono\', Menlo, Monaco, Consolas, monospace; font-size: 22px; font-weight: 600; letter-spacing: 0.14em; color: #1d1d1b;">WELCOME5</div>' +
+            '</div>' +
+
+            '<div style="margin-bottom: 24px;">' +
+              '<a href="' + escapeHtml(siteUrl) + '/shop/?code=WELCOME5" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #1d1d1b; color: #ffffff !important; font-family: \'Figtree\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; padding: 14px 28px; border-radius: 0;">' +
+                'Shop with WELCOME5 &rarr;' +
+              '</a>' +
+            '</div>' +
+
+            renderFooterHtml() +
+          '</div>' +
+        '</div>'
+      );
+    }
+
     function renderHolidayPromoBodyHtml(introText) {
       var introHtml = '';
       if (introText && introText.trim()) {
@@ -746,6 +804,25 @@
       return lines.join('\n');
     }
 
+    function renderWelcome5PlainText(introText) {
+      var lines = ['FIRST ORDER THANK YOU — ENJOY $5 OFF YOUR NEXT BAG', ''];
+      if (introText && introText.trim()) {
+        lines.push(introText.trim(), '');
+      }
+      lines.push(
+        "Thank you for placing your first order with us! We hope you're loving your coffee. Whenever you're ready for your next roast, take $5 off with the code below.",
+        '',
+        'Promo Code ($5 Off): WELCOME5',
+        '',
+        'Shop with WELCOME5: ' + siteUrl + '/shop/?code=WELCOME5',
+        '',
+        'Chirp,',
+        siteTitle,
+        siteUrl + ' | ' + roasterEmail
+      );
+      return lines.join('\n');
+    }
+
     function renderHolidayPromoPlainText(introText) {
       var lines = ['HOLIDAY PROMO — HOLIDAY COFFEE SAVINGS', ''];
       if (introText && introText.trim()) {
@@ -818,6 +895,14 @@
           defaultSubject: 'Happy Holidays from ' + siteTitle,
           bodyHtml: renderHolidayGiftsBodyHtml(introInput.value),
           plainText: renderHolidayGiftsPlainText(introInput.value)
+        };
+      }
+
+      if (currentMode === 'welcome5') {
+        return {
+          defaultSubject: 'Thank you for your first order — $5 off with WELCOME5',
+          bodyHtml: renderWelcome5BodyHtml(introInput.value),
+          plainText: renderWelcome5PlainText(introInput.value)
         };
       }
 
