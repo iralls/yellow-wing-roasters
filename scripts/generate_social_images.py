@@ -27,8 +27,9 @@ COLOR_MUTED = (122, 121, 116)    # #7a7974 (--ywr-muted)
 COLOR_LIGHT_TEXT = (252, 251, 250)
 COLOR_MUTED_LIGHT = (180, 179, 174)
 
-# Local font path
+# Local font paths
 FONT_FIGTREE = "fonts/figtree-latin.woff2"
+FONT_AMATIC = "fonts/amatic-sc-latin-700.woff2"
 
 # Output directory
 OUTPUT_DIR = "images/social"
@@ -45,8 +46,7 @@ def get_feather_source():
     raise FileNotFoundError("Could not locate audubon-feather-transparent.png")
 
 def get_fonts(title_size, sub_size, tag_size):
-    f_title = ImageFont.truetype(FONT_FIGTREE, title_size)
-    f_title.set_variation_by_axes([400])
+    f_title = ImageFont.truetype(FONT_AMATIC, int(round(title_size * 1.42)))
 
     f_sub = ImageFont.truetype(FONT_FIGTREE, sub_size)
     f_sub.set_variation_by_axes([500])
@@ -101,10 +101,10 @@ def create_portrait_post(feather, output_path, bg_color=BG_CREAM, dark_mode=Fals
     sub_col = COLOR_LIGHT_TEXT if dark_mode else COLOR_DARK
     tag_col = COLOR_MUTED_LIGHT if dark_mode else COLOR_MUTED
     
-    text_y = start_y + target_h + 50
-    render_spaced_text(draw, "YELLOW WING", 540, text_y, f_title, gold_col, tracking=10)
-    render_spaced_text(draw, "ROASTERS", 540, text_y + 75, f_sub, sub_col, tracking=16)
-    draw.text((540, text_y + 140), "Wake up with a chirp", font=f_tag, fill=tag_col, anchor="mt")
+    text_y = start_y + target_h + 36
+    render_spaced_text(draw, "YELLOW WING", 540, text_y, f_title, gold_col, tracking=8)
+    render_spaced_text(draw, "ROASTERS", 540, text_y + 94, f_sub, sub_col, tracking=16)
+    draw.text((540, text_y + 158), "Wake up with a chirp", font=f_tag, fill=tag_col, anchor="mt")
     
     img.save(output_path, "PNG", optimize=True)
     print(f"  ✓ {output_path} (1080x1350)")
@@ -125,10 +125,10 @@ def create_square_post(feather, output_path, bg_color=BG_CREAM, dark_mode=False)
     sub_col = COLOR_LIGHT_TEXT if dark_mode else COLOR_DARK
     tag_col = COLOR_MUTED_LIGHT if dark_mode else COLOR_MUTED
     
-    text_y = start_y + target_h + 40
-    render_spaced_text(draw, "YELLOW WING", 540, text_y, f_title, gold_col, tracking=8)
-    render_spaced_text(draw, "ROASTERS", 540, text_y + 64, f_sub, sub_col, tracking=14)
-    draw.text((540, text_y + 118), "Wake up with a chirp", font=f_tag, fill=tag_col, anchor="mt")
+    text_y = start_y + target_h + 28
+    render_spaced_text(draw, "YELLOW WING", 540, text_y, f_title, gold_col, tracking=6)
+    render_spaced_text(draw, "ROASTERS", 540, text_y + 80, f_sub, sub_col, tracking=14)
+    draw.text((540, text_y + 134), "Wake up with a chirp", font=f_tag, fill=tag_col, anchor="mt")
     
     img.save(output_path, "PNG", optimize=True)
     print(f"  ✓ {output_path} (1080x1080)")
@@ -149,10 +149,10 @@ def create_story(feather, output_path, bg_color=BG_CREAM, dark_mode=False):
     sub_col = COLOR_LIGHT_TEXT if dark_mode else COLOR_DARK
     tag_col = COLOR_MUTED_LIGHT if dark_mode else COLOR_MUTED
     
-    text_y = start_y + target_h + 60
-    render_spaced_text(draw, "YELLOW WING", 540, text_y, f_title, gold_col, tracking=10)
-    render_spaced_text(draw, "ROASTERS", 540, text_y + 80, f_sub, sub_col, tracking=16)
-    draw.text((540, text_y + 148), "Wake up with a chirp", font=f_tag, fill=tag_col, anchor="mt")
+    text_y = start_y + target_h + 44
+    render_spaced_text(draw, "YELLOW WING", 540, text_y, f_title, gold_col, tracking=8)
+    render_spaced_text(draw, "ROASTERS", 540, text_y + 100, f_sub, sub_col, tracking=16)
+    draw.text((540, text_y + 168), "Wake up with a chirp", font=f_tag, fill=tag_col, anchor="mt")
     
     img.save(output_path, "PNG", optimize=True)
     print(f"  ✓ {output_path} (1080x1920)")
@@ -173,10 +173,10 @@ def create_og_card(feather, output_path, bg_color=BG_CREAM, dark_mode=False):
     sub_col = COLOR_LIGHT_TEXT if dark_mode else COLOR_DARK
     tag_col = COLOR_MUTED_LIGHT if dark_mode else COLOR_MUTED
     
-    text_y = start_y + target_h + 28
-    render_spaced_text(draw, "YELLOW WING", 600, text_y, f_title, gold_col, tracking=7)
-    render_spaced_text(draw, "ROASTERS", 600, text_y + 52, f_sub, sub_col, tracking=13)
-    draw.text((600, text_y + 98), "Wake up with a chirp", font=f_tag, fill=tag_col, anchor="mt")
+    text_y = start_y + target_h + 18
+    render_spaced_text(draw, "YELLOW WING", 600, text_y, f_title, gold_col, tracking=5)
+    render_spaced_text(draw, "ROASTERS", 600, text_y + 66, f_sub, sub_col, tracking=13)
+    draw.text((600, text_y + 112), "Wake up with a chirp", font=f_tag, fill=tag_col, anchor="mt")
     
     img.save(output_path, "PNG", optimize=True)
     print(f"  ✓ {output_path} (1200x630)")
