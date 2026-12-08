@@ -1,7 +1,6 @@
 ---
 layout: menu-item
 title: "BYOB — Book Your Own Bootcamp"
-subtitle: "Book your own bootcamp"
 intro: "Want to step behind the roaster yourself? Pick any 12oz single-origin coffee, bring up to three people total, and join us for a personalized, hands-on roasting session."
 slug: book-your-own-bootcamp
 category: custom

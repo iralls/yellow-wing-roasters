@@ -1,14 +1,13 @@
 ---
 layout: menu-item
 title: "BYOB — Build Your Own Blend"
-subtitle: "Build Your Own Blend"
 intro: "Combine up to three varieties of green beans, select individual roast levels and percentage ratios, and design a custom coffee profile exactly to your taste."
 slug: build-your-own-blend
 category: custom
 order: 1
 permalink: /roasts/build-your-own-blend/
 price: 32
-overlay_notes: "Formulate up to three varieties with individual roast degrees"
+overlay_notes: "Craft a blend of up to three varieties with individual roast levels"
 shop_meta: "Custom Batch"
 mascot_file: build-a-bird-transparent.png
 mascot_alt: "Build Your Own Blend mascot"

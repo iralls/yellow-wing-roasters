@@ -145,7 +145,6 @@ custom_css: email-composer.css
         {{ c.slug | jsonify }}: {
           slug: {{ c.slug | jsonify }},
           title: {{ c.title | jsonify }},
-          subtitle: {{ c.subtitle | jsonify }},
           category: {{ c.category | jsonify }},
           overlayNotes: {{ c.overlay_notes | capitalize | jsonify }},
           intro: {{ c.intro | strip | jsonify }},

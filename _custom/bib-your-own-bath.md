@@ -2,7 +2,6 @@
 layout: default
 published: false
 title: "BYOB — Bib Your Own Bath"
-subtitle: "Bib your own bath"
 intro: "Ready to slurp like a pro? Tie on a bib, step up to the cupping table with up to five people, and join us for a guided sensory tasting flight across our favorite origins, processing methods, and roast profiles."
 slug: bib-your-own-bath
 category: custom
@@ -46,9 +45,8 @@ custom_css: custom-roasts.css
       <span class="sleek-detail-cat-badge">CUSTOM</span>
     </div>
 
-    <!-- Title & Subtitle -->
+    <!-- Title -->
     <h1 class="sleek-detail-title">{{ page.title }}</h1>
-    <div class="sleek-detail-subtitle">{{ page.subtitle }}</div>
 
     <!-- Descriptor Banner -->
     <div class="sleek-detail-tasting-banner">

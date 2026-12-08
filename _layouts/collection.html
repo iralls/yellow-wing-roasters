@@ -31,7 +31,7 @@ layout: default
         {% assign rl_info = site.data.roast_levels[item.roast_level] %}
       {% endif %}
       {% assign meta_label = item.roast_label | default: item.shop_meta | default: page.default_meta %}
-      {% assign sub_copy = item.tasting_notes | default: item.shop_notes | default: item.subtitle | default: item.intro %}
+      {% assign sub_copy = item.tasting_notes | default: item.shop_notes | default: item.overlay_notes | default: item.subtitle | default: item.intro %}
 
       {% capture price_html %}
         {% if item.price[default_bag_size] %}

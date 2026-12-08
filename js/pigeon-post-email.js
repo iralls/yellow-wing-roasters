@@ -325,7 +325,7 @@
             '<!-- Primary Pill CTA -->' +
             '<div style="margin-bottom: 40px;">' +
               '<a href="' + escapeHtml(customItem.customUrl) + '" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #1d1d1b; color: #ffffff !important; font-family: \'Figtree\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; font-weight: 500; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; padding: 14px 28px; border-radius: 0;">' +
-                'Explore ' + escapeHtml(customItem.subtitle) + ' &rarr;' +
+                'Explore ' + escapeHtml(customItem.title.replace('BYOB — ', '')) + ' &rarr;' +
               '</a>' +
             '</div>' +
 
@@ -749,7 +749,7 @@
       lines.push(
         customItem.intro,
         '',
-        'Explore ' + customItem.subtitle + ': ' + customItem.customUrl,
+        'Explore ' + customItem.title.replace('BYOB — ', '') + ': ' + customItem.customUrl,
         '',
         'Chirp,',
         siteTitle

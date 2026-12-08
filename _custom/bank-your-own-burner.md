@@ -1,7 +1,6 @@
 ---
 layout: menu-item
 title: "BYOB — Bank Your Own Burner"
-subtitle: "Bank your own burner"
 intro: "Love one of our single-origin coffees, but want to explore it at a different roast level? Pick any of our available single-origin beans, choose your desired roast level from City to Vienna, and we'll custom-fire it fresh to order."
 slug: bank-your-own-burner
 category: custom
