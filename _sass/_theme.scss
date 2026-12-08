@@ -6,6 +6,22 @@
   src: url('../fonts/figtree-latin.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'Amatic SC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/amatic-sc-latin-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Amatic SC';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/amatic-sc-latin-700.woff2') format('woff2');
+}
+
 :root {
   --ywr-bg: #fcfbfa;
   --ywr-surface: #f6f3ef;
@@ -15,6 +31,7 @@
   --ywr-rule: rgba(29, 29, 27, 0.09);
   --ywr-sale: #a63a2b;
   --ywr-font: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ywr-display: 'Amatic SC', var(--ywr-font);
   --hst-bg: var(--ywr-bg);
   --hst-card-bg: var(--ywr-surface);
   --hst-border: var(--ywr-rule);
@@ -161,7 +178,7 @@ img { display: block; max-width: 100%; }
   text-decoration: none;
 }
 
-.ywr-logo img { height: 46px; width: auto; }
+.ywr-logo img { height: 54px; width: auto; }
 
 .ywr-logo__text {
   display: flex;
@@ -172,12 +189,13 @@ img { display: block; max-width: 100%; }
 }
 
 .ywr-logo__top {
-  font-size: 1.45rem;
-  font-weight: 400;
+  font-family: var(--ywr-display);
+  font-size: 2rem;
+  font-weight: 700;
   color: #f0c838;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  line-height: 1.05;
+  line-height: 0.95;
 }
 
 .ywr-logo__bottom {
@@ -196,8 +214,9 @@ img { display: block; max-width: 100%; }
 }
 
 .ywr-shop-head h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 300;
+  font-family: var(--ywr-display);
+  font-size: clamp(2.8rem, 5.5vw, 4rem);
+  font-weight: 700;
   margin: 0;
 }
 
@@ -246,7 +265,7 @@ img { display: block; max-width: 100%; }
   margin-bottom: 0.6rem;
 }
 
-.ywr-piece__meta h2 { font-size: 1.5rem; font-weight: 400; margin: 0 0 0.5rem; }
+.ywr-piece__meta h2 { font-family: var(--ywr-display); font-size: 2.3rem; font-weight: 700; margin: 0 0 0.45rem; line-height: 1.05; }
 .ywr-piece__meta p { color: var(--ywr-muted); margin: 0 0 1rem; }
 .ywr-piece__meta span { font-size: 0.88rem; letter-spacing: 0.06em; }
 .ywr-piece__meta s { color: var(--ywr-muted); font-weight: 400; margin-right: 0.25rem; }
@@ -433,10 +452,11 @@ img { display: block; max-width: 100%; }
   align-items: center;
 }
 .ywr-hero h1 {
-  font-weight: 400;
-  font-size: clamp(2.4rem, 5vw, 4rem);
-  letter-spacing: -0.02em;
-  line-height: 1.08;
+  font-family: var(--ywr-display);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 6.5vw, 5.2rem);
+  letter-spacing: 0.01em;
+  line-height: 1.02;
   margin: 0 0 1.25rem;
   color: var(--ywr-ink);
 }
@@ -477,7 +497,7 @@ img { display: block; max-width: 100%; }
 .ywr-band-media { display: flex; align-items: center; justify-content: center; padding: 1.5rem; }
 .ywr-band-media img { max-height: 300px; width: auto; object-fit: contain; }
 .ywr-band-copy { display: flex; flex-direction: column; align-items: flex-start; }
-.ywr-band h2 { font-weight: 400; font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin: 0 0 0.85rem; color: var(--ywr-ink); }
+.ywr-band h2 { font-family: var(--ywr-display); font-weight: 700; font-size: clamp(2.3rem, 4.2vw, 3.2rem); line-height: 1.05; margin: 0 0 0.85rem; color: var(--ywr-ink); }
 .ywr-band p { color: var(--ywr-muted); line-height: 1.85; max-width: 42ch; margin: 0 0 1.85rem; }
 .ywr-note { border-top: 1px solid var(--ywr-rule); padding: 1rem 0; width: 100%; max-width: 44ch; }
 .ywr-note:last-child { border-bottom: 1px solid var(--ywr-rule); }
@@ -488,7 +508,7 @@ img { display: block; max-width: 100%; }
 .ctd-wrap { max-width: 680px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) 20px 5rem; text-align: center; }
 .ctd-plate { background: var(--ywr-surface); aspect-ratio: 1 / 1; max-width: 340px; margin: 1.5rem auto 2rem; display: flex; align-items: center; justify-content: center; padding: 2.5rem; }
 .ctd-plate img { max-height: 80%; object-fit: contain; }
-.ctd-title { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 300; margin: 0 0 0.65rem; }
+.ctd-title { font-family: var(--ywr-display); font-size: clamp(2.8rem, 6vw, 4rem); font-weight: 700; line-height: 1.05; margin: 0 0 0.65rem; }
 .ctd-price { font-size: 1.1rem; font-weight: 400; letter-spacing: 0.06em; margin-bottom: 1.25rem; color: var(--ywr-ink); }
 .ctd-intro { color: var(--ywr-muted); line-height: 1.8; margin: 0 auto 2.25rem; max-width: 52ch; }
 .ctd-notes { border-top: 1px solid var(--ywr-rule); margin-top: 2.5rem; padding-top: 2rem; text-align: left; display: flex; flex-direction: column; gap: 1.5rem; color: var(--ywr-muted); font-size: 0.94rem; line-height: 1.75; }
@@ -513,7 +533,7 @@ img { display: block; max-width: 100%; }
 /* Cart & Checkout */
 .ywr-cart-wrap { max-width: 1120px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) clamp(20px, 4vw, 56px) 5rem; }
 .ywr-cart-head { text-align: center; margin-bottom: clamp(2rem, 5vw, 3.25rem); }
-.ywr-cart-head h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; margin: 0; }
+.ywr-cart-head h1 { font-family: var(--ywr-display); font-size: clamp(2.8rem, 5.5vw, 4rem); font-weight: 700; margin: 0; }
 .ywr-cart-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: start; }
 @media (min-width: 860px) { .ywr-cart-grid { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; } }
 .ywr-cart-card { background: var(--ywr-surface); border: 1px solid var(--ywr-rule); padding: 2rem; }

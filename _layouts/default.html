@@ -6,6 +6,7 @@
   {% seo %}
   <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon.png' | relative_url }}">
   <link rel="preload" href="{{ '/fonts/figtree-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/fonts/amatic-sc-latin-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   {% if page.custom_css %}
     <link rel="stylesheet" href="{{ '/css/pages/' | append: page.custom_css | relative_url }}?v={{ site.time | date: '%s' }}">
   {% endif %}
