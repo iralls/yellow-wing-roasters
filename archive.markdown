@@ -23,7 +23,11 @@ subtitle: "Past single-origin releases and seasonal roasts that have flown south
           <img src="{{ '/images/' | append: r.mascot_file | relative_url }}" alt="{{ r.title | escape }}" loading="lazy">
         </div>
         <div class="ywr-piece__meta">
-          <div class="ywr-num">{% if idx < 10 %}0{% endif %}{{ idx }} &middot; Archived Single Origin</div>
+          {% assign arc_date = nil %}
+          {% if r.history.first.date %}
+            {% assign arc_date = r.history.first.date | append: "-01" | date: "%b %Y" %}
+          {% endif %}
+          <div class="ywr-num">{% if idx < 10 %}0{% endif %}{{ idx }} &middot; Archived Single Origin{% if r.subtitle %} &middot; {{ r.subtitle }}{% endif %}{% if arc_date %} &middot; {{ arc_date }}{% endif %}</div>
           <h2>{{ r.title }}</h2>
           <p>{{ r.tasting_notes }}</p>
           <span>View Archive &rarr;</span>
@@ -57,8 +61,17 @@ subtitle: "Past single-origin releases and seasonal roasts that have flown south
       {% endfor %}
     {% endfor %}
 
-    {% assign flown_seasonals = site.roasts | where: "category", "seasonal" | where: "status", "flown_south" | sort: "order" %}
+    {% assign flown_seasonals = site.roasts | where: "category", "seasonal" | where: "status", "flown_south" %}
+    {% assign seasonal_sort_keys = "" | split: "" %}
     {% for r in flown_seasonals %}
+      {% assign s_date = r.history.first.date | default: "0000-00" %}
+      {% assign key = s_date | append: "::" | append: r.slug %}
+      {% assign seasonal_sort_keys = seasonal_sort_keys | push: key %}
+    {% endfor %}
+    {% assign seasonal_sort_keys = seasonal_sort_keys | sort | reverse %}
+    {% for key in seasonal_sort_keys %}
+      {% assign key_slug = key | split: "::" | last %}
+      {% assign r = flown_seasonals | where: "slug", key_slug | first %}
       {% assign idx = idx | plus: 1 %}
       {% assign mod = idx | modulo: 2 %}
       <a href="{{ r.url | relative_url }}" class="ywr-piece{% if mod == 0 %} ywr-piece--alt{% endif %}">
@@ -66,7 +79,11 @@ subtitle: "Past single-origin releases and seasonal roasts that have flown south
           <img src="{{ '/images/' | append: r.mascot_file | relative_url }}" alt="{{ r.title | escape }}" loading="lazy">
         </div>
         <div class="ywr-piece__meta">
-          <div class="ywr-num">{% if idx < 10 %}0{% endif %}{{ idx }} &middot; Flown South</div>
+          {% assign season_date = nil %}
+          {% if r.history.first.date %}
+            {% assign season_date = r.history.first.date | append: "-01" | date: "%b %Y" %}
+          {% endif %}
+          <div class="ywr-num">{% if idx < 10 %}0{% endif %}{{ idx }} &middot; Flown South{% if r.subtitle %} &middot; {{ r.subtitle }}{% endif %}{% if season_date %} &middot; {{ season_date }}{% endif %}</div>
           <h2>{{ r.title }}</h2>
           <p>{{ r.tasting_notes }}</p>
           <span>View Roast &rarr;</span>

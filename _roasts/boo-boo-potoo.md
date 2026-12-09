@@ -23,7 +23,7 @@ origins:
   - Bolivia Washed
   - Brazil Natural
 history:
-  - date: "2025-10"
+  - date: "2026-10"
     components:
       - name: Bolivia Organic de Apolo
         slug: bolivia-organic-de-apolo
