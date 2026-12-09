@@ -22,6 +22,9 @@ colors:
   - label: Charcoal
     front: sweatshirt-front-charcoal.png
     back: sweatshirt-back-charcoal.png
+  - label: Grey
+    front: sweatshirt-front-grey.png
+    back: sweatshirt-back-grey.png
 sizes:
   - S
   - M
