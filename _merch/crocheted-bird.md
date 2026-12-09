@@ -3,8 +3,8 @@ title: Crocheted Bird
 slug: crocheted-bird
 category: merch
 order: 1
-status: incubating
-overlay_notes: "Hand-crocheted Yellow Wing bird"
+price: 12
+overlay_notes: "Handmade at home by us in small batches"
 description: >-
-  A handmade crocheted bird crafted in small batches — check back soon for pricing and photos.
+  Hand-crocheted by us at home in small batches — each little bird is one of a kind. Please allow at least two weeks for us to make yours; we'll keep you updated on the status.
 ---

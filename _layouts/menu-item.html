@@ -31,21 +31,28 @@ layout: default
     </p>
   {% endif %}
 
-  {% if page.mascot_file %}
+  {% if page.mascot_file or page.colors[0].front %}
     {% assign has_zoom = false %}
     {% if page.gallery or page.zoom %}{% assign has_zoom = true %}{% endif %}
+    {% assign initial_plate = page.colors[0].front | default: page.mascot_file %}
     <div class="ctd-plate">
       <img id="ywrPlateImg"
-           src="{{ '/images/' | append: page.mascot_file | relative_url }}"
+           src="{{ '/images/' | append: initial_plate | relative_url }}"
            alt="{{ page.mascot_alt | default: page.title | escape }}"
            {% if has_zoom %}style="cursor:zoom-in;" title="Click to zoom"{% endif %}>
     </div>
     {% if page.gallery %}
       <div class="rd-opts" id="ywrPlateGallery" style="justify-content:center; margin-top:-0.5rem; margin-bottom:1.25rem;">
         {% for g in page.gallery %}
+          {% assign g_file = g.file %}
+          {% if forloop.index == 1 and page.colors[0].front %}
+            {% assign g_file = page.colors[0].front %}
+          {% elsif forloop.index == 2 and page.colors[0].back %}
+            {% assign g_file = page.colors[0].back %}
+          {% endif %}
           <button type="button"
                   class="rd-opt{% if forloop.first %} is-active{% endif %}"
-                  data-src="{{ '/images/' | append: g.file | relative_url }}">{{ g.label }}</button>
+                  data-src="{{ '/images/' | append: g_file | relative_url }}">{{ g.label }}</button>
         {% endfor %}
       </div>
     {% endif %}
@@ -149,6 +156,19 @@ layout: default
         </div>
       {% endif %}
 
+      {% if is_merch and page.colors %}
+        <span class="rd-label">{{ page.color_label | default: "Color" }}</span>
+        <div class="rd-opts" id="ywrMerchColors">
+          {% for c in page.colors %}
+            <button type="button"
+                    class="rd-opt{% if forloop.first %} is-active{% endif %}"
+                    data-color="{{ c.label }}"
+                    {% if c.front %}data-front="{{ '/images/' | append: c.front | relative_url }}" data-mascot="{{ c.front }}"{% endif %}
+                    {% if c.back %}data-back="{{ '/images/' | append: c.back | relative_url }}"{% endif %}>{{ c.label }}</button>
+          {% endfor %}
+        </div>
+      {% endif %}
+
       {% if is_merch and page.sizes %}
         <span class="rd-label">Size</span>
         <div class="rd-opts" id="ywrMerchSizes">
@@ -226,6 +246,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var isSub = {{ is_sub | jsonify }};
   var purchaseOption = 'onetime';
   var activeSize = {% if page.price[default_bag_size] %}{{ default_bag_size | jsonify }}{% elsif is_merch and page.sizes %}{{ page.sizes[0] | jsonify }}{% else %}{{ page.shop_meta | default: "" | jsonify }}{% endif %};
+  var activeColor = {% if is_merch and page.colors %}{{ page.colors[0].label | jsonify }}{% else %}null{% endif %};
+  var activeMascot = {% if is_merch and page.colors[0].front %}{{ page.colors[0].front | jsonify }}{% else %}{{ page.mascot_file | jsonify }}{% endif %};
   var activeGrind = {% if is_merch %}null{% else %}{{ default_grind | jsonify }}{% endif %};
   var subFrequency = {% if is_sub %}{{ page.frequencies[0] | jsonify }}{% elsif page.subscription %}{{ page.subscription.frequencies[0] | jsonify }}{% else %}null{% endif %};
 
@@ -263,6 +285,28 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  document.querySelectorAll('#ywrMerchColors .rd-opt').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#ywrMerchColors .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      activeColor = btn.dataset.color;
+      if (btn.dataset.mascot) activeMascot = btn.dataset.mascot;
+
+      var plateImg = document.getElementById('ywrPlateImg');
+      var galleryBtns = document.querySelectorAll('#ywrPlateGallery .rd-opt');
+      if (btn.dataset.front && galleryBtns.length >= 1) {
+        galleryBtns[0].dataset.src = btn.dataset.front;
+      }
+      if (btn.dataset.back && galleryBtns.length >= 2) {
+        galleryBtns[1].dataset.src = btn.dataset.back;
+      }
+      if (plateImg && btn.dataset.front) {
+        var activeGalleryBtn = document.querySelector('#ywrPlateGallery .rd-opt.is-active');
+        plateImg.src = activeGalleryBtn ? activeGalleryBtn.dataset.src : btn.dataset.front;
+      }
+    });
+  });
+
   document.querySelectorAll('#ywrMerchSizes .rd-opt').forEach(function (btn) {
     btn.addEventListener('click', function () {
       document.querySelectorAll('#ywrMerchSizes .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
@@ -286,14 +330,15 @@ document.addEventListener('DOMContentLoaded', function () {
       var unitPrice = activeBtn
         ? (itemIsSub ? parseFloat(activeBtn.dataset.reg) : parseFloat(activeBtn.dataset.sale || activeBtn.dataset.reg))
         : parseFloat({{ page.price | jsonify }});
+      var cartSize = activeColor ? (activeSize ? activeColor + ' · ' + activeSize : activeColor) : activeSize;
       var item = {
         type: itemIsSub ? 'subscription' : {{ page.category | jsonify }},
         slug: {{ page.slug | jsonify }},
         title: {{ page.title | jsonify }},
-        size: activeSize,
+        size: cartSize,
         grind: activeGrind,
         price: unitPrice,
-        mascot: {{ page.mascot_file | jsonify }}
+        mascot: activeMascot
       };
       if (itemIsSub) {
         item.frequency = subFrequency;
