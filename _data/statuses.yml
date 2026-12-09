@@ -57,3 +57,9 @@ low_stock:
   banner_text: "Quantities are limited! Subscriptions are unavailable for this roast while stock is low."
   overlay_text: "Limited quantities remaining"
   sub_footnote: "Subscriptions unavailable due to low stock."
+
+holiday_blend:
+  badge: "Holiday Blend"
+  orderable: true
+  subscribable: true
+  dim_card: false

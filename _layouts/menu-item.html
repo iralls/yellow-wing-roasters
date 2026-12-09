@@ -21,9 +21,9 @@ layout: default
 {% endif %}
 
 <main class="ctd-wrap">
-  {% if page.category or is_orderable == false %}
+  {% if page.category or p_status_info.badge %}
     <p class="ywr-kicker">
-      {{ page.category }}{% if page.category and is_orderable == false and p_status_info.badge %} &middot; {% endif %}{% if is_orderable == false and p_status_info.badge %}{{ p_status_info.badge }}{% endif %}
+      {{ page.category }}{% if page.category and p_status_info.badge %} &middot; {% endif %}{% if p_status_info.badge %}{{ p_status_info.badge }}{% endif %}
     </p>
   {% endif %}
 
