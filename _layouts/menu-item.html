@@ -7,6 +7,10 @@ layout: default
 {% if page.collection == "subscriptions" or page.category == "subscription" %}
   {% assign is_sub = true %}
 {% endif %}
+{% assign is_merch = false %}
+{% if page.collection == "merch" or page.category == "merch" %}
+  {% assign is_merch = true %}
+{% endif %}
 {% assign p_status_info = nil %}
 {% if page.status %}
   {% assign p_status_info = site.data.statuses[page.status] %}
@@ -28,9 +32,63 @@ layout: default
   {% endif %}
 
   {% if page.mascot_file %}
+    {% assign has_zoom = false %}
+    {% if page.gallery or page.zoom %}{% assign has_zoom = true %}{% endif %}
     <div class="ctd-plate">
-      <img src="{{ '/images/' | append: page.mascot_file | relative_url }}" alt="{{ page.mascot_alt | default: page.title | escape }}">
+      <img id="ywrPlateImg"
+           src="{{ '/images/' | append: page.mascot_file | relative_url }}"
+           alt="{{ page.mascot_alt | default: page.title | escape }}"
+           {% if has_zoom %}style="cursor:zoom-in;" title="Click to zoom"{% endif %}>
     </div>
+    {% if page.gallery %}
+      <div class="rd-opts" id="ywrPlateGallery" style="justify-content:center; margin-top:-0.5rem; margin-bottom:1.25rem;">
+        {% for g in page.gallery %}
+          <button type="button"
+                  class="rd-opt{% if forloop.first %} is-active{% endif %}"
+                  data-src="{{ '/images/' | append: g.file | relative_url }}">{{ g.label }}</button>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if has_zoom %}
+      <div id="ywrZoomModal" hidden style="position:fixed; inset:0; z-index:9999; background:rgba(29,29,27,0.88); display:none; align-items:center; justify-content:center; padding:1.5rem; cursor:zoom-out;">
+        <button type="button" id="ywrZoomClose" aria-label="Close zoom" style="position:fixed; top:1rem; right:1.25rem; background:transparent; border:none; color:#fcfbfa; font-size:2rem; line-height:1; cursor:pointer;">&times;</button>
+        <img id="ywrZoomImg" src="" alt="" style="max-width:92vw; max-height:90vh; object-fit:contain; background:var(--ywr-surface); padding:1rem;">
+      </div>
+      <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        var plateImg = document.getElementById('ywrPlateImg');
+        var modal = document.getElementById('ywrZoomModal');
+        var zoomImg = document.getElementById('ywrZoomImg');
+        var closeBtn = document.getElementById('ywrZoomClose');
+
+        document.querySelectorAll('#ywrPlateGallery .rd-opt').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('#ywrPlateGallery .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            plateImg.src = btn.dataset.src;
+          });
+        });
+
+        function openZoom() {
+          zoomImg.src = plateImg.src;
+          zoomImg.alt = plateImg.alt;
+          modal.hidden = false;
+          modal.style.display = 'flex';
+        }
+        function closeZoom() {
+          modal.hidden = true;
+          modal.style.display = 'none';
+        }
+
+        plateImg.addEventListener('click', openZoom);
+        modal.addEventListener('click', closeZoom);
+        closeBtn.addEventListener('click', function (e) { e.stopPropagation(); closeZoom(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hidden) closeZoom();
+        });
+      });
+      </script>
+    {% endif %}
   {% endif %}
 
   <h1 class="ctd-title">{{ page.title }}</h1>
@@ -91,14 +149,27 @@ layout: default
         </div>
       {% endif %}
 
-      <span class="rd-label">Grind</span>
-      <div class="rd-opts" id="ywrGrinds">
-        {% for gr in site.data.grind_levels %}
-          <button type="button"
-                  class="rd-opt{% if gr.value == default_grind %} is-active{% endif %}"
-                  data-grind="{{ gr.value }}">{{ gr.label }}</button>
-        {% endfor %}
-      </div>
+      {% if is_merch and page.sizes %}
+        <span class="rd-label">Size</span>
+        <div class="rd-opts" id="ywrMerchSizes">
+          {% for sz in page.sizes %}
+            <button type="button"
+                    class="rd-opt{% if forloop.first %} is-active{% endif %}"
+                    data-size="{{ sz }}">{{ sz }}</button>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% unless is_merch %}
+        <span class="rd-label">Grind</span>
+        <div class="rd-opts" id="ywrGrinds">
+          {% for gr in site.data.grind_levels %}
+            <button type="button"
+                    class="rd-opt{% if gr.value == default_grind %} is-active{% endif %}"
+                    data-grind="{{ gr.value }}">{{ gr.label }}</button>
+          {% endfor %}
+        </div>
+      {% endunless %}
 
       <div style="margin-top:1.75rem;">
         <button type="button" class="ywr-btn" id="ywrAtcBtn">Add to Cart</button>
@@ -154,8 +225,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var atcBtn = document.getElementById('ywrAtcBtn');
   var isSub = {{ is_sub | jsonify }};
   var purchaseOption = 'onetime';
-  var activeSize = {% if page.price[default_bag_size] %}{{ default_bag_size | jsonify }}{% else %}{{ page.shop_meta | default: "" | jsonify }}{% endif %};
-  var activeGrind = {{ default_grind | jsonify }};
+  var activeSize = {% if page.price[default_bag_size] %}{{ default_bag_size | jsonify }}{% elsif is_merch and page.sizes %}{{ page.sizes[0] | jsonify }}{% else %}{{ page.shop_meta | default: "" | jsonify }}{% endif %};
+  var activeGrind = {% if is_merch %}null{% else %}{{ default_grind | jsonify }}{% endif %};
   var subFrequency = {% if is_sub %}{{ page.frequencies[0] | jsonify }}{% elsif page.subscription %}{{ page.subscription.frequencies[0] | jsonify }}{% else %}null{% endif %};
 
   function updatePriceDisplay() {
@@ -189,6 +260,14 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.classList.add('is-active');
       activeSize = btn.dataset.size;
       updatePriceDisplay();
+    });
+  });
+
+  document.querySelectorAll('#ywrMerchSizes .rd-opt').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#ywrMerchSizes .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      activeSize = btn.dataset.size;
     });
   });
 

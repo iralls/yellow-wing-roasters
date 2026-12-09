@@ -10,6 +10,8 @@ nav:
     url: "/shop/"
   - label: "Subscriptions"
     url: "/subscriptions/"
+  - label: "Merch"
+    url: "/merch/"
   - label: "About"
     url: "/about/"
 
@@ -83,6 +85,8 @@ footer:
         url: "/shop/"
       - label: "Subscriptions"
         url: "/subscriptions/"
+      - label: "Merch"
+        url: "/merch/"
       - label: "Tasting Flights"
         url: "/flights/"
       - label: "Custom Roasting"

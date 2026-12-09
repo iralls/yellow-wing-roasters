@@ -193,6 +193,9 @@ collections:
   pantry:
     output: true
     permalink: /pantry/:path/
+  merch:
+    output: true
+    permalink: /merch/:path/
 
 # Default layouts per collection
 defaults:
@@ -228,6 +231,12 @@ defaults:
     values:
       layout: pantry
       category: pantry
+  - scope:
+      path: ""
+      type: merch
+    values:
+      layout: menu-item
+      category: merch
 
 category_order:
   - blend
