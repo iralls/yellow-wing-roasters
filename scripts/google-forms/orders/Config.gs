@@ -5,6 +5,7 @@
 var ROASTER_EMAIL = 'orders@yellowwingroasters.com';
 var LOGO_IMAGE_FILE_ID = '1q2emovnTHhxcUWRrOuHb1v3ulcL_buY3';
 var START_ORDER_ID = 1000;
+var GIFT_CODES_SPREADSHEET_ID = '1M0Qw3VZRwMWkPsEI2StmOD9KvhMwG-eeMhNJg8E-sMo';
 
 /**
  * Roaster Admin Security: Salt for server-side SHA-256 verification.

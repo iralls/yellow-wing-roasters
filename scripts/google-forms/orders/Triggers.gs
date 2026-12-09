@@ -53,6 +53,14 @@ function onFormSubmit(e) {
   var discountMatch = notes.match(/\[DISCOUNT:\s*([^\]]+)\]/i);
   var discount = discountMatch ? discountMatch[1].trim() : "";
 
+  if (discount) {
+    try {
+      deductGiftCardBalance(discount);
+    } catch (giftErr) {
+      console.error("Failed to deduct gift card balance for Order #" + orderId + ": " + giftErr.message);
+    }
+  }
+
   console.log("Order placed: #" + orderId + " by " + customerEmail + " (" + cost + ") with token " + manageToken);
 
   // 6. Send Confirmation Email with Magic Link
@@ -65,6 +73,45 @@ function onFormSubmit(e) {
     deliveryMethod: deliveryMethod,
     discount: discount
   });
+}
+
+/**
+ * Deducts the applied gift card amount from ActiveCodes in the Digital Gift Cards spreadsheet.
+ * Only acts on GIFT-... codes with a positive flat dollar amount; promo codes are ignored.
+ */
+function deductGiftCardBalance(discountStr) {
+  var match = discountStr.match(/^(GIFT-[A-Z0-9-]+)\s*\(-\$([0-9]+(?:\.[0-9]{1,2})?)\)$/i);
+  if (!match) return;
+
+  var code = match[1].toUpperCase();
+  var amount = parseFloat(match[2]);
+  if (!isFinite(amount) || amount <= 0) return;
+
+  var giftSpreadsheet = SpreadsheetApp.openById(GIFT_CODES_SPREADSHEET_ID);
+  var giftSheet = giftSpreadsheet.getSheetByName("ActiveCodes") || giftSpreadsheet.getActiveSheet();
+  var headers = giftSheet.getRange(1, 1, 1, giftSheet.getLastColumn()).getValues()[0];
+
+  var codeIndex = requireColumnIndex(headers, ["code", "gift code", "gift card code"], "deductGiftCardBalance");
+  var valueIndex = requireColumnIndex(headers, ["value", "amount", "balance"], "deductGiftCardBalance");
+  var typeIndex = findColumnIndex(headers, ["type", "discount type"]);
+
+  var data = giftSheet.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    var rowCode = String(data[i][codeIndex]).trim().toUpperCase();
+    if (rowCode === code) {
+      var type = (typeIndex !== -1 && typeIndex < data[i].length)
+        ? String(data[i][typeIndex]).trim().toLowerCase()
+        : "flat";
+      if (type !== "flat") return;
+
+      var currentVal = parseFloat(data[i][valueIndex]) || 0;
+      var newVal = Math.max(0, currentVal - amount);
+      giftSheet.getRange(i + 1, valueIndex + 1).setValue(newVal);
+      console.log("Deducted $" + amount.toFixed(2) + " from gift card " + code + " (remaining: $" + newVal.toFixed(2) + ")");
+      return;
+    }
+  }
+  console.warn("deductGiftCardBalance: Gift card code not found in ActiveCodes: " + code);
 }
 
 /**

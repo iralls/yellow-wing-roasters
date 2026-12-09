@@ -1,6 +1,6 @@
 /**
  * Yellow Wing Roasters - Digital Gift Card & Discount API
- * Serves doGet for checkout code validation, balance redemption, and Roaster Admin listing.
+ * Serves doGet for read-only checkout code validation and Roaster Admin listing.
  * Serves doPost for Roaster Admin code creation, updates, and email dispatch.
  */
 
@@ -19,38 +19,7 @@ function doGet(e) {
     var giftSpreadsheet = SpreadsheetApp.getActiveSpreadsheet();
     var giftSheet = giftSpreadsheet.getSheetByName("ActiveCodes") || giftSpreadsheet.getActiveSheet();
 
-    // 2. CHECKOUT ACTION: REDEEM BALANCE
-    if (action === 'redeem') {
-      var amountToDeduct = parseFloat(e.parameter.amount || '0');
-      var lastColumn = giftSheet.getLastColumn();
-      var headers = giftSheet.getRange(1, 1, 1, lastColumn).getValues()[0];
-
-      var codeIndex = requireColumnIndex(headers, ["code", "gift code", "gift card code"], "redeem");
-      var valueIndex = requireColumnIndex(headers, ["value", "amount", "balance"], "redeem");
-      var typeIndex = findColumnIndex(headers, ["type", "discount type"]);
-
-      var data = giftSheet.getDataRange().getValues();
-      for (var i = 1; i < data.length; i++) {
-        var rowCode = String(data[i][codeIndex]).trim().toUpperCase();
-        if (rowCode === code) {
-          var type = (typeIndex !== -1 && typeIndex < data[i].length)
-            ? String(data[i][typeIndex]).trim().toLowerCase()
-            : "flat";
-          var currentVal = parseFloat(data[i][valueIndex]) || 0;
-
-          if (type === "flat") {
-            var newVal = Math.max(0, currentVal - amountToDeduct);
-            giftSheet.getRange(i + 1, valueIndex + 1).setValue(newVal);
-            return createJsonResponse({ success: true, remaining: newVal });
-          } else {
-            return createJsonResponse({ success: true, message: "Percentage code applied; no balance deduction needed." });
-          }
-        }
-      }
-      return createJsonResponse({ success: false, message: "Code not found in Gifting sheet." });
-    }
-
-    // 3. CHECKOUT ACTION: VALIDATE CODE
+    // 2. CHECKOUT ACTION: VALIDATE CODE
     var result = lookupCodeInSheet(giftSheet, code);
     if (result.found) {
       return createJsonResponse(result.data);

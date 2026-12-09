@@ -712,21 +712,7 @@
       var totals = computeTotals(currentRenderedItems);
       var discountValue = totals.discountValue;
 
-      // Dynamic gift card redemption lookup/subtraction
-      var apiUrl = config.discountApiUrl;
-      if (appliedDiscount && discountValue > 0 && appliedDiscount.code.indexOf('GIFT-') === 0 && apiUrl && apiUrl.trim() !== '') {
-        var redeemUrl = apiUrl + '?action=redeem&code=' + encodeURIComponent(appliedDiscount.code) + '&amount=' + encodeURIComponent(discountValue);
-
-        fetch(redeemUrl)
-          .then(function (response) { return response.json(); })
-          .then(function () { proceedToSubmit(userNotes, discountValue, totals.orderTotal); })
-          .catch(function (err) {
-            console.error('Failed to deduct gift card amount:', err);
-            proceedToSubmit(userNotes, discountValue, totals.orderTotal);
-          });
-      } else {
-        proceedToSubmit(userNotes, discountValue, totals.orderTotal);
-      }
+      proceedToSubmit(userNotes, discountValue, totals.orderTotal);
     });
 
     function clearCart() {
