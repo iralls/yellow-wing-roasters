@@ -536,7 +536,8 @@ img { display: block; max-width: 100%; }
 .ywr-cart-head h1 { font-family: var(--ywr-display); font-size: clamp(2.8rem, 5.5vw, 4rem); font-weight: 700; margin: 0; }
 .ywr-cart-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: start; }
 @media (min-width: 860px) { .ywr-cart-grid { grid-template-columns: 1.15fr 0.85fr; gap: 4rem; } }
-.ywr-cart-card { background: var(--ywr-surface); border: 1px solid var(--ywr-rule); padding: 2rem; }
+.ywr-cart-card { background: var(--ywr-surface); border: 1px solid var(--ywr-rule); padding: 2rem; order: -1; }
+@media (min-width: 860px) { .ywr-cart-card { order: 0; } }
 .ywr-cart-card__head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--ywr-rule); padding-bottom: 0.85rem; margin-bottom: 1.25rem; }
 .ywr-cart-card__head h2 { font-size: 1.2rem; font-weight: 400; margin: 0; }
 .ywr-cart-card__count { font-size: 0.78rem; color: var(--ywr-muted); letter-spacing: 0.08em; text-transform: uppercase; }
