@@ -161,10 +161,10 @@ layout: default
         <div class="rd-opts" id="ywrMerchColors">
           {% for c in page.colors %}
             <button type="button"
-                    class="rd-opt{% if forloop.first %} is-active{% endif %}"
+                    class="rd-opt{% if c.hex %} rd-opt--swatch{% endif %}{% if forloop.first %} is-active{% endif %}"
                     data-color="{{ c.label }}"
                     {% if c.front %}data-front="{{ '/images/' | append: c.front | relative_url }}" data-mascot="{{ c.front }}"{% endif %}
-                    {% if c.back %}data-back="{{ '/images/' | append: c.back | relative_url }}"{% endif %}>{{ c.label }}</button>
+                    {% if c.back %}data-back="{{ '/images/' | append: c.back | relative_url }}"{% endif %}>{% if c.hex %}<span class="rd-swatch" style="background:{{ c.hex }};" aria-hidden="true"></span>{% endif %}{{ c.label }}</button>
           {% endfor %}
         </div>
       {% endif %}

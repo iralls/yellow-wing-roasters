@@ -526,6 +526,9 @@ img { display: block; max-width: 100%; }
 .rd-opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem; }
 .rd-opt { padding: 0.55rem 0.95rem; border: 1px solid var(--ywr-rule); background: transparent; color: var(--ywr-ink); font-family: inherit; font-size: 0.84rem; cursor: pointer; }
 .rd-opt.is-active { background: var(--ywr-ink); border-color: var(--ywr-ink); color: var(--ywr-bg); }
+.rd-opt--swatch { display: inline-flex; align-items: center; gap: 0.45rem; }
+.rd-swatch { width: 0.85rem; height: 0.85rem; border-radius: 50%; border: 1px solid rgba(29, 29, 27, 0.22); flex-shrink: 0; }
+.rd-opt.is-active .rd-swatch { border-color: rgba(252, 251, 250, 0.55); }
 
 .ywr-form-stack { text-align: left; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
 .ywr-form-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
