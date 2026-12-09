@@ -9,5 +9,6 @@ exclude_statuses:
   - incubating
 extra_pages:
   - /nestlings/
+  - /stragglers/
 permalink: /shop/
 ---

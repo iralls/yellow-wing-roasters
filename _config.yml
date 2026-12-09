@@ -55,6 +55,24 @@ nestlings_beans:
     notes: "dark chocolate, toasted almonds"
     description: "Dense, viscous natural peaberry from Machado, Sul de Minas with rich dark chocolate and toasted almond sweetness."
 
+# Stragglers Discounted Limited-Supply Menu (12oz Only)
+stragglers_beans:
+  - name: "Ethiopia 'Wush Wush' Natural Grade 1"
+    region: "Chito, Guji"
+    roast_level: 2
+    notes: "blueberry, dark cherry, chocolate, pecan"
+    description: "Intense natural-processed Ethiopian lot with bold fruit-forward notes of melon, dark cherry, chocolate, and pecan."
+  - name: "Costa Rica Don Mayo Tarrazu Villa Sarchi"
+    region: "Tarrazu, Costa Rica"
+    roast_level: 2
+    notes: "stone fruit, nectarine, brown sugar, dark chocolate"
+    description: "Clean, bright washed Villa Sarchi from Tarrazu with pear, nectarine, brown sugar, dark chocolate, and a creamy medium body."
+  - name: "Costa Rica Santa Maria Dota Tarrazu"
+    region: "Santa Maria de Dota, Tarrazu"
+    roast_level: 3
+    notes: "bright citrus, brown sugar, milk chocolate"
+    description: "Dense, high-grown Tarrazu lot balancing bright sweetness and nuance with smooth chocolate body."
+
 # Centralized Google Forms Endpoints & Form Entries
 google_forms:
   order:
