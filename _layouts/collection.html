@@ -72,14 +72,13 @@ layout: default
           {% endif %}
         </div>
         <div class="ywr-piece__meta">
-          <div class="ywr-num">{% if idx < 10 %}0{% endif %}{{ idx }}{% if rl_info %} &middot; {{ rl_info.layman }} Roast{% elsif meta_label %} &middot; {{ meta_label }}{% endif %}</div>
+          <div class="ywr-num">{% if idx < 10 %}0{% endif %}{{ idx }}{% if rl_info %} &middot; {{ rl_info.layman }} Roast{% elsif meta_label %} &middot; {{ meta_label }}{% endif %}{% if status_info.badge %} &middot; {{ status_info.badge }}{% endif %}</div>
           <h2>{{ item.title }}</h2>
           {% if sub_copy %}<p>{{ sub_copy }}</p>{% endif %}
           <span>{{ price_html | strip }}</span>
-          {% if is_decaf or status_info.badge %}
+          {% if is_decaf %}
             <div class="ywr-pills">
-              {% if is_decaf %}<span class="ywr-pill ywr-pill--decaf">Decaf</span>{% endif %}
-              {% if status_info.badge %}<span class="ywr-pill ywr-pill--{{ item.status }}">{{ status_info.badge }}</span>{% endif %}
+              <span class="ywr-pill ywr-pill--decaf">Decaf</span>
             </div>
           {% endif %}
         </div>
