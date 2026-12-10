@@ -2710,7 +2710,7 @@
           var sel = String(selectedItem.status || 'Received').toLowerCase() === st.toLowerCase() ? ' selected' : '';
           return '<option value="' + escapeHtml(st) + '"' + sel + '>' + escapeHtml(st) + '</option>';
         }).join('');
-        var manageLink = orderManageBaseUrl + '?orderId=' + encodeURIComponent(selectedItem.orderId) + '&token=' + encodeURIComponent(selectedItem.token || '');
+        var manageLink = orderManageBaseUrl + '?email=' + encodeURIComponent(selectedItem.email || '') + '&token=' + encodeURIComponent(selectedItem.token || '');
 
         insp.innerHTML = '' +
           '<div class="atelier-inspector-header">' +
