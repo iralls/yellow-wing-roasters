@@ -2890,6 +2890,25 @@
 
       } else if (currentDomain === 'bean_orders') {
         var isNewGbo = !!selectedItem.__isNew;
+        var prevBeanTemplates = [];
+        if (isNewGbo) {
+          var seenBeans = {};
+          var allGbo = (roastsData && roastsData.greenBeanOrders) || [];
+          allGbo.forEach(function (ord) {
+            var bName = (ord.name || '').trim();
+            if (!bName) return;
+            var bSup = (ord.supplier || '').trim();
+            var bUrl = (ord.url || '').trim();
+            var bKey = bName.toLowerCase() + '|' + bSup.toLowerCase();
+            if (!seenBeans[bKey]) {
+              seenBeans[bKey] = { name: bName, supplier: bSup, url: bUrl };
+              prevBeanTemplates.push(seenBeans[bKey]);
+            } else if (bUrl && !seenBeans[bKey].url) {
+              seenBeans[bKey].url = bUrl;
+            }
+          });
+          prevBeanTemplates.sort(function (a, b) { return a.name.localeCompare(b.name); });
+        }
         insp.innerHTML = '' +
           '<div class="atelier-inspector-header">' +
             '<div>' +
@@ -2899,9 +2918,10 @@
           '</div>' +
           '<div class="atelier-inspector-box" style="margin-top: 0;">' +
             (!isNewGbo ? '<div class="atelier-inspector-field"><label>Order ID</label><input type="text" id="atelier-gbo-id" class="atelier-input" value="' + escapeHtml(selectedItem.orderId || '') + '" readonly style="background: #f3ede2;"></div>' : '') +
-            '<div class="atelier-inspector-field">' +
+            '<div class="atelier-inspector-field" style="position: relative;">' +
               '<label>Bean Name / Origin Lot</label>' +
-              '<input type="text" id="atelier-gbo-name" class="atelier-input" value="' + escapeHtml(selectedItem.name || '') + '" placeholder="e.g. Ethiopia Yirgacheffe">' +
+              '<input type="text" id="atelier-gbo-name" class="atelier-input" autocomplete="off" value="' + escapeHtml(selectedItem.name || '') + '" placeholder="e.g. Ethiopia Yirgacheffe">' +
+              (isNewGbo && prevBeanTemplates.length > 0 ? '<div id="atelier-gbo-ac" hidden style="position:absolute; left:0; right:0; top:100%; z-index:30; background:#fff; border:1px solid #d5cebe; max-height:200px; overflow-y:auto; box-shadow:0 6px 18px rgba(0,0,0,0.08);"></div>' : '') +
             '</div>' +
             '<div class="atelier-field-grid">' +
               '<div class="atelier-inspector-field">' +
@@ -2945,6 +2965,40 @@
           '</div>';
 
         wireCloseInspectorBtn();
+        var gboNameInput = document.getElementById('atelier-gbo-name');
+        var gboAcBox = document.getElementById('atelier-gbo-ac');
+        if (gboNameInput && gboAcBox) {
+          function hideGboAc() { gboAcBox.hidden = true; gboAcBox.innerHTML = ''; }
+          function renderGboAc(query) {
+            var q = (query || '').trim().toLowerCase();
+            var matches = prevBeanTemplates.filter(function (b) {
+              if (!q) return true;
+              return b.name.toLowerCase().indexOf(q) !== -1 || b.supplier.toLowerCase().indexOf(q) !== -1;
+            }).slice(0, 8);
+            if (matches.length === 0) { hideGboAc(); return; }
+            gboAcBox.innerHTML = matches.map(function (b, i) {
+              return '<button type="button" data-ac-idx="' + i + '" style="display:block; width:100%; text-align:left; padding:0.45rem 0.65rem; border:none; border-bottom:1px solid #f0ece3; background:transparent; cursor:pointer; font-family:inherit; font-size:0.8rem; color:#1d1d1b;">' +
+                '<strong>' + escapeHtml(b.name) + '</strong>' +
+                (b.supplier ? ' <span style="color:#7a7974; font-size:0.74rem;">(' + escapeHtml(b.supplier) + ')</span>' : '') +
+              '</button>';
+            }).join('');
+            gboAcBox.hidden = false;
+            gboAcBox.querySelectorAll('button').forEach(function (btn) {
+              btn.addEventListener('mousedown', function (e) {
+                e.preventDefault();
+                var chosen = matches[Number(btn.dataset.acIdx)];
+                if (!chosen) return;
+                gboNameInput.value = chosen.name;
+                document.getElementById('atelier-gbo-supplier').value = chosen.supplier;
+                document.getElementById('atelier-gbo-url').value = chosen.url;
+                hideGboAc();
+              });
+            });
+          }
+          gboNameInput.addEventListener('focus', function () { renderGboAc(gboNameInput.value); });
+          gboNameInput.addEventListener('input', function () { renderGboAc(gboNameInput.value); });
+          gboNameInput.addEventListener('blur', function () { setTimeout(hideGboAc, 120); });
+        }
         var gboSaveBtn = document.getElementById('atelier-gbo-save-btn');
         var gboFeedback = document.getElementById('atelier-gbo-feedback');
         gboSaveBtn.addEventListener('click', function () {
