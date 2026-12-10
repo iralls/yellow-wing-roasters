@@ -21,11 +21,22 @@ function onFormSubmit(e) {
   var statusCol = requireColumnIndex(headers, ["Status", "Order Status"], "onFormSubmit") + 1;
   var statusDetailsCol = findColumnIndex(headers, ["Status Details", "Notes / Details", "Status Note", "Status Message"]) + 1;
 
-  // 1. Retrieve or calculate sequential Order ID
+  // 1. Retrieve or calculate sequential Order ID (max existing + 1 so deleted rows never cause duplicates)
   var existingOrderId = sheet.getRange(row, orderIdCol).getValue();
   var orderId = existingOrderId ? existingOrderId.toString().trim() : "";
   if (!orderId) {
-    orderId = (START_ORDER_ID + row - 1).toString();
+    var maxId = START_ORDER_ID;
+    var lastRow = sheet.getLastRow();
+    if (lastRow > 1) {
+      var idValues = sheet.getRange(2, orderIdCol, lastRow - 1, 1).getValues();
+      for (var i = 0; i < idValues.length; i++) {
+        var parsed = parseInt(idValues[i][0], 10);
+        if (!isNaN(parsed) && parsed > maxId) {
+          maxId = parsed;
+        }
+      }
+    }
+    orderId = (maxId + 1).toString();
     sheet.getRange(row, orderIdCol).setValue(orderId);
   }
 
