@@ -4,6 +4,8 @@ slug: crocheted-bird
 category: merch
 order: 1
 price: 12
+mascot_file: crochete.jpeg
+mascot_alt: "Hand-crocheted bird"
 overlay_notes: "Handmade at home by us in small batches"
 colors:
   - label: Oatmeal
