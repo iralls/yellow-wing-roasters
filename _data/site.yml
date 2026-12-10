@@ -59,7 +59,7 @@ home:
       - label: "The Aviary"
         url: "/flights/the-aviary/"
         ghost: true
-  spotlight_slug: "ethiopia-yirgacheffe"
+  spotlight_slug: "mulled-feathers"
   custom:
     kicker: "Collaborative"
     heading: "Custom Roasting"
