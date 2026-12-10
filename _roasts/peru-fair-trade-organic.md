@@ -2,6 +2,7 @@
 title: Peru Fair Trade Organic
 slug: peru-fair-trade-organic
 category: single origin
+status: archived
 order: 11
 roast_level: 3
 region: Cajamarca
