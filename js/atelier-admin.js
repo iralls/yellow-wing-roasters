@@ -510,16 +510,67 @@
     return updated.join(sep);
   }
 
+  function buildPackagedByOrderMap(pkgLogs, excludeLogId) {
+    var map = {};
+    (pkgLogs || []).forEach(function (pkg) {
+      if (excludeLogId !== undefined && excludeLogId !== null && String(pkg.logId) === String(excludeLogId)) return;
+      var oid = String(pkg.orderId || '').trim();
+      if (!oid) return;
+      if (!map[oid]) map[oid] = [];
+      map[oid].push({
+        product: String(pkg.product || '').trim().toLowerCase(),
+        bagSize: String(pkg.bagSize || '').trim().toLowerCase()
+      });
+    });
+    return map;
+  }
+
+  function consumePackagedMatches(existingForOrder, item) {
+    var itemProd = String(item.product || '').trim().toLowerCase();
+    var itemSize = String(item.bagSize || '').trim().toLowerCase();
+    var totalBags = item.bagsCount || item.qty || 1;
+    var packagedCount = 0;
+    for (var k = existingForOrder.length - 1; k >= 0 && packagedCount < totalBags; k--) {
+      var pkgEntry = existingForOrder[k];
+      var prodMatches = pkgEntry.product === itemProd;
+      var sizeMatches = !pkgEntry.bagSize || !itemSize || pkgEntry.bagSize === itemSize;
+      if (prodMatches && sizeMatches) {
+        existingForOrder.splice(k, 1);
+        packagedCount++;
+      }
+    }
+    return { packagedCount: packagedCount, totalBags: totalBags };
+  }
+
+  function annotatePackagedOrderItems(orderId, parsedItems, pkgLogs) {
+    if (!orderId || !parsedItems || !parsedItems.length || !pkgLogs || !pkgLogs.length) return parsedItems;
+    var packagedByOrder = buildPackagedByOrderMap(pkgLogs);
+    var existingForOrder = (packagedByOrder[String(orderId).trim()] || []).slice();
+    if (!existingForOrder.length) return parsedItems;
+    return parsedItems.map(function (item) {
+      var counts = consumePackagedMatches(existingForOrder, item);
+      return Object.assign({}, item, counts);
+    });
+  }
+
   function formatItemPill(itemOrLine) {
     var parsed = (itemOrLine && typeof itemOrLine === 'object' && itemOrLine.product !== undefined)
       ? itemOrLine
       : parseOrderItem(itemOrLine);
+    var packagedBadge = '';
+    if (parsed.packagedCount > 0) {
+      var total = parsed.totalBags || parsed.bagsCount || parsed.qty || 1;
+      packagedBadge = parsed.packagedCount >= total
+        ? '<span class="atelier-item-meta atelier-item-packaged">✓ Packaged</span>'
+        : '<span class="atelier-item-meta atelier-item-packaged--partial">' + parsed.packagedCount + '/' + total + ' Packaged</span>';
+    }
     return '<div class="atelier-item-pill">' +
       '<span class="atelier-item-qty">' + parsed.qty + '×</span>' +
       '<span class="atelier-item-name">' + escapeHtml(parsed.product) + '</span>' +
       (parsed.bagSize ? '<span class="atelier-item-meta" style="font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fde68a;">' + escapeHtml(parsed.bagSize) + '</span>' : '') +
       (parsed.meta ? '<span class="atelier-item-meta">' + escapeHtml(parsed.meta) + '</span>' : '') +
       (parsed.priceBadge ? '<span class="atelier-item-meta" style="font-family: monospace; font-weight: 600; color: #6e5e54;">' + escapeHtml(parsed.priceBadge) + '</span>' : '') +
+      packagedBadge +
       '</div>';
   }
 
@@ -540,15 +591,22 @@
     return y + '-' + m + '-' + day;
   }
 
-  function formatSemanticIdDate(idStr) {
+  function formatSemanticIdDate(idStr, overrideDateStr) {
     var str = String(idStr || '').trim();
     var match = str.match(/^([A-Z]+)-(\d{4})(\d{2})(\d{2})-(.+)$/);
     if (!match) return str;
+    var yStr = match[2], mStr = match[3], dStr = match[4];
+    var dateMatch = String(overrideDateStr || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (dateMatch) {
+      yStr = dateMatch[1];
+      mStr = dateMatch[2];
+      dStr = dateMatch[3];
+    }
     var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    var mNum = parseInt(match[3], 10);
-    var day = parseInt(match[4], 10);
+    var mNum = parseInt(mStr, 10);
+    var day = parseInt(dStr, 10);
     if (mNum < 1 || mNum > 12 || day < 1 || day > 31) return str;
-    return match[1] + ' · ' + monthNames[mNum - 1] + ' ' + day + ', ' + match[2] + ' · ' + match[5];
+    return match[1] + ' · ' + monthNames[mNum - 1] + ' ' + day + ', ' + yStr + ' · ' + match[5];
   }
 
   function buildSearchableSelectHtml(hiddenClass, selectedValue, items, placeholder, options) {
@@ -1651,9 +1709,10 @@
           '<th style="width: 3.75rem; text-align: right;">ACTION</th>' +
           '</tr></thead><tbody>';
 
+        var pkgLogsForOrders = (roastsData && roastsData.blendPackagingLogs) || [];
         filtered.forEach(function (ord) {
           var isSel = selectedItem && selectedItem.orderId === ord.orderId;
-          var parsedItems = parseOrderItems(ord.items, ord.total);
+          var parsedItems = annotatePackagedOrderItems(ord.orderId, parseOrderItems(ord.items, ord.total), pkgLogsForOrders);
           var itemsHtml = '<div class="atelier-item-flow">' +
             parsedItems.map(formatItemPill).join('') +
             '</div>';
@@ -2049,6 +2108,11 @@
           return;
         }
 
+        var roastInputOrder = {};
+        rBatches.forEach(function (r, idx) {
+          roastInputOrder[r.roastId] = idx;
+        });
+
         var rSort = sortState.roasts;
         filteredRoasts.sort(function (a, b) {
           var av, bv;
@@ -2065,10 +2129,13 @@
             av = a[rSort.col] || '';
             bv = b[rSort.col] || '';
           }
-          if (typeof av === 'number' && typeof bv === 'number') {
-            return rSort.dir === 'asc' ? av - bv : bv - av;
-          }
-          return rSort.dir === 'asc' ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
+          var cmp = (typeof av === 'number' && typeof bv === 'number')
+            ? (rSort.dir === 'asc' ? av - bv : bv - av)
+            : (rSort.dir === 'asc' ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av)));
+          if (cmp !== 0) return cmp;
+          var aIdx = roastInputOrder[a.roastId] || 0;
+          var bIdx = roastInputOrder[b.roastId] || 0;
+          return rSort.dir === 'asc' ? aIdx - bIdx : bIdx - aIdx;
         });
 
         var rBanner = renderLoadingOrErrorBanner('roasts', 'Roast Batch Log');
@@ -2368,7 +2435,7 @@
           var ord = ordersData.find(function (o) { return String(o.orderId) === String(orderId); });
           if (!ord) return '';
           var dateStr = String(ord.timestamp || '').split(',')[0];
-          var itemsHtml = parseOrderItems(ord.items, ord.total).map(formatItemPill).join('');
+          var itemsHtml = annotatePackagedOrderItems(ord.orderId, parseOrderItems(ord.items, ord.total), pkgList).map(formatItemPill).join('');
           return '<div class="atelier-roast-popover-head">' +
               '<span class="atelier-roast-popover-id">#' + escapeHtml(ord.orderId) + '</span>' +
               '<span class="atelier-roast-popover-date">' + escapeHtml(dateStr) + '</span>' +
@@ -2699,7 +2766,8 @@
       insp.style.display = 'block';
 
       if (currentDomain === 'orders') {
-        var parsedItems = parseOrderItems(selectedItem.items, selectedItem.total);
+        var orderPkgLogs = (roastsData && roastsData.blendPackagingLogs) || [];
+        var parsedItems = annotatePackagedOrderItems(selectedItem.orderId, parseOrderItems(selectedItem.items, selectedItem.total), orderPkgLogs);
         var hasMissingExplicitPrice = parsedItems.some(function (it) { return !it.hasExplicitPrice && it.unitPrice !== null; });
         var hasMissingGrind = parsedItems.some(function (it) { return !it.grind; });
         var itemsHtml = '<div class="atelier-item-flow" id="atelier-inspector-items-preview">' +
@@ -2785,7 +2853,7 @@
 
         if (itemsInput && itemsPreview) {
           itemsInput.addEventListener('input', function () {
-            var updatedParsed = parseOrderItems(itemsInput.value, selectedItem.total);
+            var updatedParsed = annotatePackagedOrderItems(selectedItem.orderId, parseOrderItems(itemsInput.value, selectedItem.total), orderPkgLogs);
             itemsPreview.innerHTML = updatedParsed.map(formatItemPill).join('');
           });
         }
@@ -3228,7 +3296,7 @@
           return avail > 0 || isExisting;
         }).map(function (r) {
           var avail = Number(r.availableGrams) || 0;
-          var formattedId = formatSemanticIdDate(r.roastId);
+          var formattedId = formatSemanticIdDate(r.roastId, r.date);
           return {
             value: r.roastId,
             title: r.beanName,
@@ -3253,17 +3321,7 @@
           '</div>';
         }).join('');
 
-        var packagedByOrder = {};
-        ((roastsData && roastsData.blendPackagingLogs) || []).forEach(function (pkg) {
-          if (!isNewPkg && String(pkg.logId) === String(selectedItem.logId)) return;
-          var oid = String(pkg.orderId || '').trim();
-          if (!oid) return;
-          if (!packagedByOrder[oid]) packagedByOrder[oid] = [];
-          packagedByOrder[oid].push({
-            product: String(pkg.product || '').trim().toLowerCase(),
-            bagSize: String(pkg.bagSize || '').trim().toLowerCase()
-          });
-        });
+        var packagedByOrder = buildPackagedByOrderMap((roastsData && roastsData.blendPackagingLogs) || [], isNewPkg ? null : selectedItem.logId);
 
         var pkgOrderOnlyItems = [];
         ordersData.slice().sort(function (a, b) {
@@ -3288,18 +3346,8 @@
             return;
           }
           parsedItems.forEach(function (item, idx) {
-            var itemProd = String(item.product || '').trim().toLowerCase();
-            var itemSize = String(item.bagSize || '').trim().toLowerCase();
-            var remainingBags = item.bagsCount || item.qty || 1;
-            for (var k = existingForOrder.length - 1; k >= 0 && remainingBags > 0; k--) {
-              var pkgEntry = existingForOrder[k];
-              var prodMatches = pkgEntry.product === itemProd;
-              var sizeMatches = !pkgEntry.bagSize || !itemSize || pkgEntry.bagSize === itemSize;
-              if (prodMatches && sizeMatches) {
-                existingForOrder.splice(k, 1);
-                remainingBags--;
-              }
-            }
+            var counts = consumePackagedMatches(existingForOrder, item);
+            var remainingBags = counts.totalBags - counts.packagedCount;
             if (remainingBags <= 0) return;
 
             var itemSummary = [remainingBags > 1 ? remainingBags + 'x' : '', item.product, item.bagSize].filter(Boolean).join(' ');
@@ -3968,6 +4016,12 @@
         });
       });
     }
+
+    document.addEventListener('wheel', function (e) {
+      if (document.activeElement && document.activeElement.type === 'number' && e.target === document.activeElement) {
+        document.activeElement.blur();
+      }
+    }, { passive: true });
 
     if (gateForm) {
       gateForm.addEventListener('submit', function (e) {

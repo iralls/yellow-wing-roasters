@@ -757,6 +757,20 @@ td.mono,
   white-space: nowrap;
 }
 
+.atelier-item-packaged {
+  color: #3f5e4d;
+  background: rgba(63, 94, 77, 0.1);
+  border: 1px solid rgba(63, 94, 77, 0.35);
+  font-weight: 700;
+}
+
+.atelier-item-packaged--partial {
+  color: #b45309;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  font-weight: 700;
+}
+
 .atelier-link-btn {
   background: none;
   border: none;
