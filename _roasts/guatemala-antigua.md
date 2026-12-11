@@ -16,6 +16,7 @@ mascot: osprey
 mascot_file: audubon-osprey-transparent.png
 best_seller: true
 price:
+  8oz: 10
   12oz: 12
   1lb: 14
   2lb: 28

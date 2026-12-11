@@ -22,6 +22,7 @@ history:
         slug: ethiopia-yirgacheffe
         ratio: 50%
 price:
+  8oz: 10
   12oz: 12
   1lb: 15
   2lb: 30

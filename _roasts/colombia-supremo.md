@@ -17,6 +17,7 @@ processing_method: Washed
 origins:
   - Colombia Washed
 price:
+  8oz: 10
   12oz: 12
   1lb: 14
   2lb: 28

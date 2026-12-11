@@ -17,6 +17,7 @@ mascot: grey-catbird
 mascot_file: audubon-grey-catbird-transparent.png
 best_seller: true
 price:
+  8oz: 10
   12oz: 12
   1lb: 15
   2lb: 30

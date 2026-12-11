@@ -16,6 +16,7 @@ origins:
 mascot: common-grackle
 mascot_file: common-grackle-transparent.png
 price:
+  8oz: 10
   12oz: 12
   1lb: 16
   2lb: 32

@@ -15,6 +15,7 @@ origins:
 mascot: black-capped-chickadee
 mascot_file: black-capped-chickadee-transparent.png
 price:
+  8oz: 10
   12oz: 12
   1lb: 14
   2lb: 28

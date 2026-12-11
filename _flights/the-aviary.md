@@ -5,7 +5,7 @@ slug: the-aviary
 category: flight
 order: 1
 permalink: /flights/the-aviary/
-price: 38
+price: 32
 mascot_file: audubon-cage-transparent.png
 mascot_alt: "The Aviary cage"
 intro: 'Our four "nest" blends, ranging from bright and floral to dark and smoky'

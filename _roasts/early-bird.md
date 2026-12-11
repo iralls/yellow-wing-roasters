@@ -10,6 +10,7 @@ brewing_method: Pour-over, Espresso, Drip, French Press
 mascot: robin
 mascot_file: american-robin-transparent.png
 price:
+  8oz: 10
   12oz: 12
   1lb: 14
   2lb: 28

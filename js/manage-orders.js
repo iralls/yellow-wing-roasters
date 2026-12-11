@@ -258,9 +258,9 @@
       var detailsStr = detailsMatch ? detailsMatch[1] : '';
       var mainPart = detailsMatch ? rest.replace(/\s*\((.*)\)$/, '').trim() : rest;
 
-      var sizeMatch = mainPart.match(/(\d+\s*[×x]\s*8oz bags|\d+\s*lbs?|12oz|1lb|2lb|5lb)$/);
+      var sizeMatch = mainPart.match(/(\d+\s*[×x]\s*8oz bags|\d+\s*lbs?|8oz|12oz|1lb|2lb|5lb)$/);
       var size = sizeMatch ? sizeMatch[1] : '';
-      var namePart = sizeMatch ? mainPart.replace(/(\d+\s*[×x]\s*8oz bags|\d+\s*lbs?|12oz|1lb|2lb|5lb)$/, '').trim() : mainPart;
+      var namePart = sizeMatch ? mainPart.replace(/(\d+\s*[×x]\s*8oz bags|\d+\s*lbs?|8oz|12oz|1lb|2lb|5lb)$/, '').trim() : mainPart;
 
       var grind = defaultGrind || window.YWR_DEFAULT_GRIND;
       var roastLevel = '';

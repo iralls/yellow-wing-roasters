@@ -1,3 +1,6 @@
+- id: "8oz"
+  label: "8oz"
+  weight_oz: 8
 - id: "12oz"
   label: "12oz"
   weight_oz: 12

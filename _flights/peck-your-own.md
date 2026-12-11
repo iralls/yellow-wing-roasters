@@ -5,13 +5,13 @@ slug: peck-your-own
 category: flight
 order: 2
 permalink: /flights/peck-your-own/
-price: 40
-price_per_bag: 10
+price: 36
+price_per_bag: 9
 min_bags: 4
 no_order: true
 mascot_file: peck-your-own-transparent.png
 mascot_alt: "Peck Your Own"
-intro: "Build your own custom sampler flight: pick any 4 or more of our fresh coffees in 8oz bags ($10/bag)."
+intro: "Build your own custom sampler flight: pick any 4 or more of our fresh coffees in 8oz bags ($9/bag)."
 descriptor: "Sample Flight"
 shop_notes: "Build a custom tasting flight with four or more 8oz bags from our active roster"
 custom_css: flights.css
@@ -61,9 +61,9 @@ custom_css: flights.css
   <div class="hst-drawer open">
     <button type="button" class="hst-drawer-head">Flight Details &amp; Pricing</button>
     <div class="hst-drawer-body">
-      <strong>Minimum Order:</strong> 4 coffees minimum ($40 flight total)<br>
+      <strong>Minimum Order:</strong> 4 coffees minimum ($36 flight total)<br>
       <strong>Bag Size:</strong> 8oz individual sampler bag per coffee<br>
-      <strong>Additional Bags:</strong> $10 for each additional 8oz bag beyond 4<br>
+      <strong>Additional Bags:</strong> $9 for each additional 8oz bag beyond 4<br>
       <strong>Selection:</strong> Pick any combination of our signature blends and single origins
     </div>
   </div>
