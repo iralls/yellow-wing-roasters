@@ -753,15 +753,34 @@
     });
   }
 
+  var MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function sortGroupRows(rows, sortCfg) {
+    rows.sort(function (a, b) {
+      var av = a[sortCfg.col] !== undefined ? a[sortCfg.col] : (a.dimValues[sortCfg.col] || '');
+      var bv = b[sortCfg.col] !== undefined ? b[sortCfg.col] : (b.dimValues[sortCfg.col] || '');
+      if (sortCfg.col === 'month') {
+        var am = MONTH_NAMES.indexOf(av);
+        var bm = MONTH_NAMES.indexOf(bv);
+        var an = am === -1 ? 99 : am;
+        var bn = bm === -1 ? 99 : bm;
+        if (an !== bn) return sortCfg.dir === 'asc' ? an - bn : bn - an;
+      }
+      if (typeof av === 'number' && typeof bv === 'number') {
+        return sortCfg.dir === 'asc' ? av - bv : bv - av;
+      }
+      return sortCfg.dir === 'asc' ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
+    });
+  }
+
   function parseYearMonth(rawDate) {
     if (!rawDate) return { year: 'Unknown', month: 'Unknown', yearMonth: 'Unknown' };
     var str = String(rawDate).trim();
     var isoMatch = str.match(/^(\d{4})[-/](\d{1,2})(?:[-/](\d{1,2}))?/);
-    var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     if (isoMatch) {
       var yIso = isoMatch[1];
       var mNum = parseInt(isoMatch[2], 10);
-      var mName = (mNum >= 1 && mNum <= 12) ? monthNames[mNum - 1] : ('Month ' + mNum);
+      var mName = (mNum >= 1 && mNum <= 12) ? MONTH_NAMES[mNum - 1] : ('Month ' + mNum);
       var mPadded = (mNum < 10 ? '0' : '') + mNum;
       return {
         year: yIso,
@@ -773,7 +792,7 @@
     if (!isNaN(dt.getTime())) {
       var yDt = String(dt.getFullYear());
       var mNumDt = dt.getMonth() + 1;
-      var mNameDt = monthNames[dt.getMonth()];
+      var mNameDt = MONTH_NAMES[dt.getMonth()];
       var mPaddedDt = (mNumDt < 10 ? '0' : '') + mNumDt;
       return {
         year: yDt,
@@ -1614,15 +1633,7 @@
           });
 
           var gRows = Object.keys(groups).map(function (k) { return groups[k]; });
-          var gSort = sortState.groups;
-          gRows.sort(function (a, b) {
-            var av = a[gSort.col] !== undefined ? a[gSort.col] : (a.dimValues[gSort.col] || '');
-            var bv = b[gSort.col] !== undefined ? b[gSort.col] : (b.dimValues[gSort.col] || '');
-            if (typeof av === 'number' && typeof bv === 'number') {
-              return gSort.dir === 'asc' ? av - bv : bv - av;
-            }
-            return gSort.dir === 'asc' ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
-          });
+          sortGroupRows(gRows, sortState.groups);
 
           var gHtml = '<div class="atelier-table-toolbar">' +
             '<h3 class="atelier-table-title">Grouped Orders Summary (' + activeGroupBys.map(function (d) { return d.toUpperCase(); }).join(' + ') + ')</h3>' +
@@ -1876,15 +1887,7 @@
             gboGroups[gk].availGrams += (Number(ord.availableGrams) || 0);
           });
           var gboRows = Object.keys(gboGroups).map(function (k) { return gboGroups[k]; });
-          var gSortGbo = sortState.groups;
-          gboRows.sort(function (a, b) {
-            var av = a[gSortGbo.col] !== undefined ? a[gSortGbo.col] : (a.dimValues[gSortGbo.col] || '');
-            var bv = b[gSortGbo.col] !== undefined ? b[gSortGbo.col] : (b.dimValues[gSortGbo.col] || '');
-            if (typeof av === 'number' && typeof bv === 'number') {
-              return gSortGbo.dir === 'asc' ? av - bv : bv - av;
-            }
-            return gSortGbo.dir === 'asc' ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
-          });
+          sortGroupRows(gboRows, sortState.groups);
           var gboGroupHtml = '<div class="atelier-table-toolbar">' +
             '<h3 class="atelier-table-title">Grouped Green Bean Orders (' + activeGroupBys.join(' + ').toUpperCase() + ')</h3>' +
             '<span class="atelier-count-pill">' + gboRows.length + ' groups</span>' +
@@ -2054,15 +2057,7 @@
               : 0;
           });
           var rgRows = Object.keys(rGroups).map(function (k) { return rGroups[k]; });
-          var gSortR = sortState.groups;
-          rgRows.sort(function (a, b) {
-            var av = a[gSortR.col] !== undefined ? a[gSortR.col] : (a.dimValues[gSortR.col] || '');
-            var bv = b[gSortR.col] !== undefined ? b[gSortR.col] : (b.dimValues[gSortR.col] || '');
-            if (typeof av === 'number' && typeof bv === 'number') {
-              return gSortR.dir === 'asc' ? av - bv : bv - av;
-            }
-            return gSortR.dir === 'asc' ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
-          });
+          sortGroupRows(rgRows, sortState.groups);
           var rgHtml = '<div class="atelier-table-toolbar">' +
             '<h3 class="atelier-table-title">Grouped Roast Batches (' + activeGroupBys.join(' + ').toUpperCase() + ')</h3>' +
             '<span class="atelier-count-pill">' + rgRows.length + ' groups</span>' +
@@ -2301,15 +2296,7 @@
           });
 
           var pgRows = Object.keys(pGroups).map(function (k) { return pGroups[k]; });
-          var pgSort = sortState.groups;
-          pgRows.sort(function (a, b) {
-            var av = a[pgSort.col] !== undefined ? a[pgSort.col] : (a.dimValues[pgSort.col] || '');
-            var bv = b[pgSort.col] !== undefined ? b[pgSort.col] : (b.dimValues[pgSort.col] || '');
-            if (typeof av === 'number' && typeof bv === 'number') {
-              return pgSort.dir === 'asc' ? av - bv : bv - av;
-            }
-            return pgSort.dir === 'asc' ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av));
-          });
+          sortGroupRows(pgRows, sortState.groups);
 
           var pgHtml = '<div class="atelier-table-toolbar">' +
             '<h3 class="atelier-table-title">Grouped Packaging Summary (' + activeGroupBys.join(' + ').toUpperCase() + ')</h3>' +
