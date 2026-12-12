@@ -15,6 +15,15 @@ origins:
   - Guatemala Washed
   - Ethiopia Natural
 history:
+  - date: "2026-11"
+    components:
+      - name: Brazil Cerrado
+        ratio: 50%
+      - name: Guatemala Antigua Washed
+        slug: guatemala-antigua
+        ratio: 30%
+      - name: Ethiopia Guji
+        ratio: 20%
   - date: "2026-10"
     components:
       - name: Brazil Legender Especial Peaberry Natural
