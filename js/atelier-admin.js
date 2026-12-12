@@ -2247,9 +2247,9 @@
           return rSort.dir === 'asc' ? aIdx - bIdx : bIdx - aIdx;
         });
 
-        var rBanner = renderLoadingOrErrorBanner('roasts', 'Roast Batch Log');
+        var rBanner = renderLoadingOrErrorBanner('roasts', 'Roast Log');
         var rHtml = '<div class="atelier-table-toolbar">' +
-          '<h3 class="atelier-table-title">Roast Batch Log</h3>' +
+          '<h3 class="atelier-table-title">Roast Log</h3>' +
           '<div style="display: flex; align-items: center; gap: 0.65rem;">' +
             '<span class="atelier-count-pill">' + filteredRoasts.length + ' batches</span>' +
             '<button type="button" class="atelier-btn-action" id="atelier-new-roast-btn">+ Record Roast Batch</button>' +
@@ -3261,7 +3261,7 @@
         insp.innerHTML = '' +
           '<div class="atelier-inspector-header">' +
             '<div>' +
-              '<div style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; color: #9c6d12; text-transform: uppercase;">Roast Batch Log</div>' +
+              '<div style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; color: #9c6d12; text-transform: uppercase;">Roast Log</div>' +
               '<h3 class="atelier-inspector-title">' + (isNewRoast ? 'New Roast Batch' : escapeHtml(selectedItem.roastId)) + '</h3>' +
             '</div>' +
           '</div>' +
