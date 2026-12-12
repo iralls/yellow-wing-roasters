@@ -834,6 +834,72 @@
     return 0;
   }
 
+  function resolveCanonicalOriginName(comp) {
+    if (!comp) return 'Unassigned';
+    if (comp.slug) {
+      var cat = findCatalogProduct(comp.slug);
+      if (cat && cat.title) return cat.title;
+      return String(comp.slug).replace(/-/g, ' ').replace(/\b\w/g, function (ch) { return ch.toUpperCase(); });
+    }
+    return comp.name || 'Unassigned';
+  }
+
+  function explodeCatalogProduct(productName, weightLbs, bagCount) {
+    var cat = findCatalogProduct(productName);
+    if (cat && Array.isArray(cat.components) && cat.components.length > 0) {
+      return cat.components.map(function (c) {
+        var ratio = (Number(c.ratio) || 0) / 100;
+        return {
+          origin: resolveCanonicalOriginName(c),
+          weightLbs: weightLbs * ratio,
+          bagsCount: bagCount * ratio,
+          ratio: ratio
+        };
+      });
+    }
+    if (cat && cat.title) {
+      return [{ origin: cat.title, weightLbs: weightLbs, bagsCount: bagCount, ratio: 1 }];
+    }
+    return [{ origin: productName || 'Unassigned', weightLbs: weightLbs, bagsCount: bagCount, ratio: 1 }];
+  }
+
+  function explodeLineToOrigins(sp, bagSizesList) {
+    var totalBags = sp.bagsCount || sp.qty || 1;
+    var totalLbs = sp.weightLbs !== undefined
+      ? sp.weightLbs
+      : (totalBags * bagSizeToLbs(sp.bagSize, bagSizesList));
+    var prodName = String(sp.product || '').trim();
+    var qty = sp.qty || 1;
+
+    if (/^(?:peck your own|the aviary)\b/i.test(prodName)) {
+      var picksEntry = (sp.metaParts || []).find(function (m) { return /^Picks:\s*(.+)$/i.test(m); });
+      var picks = picksEntry
+        ? picksEntry.replace(/^Picks:\s*/i, '').split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+        : (/^the aviary\b/i.test(prodName) ? ['Early Bird', 'Feather Soot', 'Chimney Sweep', "Lil' Sipper"] : []);
+      if (picks.length > 0) {
+        var perPickLbs = totalLbs > 0 ? (totalLbs / picks.length) : (0.5 * qty);
+        var perPickBags = totalBags / picks.length;
+        var out = [];
+        picks.forEach(function (pick) {
+          explodeCatalogProduct(pick, perPickLbs, perPickBags).forEach(function (sub) {
+            sub.ratio = sub.ratio / picks.length;
+            out.push(sub);
+          });
+        });
+        return out;
+      }
+    }
+
+    if (/^bank your own burner\b/i.test(prodName) && sp.metaParts && sp.metaParts.length > 0) {
+      var originPart = sp.metaParts[0].replace(/\s*\([^)]*\)\s*$/, '').trim();
+      if (originPart) {
+        return explodeCatalogProduct(originPart, totalLbs, totalBags);
+      }
+    }
+
+    return explodeCatalogProduct(prodName, totalLbs, totalBags);
+  }
+
   function initAtelierAdmin(config) {
     var cfg = config || {};
     var ordersApiUrl = cfg.ordersApiUrl;
@@ -1225,6 +1291,7 @@
                 '<button type="button" class="atelier-pill' + (activeGroupBys.indexOf('year') !== -1 ? ' is-selected' : '') + '" data-group="year">Year</button>' +
                 '<button type="button" class="atelier-pill' + (activeGroupBys.indexOf('month') !== -1 ? ' is-selected' : '') + '" data-group="month">Month</button>' +
                 '<button type="button" class="atelier-pill' + (activeGroupBys.indexOf('roast') !== -1 ? ' is-selected' : '') + '" data-group="roast">Coffee Roast</button>' +
+                '<button type="button" class="atelier-pill' + (activeGroupBys.indexOf('origin') !== -1 ? ' is-selected' : '') + '" data-group="origin">Single Origin</button>' +
                 '<button type="button" class="atelier-pill' + (activeGroupBys.indexOf('size') !== -1 ? ' is-selected' : '') + '" data-group="size">Bag Size</button>' +
                 '<button type="button" class="atelier-pill' + (activeGroupBys.indexOf('grind') !== -1 ? ' is-selected' : '') + '" data-group="grind">Grind Size</button>' +
                 '<button type="button" class="atelier-pill' + (activeGroupBys.indexOf('status') !== -1 ? ' is-selected' : '') + '" data-group="status">Fulfillment Status</button>' +
@@ -1559,7 +1626,8 @@
               return acc + (pl.bagsCount * bagSizeToLbs(pl.bagSize, bagSizes));
             }, 0);
 
-            var isLineSplit = (activeGroupBys.indexOf('roast') !== -1 || activeGroupBys.indexOf('size') !== -1 || activeGroupBys.indexOf('grind') !== -1) && parsedLines.length > 0;
+            var hasOriginGroup = activeGroupBys.indexOf('origin') !== -1;
+            var isLineSplit = (activeGroupBys.indexOf('roast') !== -1 || hasOriginGroup || activeGroupBys.indexOf('size') !== -1 || activeGroupBys.indexOf('grind') !== -1) && parsedLines.length > 0;
             var splits = isLineSplit
               ? parsedLines
               : [{
@@ -1568,7 +1636,8 @@
                   linePrice: orderRev,
                   product: parsedLines[0] ? parsedLines[0].product : '',
                   bagSize: parsedLines[0] ? parsedLines[0].bagSize : '',
-                  grind: parsedLines[0] ? parsedLines[0].grind : ''
+                  grind: parsedLines[0] ? parsedLines[0].grind : '',
+                  metaParts: parsedLines[0] ? parsedLines[0].metaParts : []
                 }];
 
             var knownRevSum = 0;
@@ -1584,7 +1653,35 @@
             }
 
             var ymInfo = parseYearMonth(o.timestamp);
-            splits.forEach(function (sp) {
+            var finalSplits = splits;
+            if (hasOriginGroup) {
+              finalSplits = [];
+              splits.forEach(function (sp) {
+                var spLineRev = 0;
+                if (!isLineSplit) {
+                  spLineRev = orderRev;
+                } else if (sp.linePrice !== null && sp.linePrice !== undefined) {
+                  spLineRev = sp.linePrice;
+                } else if (unpricedBags > 0) {
+                  var remRev = Math.max(0, orderRev - knownRevSum);
+                  spLineRev = remRev * ((sp.bagsCount || sp.qty || 1) / unpricedBags);
+                }
+                explodeLineToOrigins(sp, bagSizes).forEach(function (orig) {
+                  finalSplits.push({
+                    product: sp.product,
+                    bagSize: sp.bagSize,
+                    grind: sp.grind,
+                    origin: orig.origin,
+                    bagsCount: orig.bagsCount,
+                    weightLbs: orig.weightLbs,
+                    linePrice: spLineRev * orig.ratio,
+                    hasExplicitLinePrice: true
+                  });
+                });
+              });
+            }
+
+            finalSplits.forEach(function (sp) {
               var dimVals = {};
               var keyParts = [];
               activeGroupBys.forEach(function (dim) {
@@ -1595,6 +1692,7 @@
                 else if (dim === 'customer') val = o.name || 'Anonymous';
                 else if (dim === 'size') val = sp.bagSize || 'Unassigned';
                 else if (dim === 'roast') val = sp.product || 'Unassigned';
+                else if (dim === 'origin') val = sp.origin || 'Unassigned';
                 else if (dim === 'grind') val = sp.grind || 'Unspecified';
                 else val = String(o[dim] || 'Unassigned');
                 dimVals[dim] = val;
@@ -1617,7 +1715,9 @@
                 ? sp.weightLbs
                 : (lineBags * bagSizeToLbs(sp.bagSize, bagSizes));
               var lineRev = 0;
-              if (!isLineSplit) {
+              if (sp.hasExplicitLinePrice) {
+                lineRev = sp.linePrice;
+              } else if (!isLineSplit) {
                 lineRev = orderRev;
               } else if (sp.linePrice !== null && sp.linePrice !== undefined) {
                 lineRev = sp.linePrice;
@@ -1640,11 +1740,13 @@
             '<span class="atelier-count-pill">' + gRows.length + ' grouped rollups</span>' +
             '</div><div class="atelier-table-wrap"><table class="atelier-table"><thead><tr>';
 
+          var showRoastWeightCols = activeGroupBys.indexOf('origin') !== -1;
           activeGroupBys.forEach(function (dim) {
             gHtml += renderSortTh(dim.toUpperCase(), dim, 'groups', false);
           });
           gHtml += renderSortTh('BAGS', 'bags', 'groups', true) +
             renderSortTh('WEIGHT (LBS)', 'weightLbs', 'groups', true) +
+            (showRoastWeightCols ? renderSortTh('WEIGHT (G)', 'weightLbs', 'groups', true) : '') +
             renderSortTh('LINE / ORDER COUNT', 'count', 'groups', true) +
             renderSortTh('REVENUE', 'revenue', 'groups', true) +
             '</tr></thead><tbody>';
@@ -1653,6 +1755,10 @@
           var sumWeightLbs = 0;
           var sumCount = 0;
           var sumRev = 0;
+          function fmtBagsVal(v) {
+            var rounded = Math.round(v * 100) / 100;
+            return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2);
+          }
 
           gRows.forEach(function (g) {
             sumBags += g.bags;
@@ -1663,16 +1769,24 @@
             activeGroupBys.forEach(function (dim) {
               gHtml += '<td><strong>' + escapeHtml(g.dimValues[dim] || '') + '</strong></td>';
             });
-            gHtml += '<td style="text-align: right; font-family: monospace; font-weight: 700;">' + g.bags + '</td>' +
+            gHtml += '<td style="text-align: right; font-family: monospace; font-weight: 700;">' + fmtBagsVal(g.bags) + '</td>' +
               '<td style="text-align: right; font-family: monospace; font-weight: 700;">' + g.weightLbs.toFixed(2) + ' lbs</td>' +
+              (showRoastWeightCols
+                ? '<td style="text-align: right; font-family: monospace; font-weight: 700; color: #9c6d12;">' +
+                    Math.round(g.weightLbs * GRAMS_PER_LB) + 'g</td>'
+                : '') +
               '<td style="text-align: right; font-family: monospace; font-weight: 700;">' + g.count + '</td>' +
               '<td style="text-align: right; font-family: monospace; font-weight: 700; color: #92400e;">$' + g.revenue.toFixed(2) + '</td>' +
               '</tr>';
           });
           gHtml += '</tbody><tfoot><tr style="font-weight: 700; background: #faf6ef; border-top: 2px solid #e2d7c5;">' +
             '<td colspan="' + activeGroupBys.length + '">Total (' + gRows.length + ' groups)</td>' +
-            '<td style="text-align: right; font-family: monospace;">' + sumBags + '</td>' +
+            '<td style="text-align: right; font-family: monospace;">' + fmtBagsVal(sumBags) + '</td>' +
             '<td style="text-align: right; font-family: monospace;">' + sumWeightLbs.toFixed(2) + ' lbs</td>' +
+            (showRoastWeightCols
+              ? '<td style="text-align: right; font-family: monospace; color: #9c6d12;">' +
+                  Math.round(sumWeightLbs * GRAMS_PER_LB) + 'g</td>'
+              : '') +
             '<td style="text-align: right; font-family: monospace;">' + sumCount + '</td>' +
             '<td style="text-align: right; font-family: monospace; color: #92400e;">$' + sumRev.toFixed(2) + '</td>' +
             '</tr></tfoot></table></div>';

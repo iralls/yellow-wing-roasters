@@ -23,6 +23,17 @@ window.YWR_ROASTS_DATA = {
       price: {% if r.price.first %}{{ r.price | jsonify }}{% elsif r.price %}{{ r.price | jsonify }}{% else %}null{% endif %},
       price_per_bag: {{ r.price_per_bag | default: null | jsonify }},
       min_bags: {{ r.min_bags | default: null | jsonify }},
+      components: [
+        {% if r.history and r.history.first and r.history.first.components %}
+          {% for comp in r.history.first.components %}
+            {
+              name: {{ comp.name | jsonify }},
+              slug: {{ comp.slug | default: null | jsonify }},
+              ratio: {{ comp.ratio | remove: '%' | plus: 0 }}
+            }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        {% endif %}
+      ],
       variants: {
         {% if r.variants %}
           {% for v in r.variants %}
