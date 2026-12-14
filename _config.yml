@@ -49,11 +49,6 @@ nestlings_beans:
     roast_level: 1
     notes: "pomegranate, blackberry jam, blackcurrant, crisp finish"
     description: "High-grown Kenyan lot with vibrant dark fruit — pomegranate, blackberry jam, and blackcurrant — and a crisp, lively finish."
-  - name: "Brazil Legender Peaberry"
-    region: "Machado, Sul de Minas"
-    roast_level: 3
-    notes: "dark chocolate, toasted almonds"
-    description: "Dense, viscous natural peaberry from Machado, Sul de Minas with rich dark chocolate and toasted almond sweetness."
 
 # Stragglers Discounted Limited-Supply Menu (12oz Only)
 stragglers_beans:
@@ -72,6 +67,11 @@ stragglers_beans:
     roast_level: 3
     notes: "bright citrus, brown sugar, milk chocolate"
     description: "Dense, high-grown Tarrazu lot balancing bright sweetness and nuance with smooth chocolate body."
+  - name: "Brazil Legender Peaberry"
+    region: "Machado, Sul de Minas"
+    roast_level: 3
+    notes: "dark chocolate, toasted almonds"
+    description: "Dense, viscous natural peaberry from Machado, Sul de Minas with rich dark chocolate and toasted almond sweetness."
 
 # Centralized Google Forms Endpoints & Form Entries
 google_forms:
