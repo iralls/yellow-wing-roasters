@@ -3428,6 +3428,9 @@
         ordersData.slice().sort(function (a, b) {
           return new Date(b.timestamp || 0).getTime() - new Date(a.timestamp || 0).getTime();
         }).forEach(function (ord) {
+          var ordStatus = String(ord.status || '').trim().toLowerCase();
+          var isSelectedOrd = !isNewPkg && String(selectedItem.orderId || '') === String(ord.orderId);
+          if (!isSelectedOrd && (ordStatus === 'delivered' || ordStatus === 'cancelled' || ordStatus === 'canceled')) return;
           var dateStr = String(ord.timestamp || '').split(',')[0].trim();
           var parsedItems = parseOrderItems(ord.items, ord.total);
           var existingForOrder = (packagedByOrder[String(ord.orderId)] || []).slice();
@@ -3465,7 +3468,11 @@
             });
           });
         });
-        var pkgSubOnlyItems = subsData.map(function (s) {
+        var pkgSubOnlyItems = subsData.filter(function (s) {
+          var subStatus = String(s.status || '').trim().toLowerCase();
+          var isSelectedSub = !isNewPkg && String(selectedItem.orderId || '') === String(s.orderId);
+          return isSelectedSub || (subStatus !== 'cancelled' && subStatus !== 'canceled');
+        }).map(function (s) {
           var dateStr = String(s.timestamp || '').split(',')[0].trim();
           return {
             key: String(s.orderId),
