@@ -125,7 +125,7 @@
     if (norm === 'delayed' || norm === 'paused') cls = 'atelier-status-badge--delayed';
     else if (norm === 'roasted' || norm === 'scheduled') cls = 'atelier-status-badge--roasted';
     else if (norm === 'ready for pickup' || norm === 'ready to deliver' || norm === 'out for delivery' || norm === 'active') cls = 'atelier-status-badge--ready';
-    else if (norm === 'delivered' || norm === 'completed' || norm === 'redeemed') cls = 'atelier-status-badge--delivered';
+    else if (norm === 'delivered' || norm === 'shipped' || norm === 'completed' || norm === 'redeemed') cls = 'atelier-status-badge--delivered';
     else if (norm === 'cancelled' || norm === 'expired') cls = 'atelier-status-badge--cancelled';
 
     return '<span class="atelier-status-badge ' + cls + '">' +
@@ -1277,6 +1277,7 @@
                 '<button type="button" class="atelier-pill' + (activeStatusFilter === 'Roasted' ? ' is-selected' : '') + '" data-status="Roasted">Roasted</button>' +
                 '<button type="button" class="atelier-pill' + (activeStatusFilter === 'Ready for Pickup' ? ' is-selected' : '') + '" data-status="Ready for Pickup">Ready for Pickup</button>' +
                 '<button type="button" class="atelier-pill' + (activeStatusFilter === 'Delivered' ? ' is-selected' : '') + '" data-status="Delivered">Delivered</button>' +
+                '<button type="button" class="atelier-pill' + (activeStatusFilter === 'Shipped' ? ' is-selected' : '') + '" data-status="Shipped">Shipped</button>' +
               '</div>' +
             '</div>' +
             '<div class="atelier-search-box">' +
@@ -2874,11 +2875,18 @@
         var itemsHtml = '<div class="atelier-item-flow" id="atelier-inspector-items-preview">' +
           parsedItems.map(formatItemPill).join('') +
           '</div>';
-        var orderStatuses = ['Received', 'Delayed', 'Roasted', 'Ready for Pickup', 'Ready to Deliver', 'Delivered', 'Cancelled'];
+        var orderStatuses = ['Received', 'Delayed', 'Roasted', 'Ready for Pickup', 'Ready to Deliver', 'Shipped', 'Delivered', 'Cancelled'];
         var statusOptsHtml = orderStatuses.map(function (st) {
           var sel = String(selectedItem.status || 'Received').toLowerCase() === st.toLowerCase() ? ' selected' : '';
           return '<option value="' + escapeHtml(st) + '"' + sel + '>' + escapeHtml(st) + '</option>';
         }).join('');
+        var itemsSubtotal = parseCurrencyVal(selectedItem.total);
+        var initialShipping = parseCurrencyVal(selectedItem.shippingCost);
+        var initialGrandTotal = itemsSubtotal + initialShipping;
+        var priceSummaryHtml = escapeHtml(formatCurrencyDisplay(initialGrandTotal)) +
+          (initialShipping > 0
+            ? '<div style="font-size: 0.68rem; font-weight: 500; color: #7d6b5e;">Items ' + escapeHtml(formatCurrencyDisplay(itemsSubtotal)) + ' + Shipping ' + escapeHtml(formatCurrencyDisplay(initialShipping)) + '</div>'
+            : '');
         var manageLink = orderManageBaseUrl + '?email=' + encodeURIComponent(selectedItem.email || '') + '&token=' + encodeURIComponent(selectedItem.token || '');
 
         insp.innerHTML = '' +
@@ -2887,7 +2895,7 @@
               '<div style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; color: #9c6d12; text-transform: uppercase;">Order Inspector</div>' +
               '<h3 class="atelier-inspector-title">#' + escapeHtml(selectedItem.orderId) + '</h3>' +
             '</div>' +
-            '<div class="atelier-inspector-price">' + escapeHtml(formatCurrencyDisplay(selectedItem.total)) + '</div>' +
+            '<div class="atelier-inspector-price" id="atelier-inspector-grand-total" style="text-align: right;">' + priceSummaryHtml + '</div>' +
           '</div>' +
           '<div class="atelier-inspector-field">' +
             '<label>Customer &amp; Contact</label>' +
@@ -2919,6 +2927,10 @@
               '<textarea id="atelier-order-items-input" class="atelier-textarea" rows="3" style="font-family: monospace; font-size: 0.75rem;">' + escapeHtml(selectedItem.items || '') + '</textarea>' +
             '</div>' +
             '<div class="atelier-inspector-field">' +
+              '<label for="atelier-order-shipping-input">Shipping Cost ($)</label>' +
+              '<input type="number" step="0.01" min="0" id="atelier-order-shipping-input" class="atelier-input" placeholder="0.00" value="' + (initialShipping > 0 ? escapeHtml(initialShipping.toFixed(2)) : '') + '">' +
+            '</div>' +
+            '<div class="atelier-inspector-field">' +
               '<label for="atelier-order-status-select">Fulfillment Status</label>' +
               '<select id="atelier-order-status-select" class="atelier-select">' + statusOptsHtml + '</select>' +
             '</div>' +
@@ -2946,6 +2958,8 @@
         var fillGrindBtn = document.getElementById('atelier-fill-grind-btn');
         var itemsPreview = document.getElementById('atelier-inspector-items-preview');
         var statusSelect = document.getElementById('atelier-order-status-select');
+        var shippingInput = document.getElementById('atelier-order-shipping-input');
+        var grandTotalEl = document.getElementById('atelier-inspector-grand-total');
         var notifyCb = document.getElementById('atelier-order-notify-cb');
         var noticePill = document.getElementById('atelier-order-notice-pill');
         var saveOrderBtn = document.getElementById('atelier-order-save-btn');
@@ -2995,10 +3009,21 @@
           }
         }
 
+        if (shippingInput && grandTotalEl) {
+          shippingInput.addEventListener('input', function () {
+            var shipVal = Math.max(0, parseFloat(shippingInput.value) || 0);
+            var grand = itemsSubtotal + shipVal;
+            grandTotalEl.innerHTML = escapeHtml(formatCurrencyDisplay(grand)) +
+              (shipVal > 0
+                ? '<div style="font-size: 0.68rem; font-weight: 500; color: #7d6b5e;">Items ' + escapeHtml(formatCurrencyDisplay(itemsSubtotal)) + ' + Shipping ' + escapeHtml(formatCurrencyDisplay(shipVal)) + '</div>'
+                : '');
+          });
+        }
+
         statusSelect.addEventListener('change', function () {
           var val = statusSelect.value;
           var changed = val.toLowerCase() !== String(selectedItem.status || '').toLowerCase();
-          var notable = ['Delayed', 'Roasted', 'Ready for Pickup', 'Ready to Deliver', 'Delivered', 'Cancelled'].indexOf(val) !== -1;
+          var notable = ['Delayed', 'Roasted', 'Ready for Pickup', 'Ready to Deliver', 'Shipped', 'Delivered', 'Cancelled'].indexOf(val) !== -1;
           notifyCb.checked = changed && notable;
           syncOrderEmailNotice();
         });
@@ -3008,6 +3033,7 @@
           var newStatus = statusSelect.value;
           var newDetails = detailsInput.value.trim();
           var newItems = itemsInput ? itemsInput.value.trim() : selectedItem.items;
+          var newShippingCost = shippingInput ? Math.round(Math.max(0, parseFloat(shippingInput.value) || 0) * 100) / 100 : 0;
           var shouldNotify = notifyCb.checked;
           saveOrderBtn.disabled = true;
           saveOrderBtn.textContent = 'Saving...';
@@ -3024,6 +3050,7 @@
               status: newStatus,
               statusDetails: newDetails,
               items: newItems,
+              shippingCost: newShippingCost,
               notifyCustomer: !!shouldNotify
             }),
             credentials: 'omit'
@@ -3035,6 +3062,7 @@
               if (res && res.success) {
                 selectedItem.status = newStatus;
                 selectedItem.statusDetails = newDetails;
+                selectedItem.shippingCost = newShippingCost;
                 if (newItems) selectedItem.items = newItems;
                 notifyCb.checked = false;
                 syncOrderEmailNotice();

@@ -42,6 +42,7 @@ function doGet(e) {
     var nameIdx = findColumnIndex(headers, ["Name", "Customer Name", "Full Name"]);
     var itemsIdx = findColumnIndex(headers, ["Items", "Order Items", "Item"]);
     var totalIdx = findColumnIndex(headers, ["Total", "Price", "Cost", "Order Total"]);
+    var shippingIdx = findColumnIndex(headers, ["Shipping", "Shipping Cost"]);
     var deliveryIdx = findColumnIndex(headers, ["Delivery Method", "Delivery"]);
     var addressIdx = findColumnIndex(headers, ["Street address", "Address", "Street Address"]);
     var cityIdx = findColumnIndex(headers, ["City"]);
@@ -85,6 +86,7 @@ function doGet(e) {
           email: row[emailIdx] || "",
           items: itemsIdx !== -1 ? row[itemsIdx] : "",
           total: totalIdx !== -1 ? row[totalIdx] : "",
+          shippingCost: shippingIdx !== -1 ? row[shippingIdx] : "",
           deliveryMethod: deliveryIdx !== -1 && row[deliveryIdx] ? row[deliveryIdx] : "Pickup",
           address: addressIdx !== -1 ? row[addressIdx] : "",
           city: cityIdx !== -1 ? row[cityIdx] : "",
@@ -138,6 +140,7 @@ function doPost(e) {
     var nameIdx = findColumnIndex(headers, ["Name", "Customer Name", "Full Name"]);
     var itemsIdx = findColumnIndex(headers, ["Items", "Order Items", "Item"]);
     var totalIdx = findColumnIndex(headers, ["Total", "Price", "Cost", "Order Total"]);
+    var shippingIdx = findColumnIndex(headers, ["Shipping", "Shipping Cost"]);
     var notesIdx = findColumnIndex(headers, ["Notes", "Order Notes", "Special Instructions"]);
     var statusIdx = requireColumnIndex(headers, ["Status", "Order Status"], "doPost");
     var statusDetailsIdx = findColumnIndex(headers, ["Status Details", "Notes / Details", "Status Note", "Status Message"]);
@@ -220,6 +223,7 @@ function doPost(e) {
           email: oEmail,
           items: itemsIdx !== -1 && aRow[itemsIdx] ? aRow[itemsIdx].toString().trim() : "",
           total: totalIdx !== -1 && aRow[totalIdx] ? aRow[totalIdx].toString().trim() : "",
+          shippingCost: shippingIdx !== -1 && aRow[shippingIdx] ? aRow[shippingIdx].toString().trim() : "",
           deliveryMethod: aDeliveryIdx !== -1 && aRow[aDeliveryIdx] ? aRow[aDeliveryIdx].toString().trim() : "Pickup",
           address: aAddressIdx !== -1 && aRow[aAddressIdx] ? aRow[aAddressIdx].toString().trim() : "",
           city: aCityIdx !== -1 && aRow[aCityIdx] ? aRow[aCityIdx].toString().trim() : "",
@@ -272,6 +276,14 @@ function doPost(e) {
         var newItems = postData.items.toString().trim();
         sheet.getRange(adminTargetRow, itemsIdx + 1).setValue(newItems);
       }
+      var savedShippingStr = "";
+      if (postData.shippingCost !== undefined && shippingIdx !== -1) {
+        var newShippingNum = parseFloat(postData.shippingCost);
+        if (!isNaN(newShippingNum) && newShippingNum > 0) {
+          savedShippingStr = '$' + newShippingNum.toFixed(2);
+        }
+        sheet.getRange(adminTargetRow, shippingIdx + 1).setValue(savedShippingStr);
+      }
 
       var lower = newStatus.toLowerCase();
       var notifyCustomer = postData.notifyCustomer === true;
@@ -286,6 +298,7 @@ function doPost(e) {
         orderId: adminOrderId,
         status: newStatus,
         statusDetails: newStatusDetails,
+        shippingCost: savedShippingStr,
         emailSent: emailSent
       });
     }

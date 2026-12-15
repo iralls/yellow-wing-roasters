@@ -121,6 +121,7 @@ function sendStatusEmailForRow(sheet, rowIdx) {
   var emailCol = requireColumnIndex(headers, ["Email", "Email Address"], "sendStatusEmail") + 1;
   var itemsCol = findColumnIndex(headers, ["Items", "Order Items", "Item"]) + 1;
   var totalCol = findColumnIndex(headers, ["Total", "Price", "Cost", "Order Total"]) + 1;
+  var shippingCol = findColumnIndex(headers, ["Shipping", "Shipping Cost"]) + 1;
   var deliveryCol = findColumnIndex(headers, ["Delivery Method", "Delivery"]) + 1;
   var statusCol = requireColumnIndex(headers, ["Status", "Order Status"], "sendStatusEmail") + 1;
   var statusDetailsCol = findColumnIndex(headers, ["Status Details", "Notes / Details", "Status Note", "Status Message"]) + 1;
@@ -130,6 +131,7 @@ function sendStatusEmailForRow(sheet, rowIdx) {
   var customerEmail = sheet.getRange(rowIdx, emailCol).getValue().toString().trim();
   var items = itemsCol > 0 ? sheet.getRange(rowIdx, itemsCol).getValue().toString().trim() : "";
   var cost = totalCol > 0 ? sheet.getRange(rowIdx, totalCol).getValue().toString().trim() : "";
+  var rawShipping = shippingCol > 0 ? sheet.getRange(rowIdx, shippingCol).getValue().toString().trim() : "";
   var deliveryMethod = deliveryCol > 0 ? sheet.getRange(rowIdx, deliveryCol).getValue().toString().trim() : "Pickup";
   var status = sheet.getRange(rowIdx, statusCol).getValue().toString().trim();
   var statusDetails = statusDetailsCol > 0 ? sheet.getRange(rowIdx, statusDetailsCol).getValue().toString().trim() : "";
@@ -154,7 +156,12 @@ function sendStatusEmailForRow(sheet, rowIdx) {
   template.manageToken = manageToken;
   template.customerEmail = customerEmail;
   template.items = formatOrderItemsHtml_(items);
-  template.cost = cost;
+  var itemsNum = parseFloat(String(cost || '0').replace(/[^0-9.-]/g, '')) || 0;
+  var shippingNum = parseFloat(String(rawShipping || '0').replace(/[^0-9.-]/g, '')) || 0;
+  var formattedCost = cost ? ('$' + itemsNum.toFixed(2)) : '';
+  template.cost = formattedCost;
+  template.shippingCost = shippingNum > 0 ? ('$' + shippingNum.toFixed(2)) : '';
+  template.grandTotal = shippingNum > 0 ? ('$' + (itemsNum + shippingNum).toFixed(2)) : formattedCost;
   template.deliveryMethod = deliveryMethod;
   template.status = status;
   template.statusDetails = statusDetails;

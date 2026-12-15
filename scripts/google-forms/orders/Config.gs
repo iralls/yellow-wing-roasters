@@ -24,6 +24,7 @@ var NOTIFY_STATUSES = [
   'ready for pickup',
   'ready to deliver',
   'out for delivery',
+  'shipped',
   'delivered',
   'cancelled'
 ];
@@ -63,6 +64,13 @@ var STATUS_CONFIGS = {
     message: "Your coffee is packaged and on its way to your doorstep today!",
     detailsLabel: 'Delivery Instructions',
     subject: function (orderId) { return "Out for Delivery: Your Yellow Wing Roasters order (#" + orderId + ")"; }
+  },
+  'shipped': {
+    badgeClass: 'status-delivered',
+    title: 'Order Shipped!',
+    message: "Your coffee has been shipped and is on its way to you!",
+    detailsLabel: 'Shipping / Tracking Note',
+    subject: function (orderId) { return "Shipped: Your Yellow Wing Roasters order (#" + orderId + ")"; }
   },
   'delivered': {
     badgeClass: 'status-delivered',

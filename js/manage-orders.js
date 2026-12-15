@@ -224,7 +224,7 @@
     if (s === 'delayed') return 'status-delayed';
     if (s === 'roasted') return 'status-roasted';
     if (s === 'ready for pickup' || s === 'ready to deliver' || s === 'out for delivery') return 'status-ready';
-    if (s === 'delivered') return 'status-delivered';
+    if (s === 'delivered' || s === 'shipped') return 'status-delivered';
     if (s === 'cancelled') return 'status-cancelled';
     return 'status-received';
   }
@@ -397,6 +397,11 @@
         '<strong>Out for Delivery:</strong> ' +
         (order.statusDetails ? escapeHtml(order.statusDetails) : 'Your coffee is packaged and on its way to your doorstep today!') +
         '</div>';
+    } else if (lowerStatus === 'shipped') {
+      html += '<div class="order-delivered-box">' +
+        '<strong>Order Shipped:</strong> Your coffee has been shipped! ' +
+        (order.statusDetails ? escapeHtml(order.statusDetails) : 'Enjoy every fresh cup!') +
+        '</div>';
     } else if (lowerStatus === 'delivered') {
       html += '<div class="order-delivered-box">' +
         '<strong>Order Delivered:</strong> Your coffee has been hand delivered. ' +
@@ -438,11 +443,29 @@
         '</div>';
     });
 
-    html += '<div class="order-summary-row">' +
-      '<span class="order-total-label">Total</span>' +
-      '<span class="order-total-val">' + escapeHtml(formatPrice(order.total)) + '</span>' +
-      '</div>' +
-      '</div>';
+    var itemsTotalNum = parseFloat(String(order.total || '0').replace(/[^0-9.-]/g, '')) || 0;
+    var shippingNum = parseFloat(String(order.shippingCost || '0').replace(/[^0-9.-]/g, '')) || 0;
+    if (shippingNum > 0) {
+      html += '<div class="order-summary-row">' +
+        '<span class="order-total-label">Items Subtotal</span>' +
+        '<span class="order-total-val">' + escapeHtml(formatPrice(itemsTotalNum)) + '</span>' +
+        '</div>' +
+        '<div class="order-summary-row">' +
+        '<span class="order-total-label">Shipping</span>' +
+        '<span class="order-total-val">' + escapeHtml(formatPrice(shippingNum)) + '</span>' +
+        '</div>' +
+        '<div class="order-summary-row">' +
+        '<span class="order-total-label">Total</span>' +
+        '<span class="order-total-val">' + escapeHtml(formatPrice(itemsTotalNum + shippingNum)) + '</span>' +
+        '</div>' +
+        '</div>';
+    } else {
+      html += '<div class="order-summary-row">' +
+        '<span class="order-total-label">Total</span>' +
+        '<span class="order-total-val">' + escapeHtml(formatPrice(order.total)) + '</span>' +
+        '</div>' +
+        '</div>';
+    }
 
     // Action Buttons (Orders are immutable; cancellation allowed before roasting)
     if (canCancel) {
