@@ -417,8 +417,10 @@
     // Delivery Method Meta
     html += '<div class="order-delivery-meta">' +
       '<strong>Delivery Method:</strong> ' + escapeHtml(order.deliveryMethod);
-    if (order.deliveryMethod === 'Hand delivery' && order.address) {
-      html += ' &bull; ' + escapeHtml(order.address) + ', ' + escapeHtml(order.city) + ' ' + escapeHtml(order.state) + ' ' + escapeHtml(order.zip);
+    if (order.address) {
+      var stateZip = [order.state ? escapeHtml(order.state) : '', order.zip ? escapeHtml(order.zip) : ''].filter(Boolean).join(' ');
+      var cityStateZip = [order.city ? escapeHtml(order.city) : '', stateZip].filter(Boolean).join(', ');
+      html += ' &bull; ' + escapeHtml(order.address) + (cityStateZip ? ', ' + cityStateZip : '');
     }
     html += '</div>';
 

@@ -609,6 +609,13 @@
     return match[1] + ' · ' + monthNames[mNum - 1] + ' ' + day + ', ' + yStr + ' · ' + match[5];
   }
 
+  function formatFullAddressHtml(item) {
+    if (!item || !item.address) return '';
+    var stateZip = [item.state ? escapeHtml(item.state) : '', item.zip ? escapeHtml(item.zip) : ''].filter(Boolean).join(' ');
+    var cityStateZip = [item.city ? escapeHtml(item.city) : '', stateZip].filter(Boolean).join(', ');
+    return '<br>' + escapeHtml(item.address) + (cityStateZip ? '<br>' + cityStateZip : '');
+  }
+
   function buildSearchableSelectHtml(hiddenClass, selectedValue, items, placeholder, options) {
     var opts = options || {};
     var selectedKey = opts.selectedKey !== undefined ? String(opts.selectedKey) : '';
@@ -2907,7 +2914,7 @@
           '<div class="atelier-inspector-field">' +
             '<label>Delivery Method &amp; Destination</label>' +
             '<div class="atelier-inspector-value">' + escapeHtml(selectedItem.deliveryMethod) +
-              (selectedItem.address ? '<br>' + escapeHtml(selectedItem.address) + (selectedItem.city ? ', ' + escapeHtml(selectedItem.city) : '') : '') +
+              formatFullAddressHtml(selectedItem) +
             '</div>' +
           '</div>' +
           '<div class="atelier-inspector-field">' +
@@ -3722,7 +3729,7 @@
           '<div class="atelier-inspector-field">' +
             '<label>Delivery</label>' +
             '<div class="atelier-inspector-value">' + escapeHtml(selectedItem.deliveryMethod) +
-              (selectedItem.address ? '<br>' + escapeHtml(selectedItem.address) + (selectedItem.city ? ', ' + escapeHtml(selectedItem.city) : '') : '') +
+              formatFullAddressHtml(selectedItem) +
             '</div>' +
           '</div>' +
           '<div class="atelier-inspector-box">' +
