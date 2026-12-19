@@ -31,8 +31,8 @@ home:
     copy: "Small-batch coffee delivered free to your door, with flexible subscriptions and custom, collaborative roasting"
     cta_label: "Shop Coffees"
     cta_url: "/shop/"
-    image: "/images/audubon-feather-transparent.png"
-    image_alt: "Yellow Wing Roasters Feather"
+    image: "/images/audubon-branch-transparent.png"
+    image_alt: "Audubon Coffee Branch"
   approach:
     kicker: "Our Approach"
     copy: "We roast every bag in small batches only after you order, and deliver locally for free."
