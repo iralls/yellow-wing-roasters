@@ -178,7 +178,7 @@ img { display: block; max-width: 100%; }
   text-decoration: none;
 }
 
-.ywr-logo img { height: 62px; width: auto; }
+.ywr-logo img { height: 54px; width: auto; }
 
 .ywr-logo__text {
   display: flex;
@@ -502,7 +502,7 @@ img { display: block; max-width: 100%; }
   padding: clamp(4.5rem, 9vw, 7.5rem) clamp(24px, 5vw, 64px);
   text-align: center;
 }
-.ywr-approach p { color: var(--ywr-muted); max-width: 46ch; margin: 0 auto 1.75rem; line-height: 1.9; font-size: 1.04rem; }
+.ywr-approach p { color: var(--ywr-muted); max-width: 56ch; margin: 0 auto 1.75rem; line-height: 1.9; font-size: 1.04rem; }
 .ywr-approach-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
 .ywr-approach-links a { font-size: 0.84rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--ywr-ink); }
 .ywr-approach-links a:hover { opacity: 0.6; }
