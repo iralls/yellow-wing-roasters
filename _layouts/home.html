@@ -5,8 +5,7 @@ layout: default
 {% assign spotlight = site.roasts | where: "slug", h.spotlight_slug | first %}
 
 <main>
-  <div class="ywr-band-wrap ywr-band-wrap--hero">
-    <img src="{{ h.hero.image | relative_url }}" alt="" class="ywr-hero-branch" aria-hidden="true">
+  <div class="ywr-band-wrap">
     <section class="ywr-hero-inner ywr-hero">
       <div>
         <h1>{{ h.hero.heading }}</h1>
@@ -14,6 +13,9 @@ layout: default
         <div class="ywr-actions">
           <a href="{{ h.hero.cta_url | relative_url }}" class="ywr-btn">{{ h.hero.cta_label }}</a>
         </div>
+      </div>
+      <div class="ywr-hero-art">
+        <img src="{{ h.hero.image | relative_url }}" alt="{{ h.hero.image_alt }}">
       </div>
     </section>
   </div>
