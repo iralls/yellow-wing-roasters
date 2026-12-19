@@ -147,6 +147,8 @@ img { display: block; max-width: 100%; }
 
 .ywr-header__nav.is-open { display: flex; }
 
+.ywr-header__cart-desktop { display: none; }
+
 @media (min-width: 820px) {
   .ywr-header__inner {
     display: grid;
@@ -168,6 +170,8 @@ img { display: block; max-width: 100%; }
     justify-self: center;
   }
   .ywr-header__right { grid-column: 3; grid-row: 1; justify-self: end; }
+  .ywr-header__cart-desktop { display: flex; }
+  .ywr-header__cart-mobile { display: none; }
   .ywr-menu-btn { display: none; }
 }
 

@@ -182,8 +182,9 @@
       }
 
       var indicator = document.getElementById('ywr-cart-indicator');
-      var el = document.getElementById('ywr-cart-count');
-      if (el) el.textContent = total;
+      document.querySelectorAll('.ywr-cart-count').forEach(function (el) {
+        el.textContent = total;
+      });
       if (indicator) indicator.classList.toggle('cart-indicator-empty', total === 0);
 
       // Render Slide-Out Cart Drawer (Popout from right)
