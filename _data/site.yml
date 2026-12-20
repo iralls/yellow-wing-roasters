@@ -10,6 +10,8 @@ nav:
     url: "/shop/"
   - label: "Subscriptions"
     url: "/subscriptions/"
+  - label: "Pantry"
+    url: "/pantry/"
   - label: "About"
     url: "/about/"
 

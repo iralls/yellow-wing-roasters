@@ -1,7 +1,8 @@
 ---
-layout: category
-title: "Pantry & Treats"
+layout: collection
+title: Pantry
+kicker: "Artisan Treats & Sweet Companions"
+collection: pantry
+default_meta: "Pantry"
 permalink: /pantry/
-category: pantry
-intro: "Artisan treats, pantry staples, and sweet companions to pair with your daily brew."
 ---

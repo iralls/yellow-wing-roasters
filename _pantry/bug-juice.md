@@ -2,7 +2,7 @@
 title: "Bug Juice"
 subtitle: "Coffee Liqueur"
 slug: bug-juice
-published: false
+published: true
 category: pantry
 order: 4
 permalink: /pantry/bug-juice/

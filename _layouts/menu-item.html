@@ -56,6 +56,7 @@ layout: default
         {% assign first_char = page.price | slice: 0, 1 %}
         {% assign p_str = page.price | append: "" %}
         <span id="ywrPrice">{% if first_char == "$" or p_str contains " " %}{{ page.price }}{% else %}${{ page.price }}{% endif %}</span>
+        {% if page.size %}<span id="ywrSizeLabel" style="font-size:0.78rem; color:var(--ywr-muted);">{{ page.size }}</span>{% endif %}
       {% endif %}
     </div>
   {% elsif p_status_info.banner_text %}
@@ -91,6 +92,7 @@ layout: default
         </div>
       {% endif %}
 
+      {% unless page.category == 'pantry' %}
       <span class="rd-label">Grind</span>
       <div class="rd-opts" id="ywrGrinds">
         {% for gr in site.data.grind_levels %}
@@ -99,6 +101,7 @@ layout: default
                   data-grind="{{ gr.value }}">{{ gr.label }}</button>
         {% endfor %}
       </div>
+      {% endunless %}
 
       <div style="margin-top:1.75rem;">
         <button type="button" class="ywr-btn" id="ywrAtcBtn">Add to Cart</button>
@@ -154,8 +157,8 @@ document.addEventListener('DOMContentLoaded', function () {
   var atcBtn = document.getElementById('ywrAtcBtn');
   var isSub = {{ is_sub | jsonify }};
   var purchaseOption = 'onetime';
-  var activeSize = {% if page.price[default_bag_size] %}{{ default_bag_size | jsonify }}{% else %}{{ page.shop_meta | default: "" | jsonify }}{% endif %};
-  var activeGrind = {{ default_grind | jsonify }};
+  var activeSize = {% if page.price[default_bag_size] %}{{ default_bag_size | jsonify }}{% elsif page.size %}{{ page.size | jsonify }}{% else %}{{ page.shop_meta | default: "" | jsonify }}{% endif %};
+  var activeGrind = {% if page.category == 'pantry' %}null{% else %}{{ default_grind | jsonify }}{% endif %};
   var subFrequency = {% if is_sub %}{{ page.frequencies[0] | jsonify }}{% elsif page.subscription %}{{ page.subscription.frequencies[0] | jsonify }}{% else %}null{% endif %};
 
   function updatePriceDisplay() {
