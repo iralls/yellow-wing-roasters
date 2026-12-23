@@ -11,7 +11,6 @@ brewing_method: Drip, French Press, Pour-over
 processing_method: Swiss Water Decaf
 mascot: mourning-dove
 mascot_file: audubon-mourning-dove-transparent.png
-published: false
 origins:
   - Colombia Swiss Water Decaf
 price:
