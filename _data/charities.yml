@@ -9,3 +9,8 @@
   name: "Electronic Frontier Foundation (EFF)"
   url: "https://www.eff.org/"
   logo: "eff-logo.svg"
+- month: "2026-10"
+  month_label: "October 2026"
+  name: "National Audubon Society"
+  url: "https://www.audubon.org/"
+  logo: "audubon-logo.svg"
