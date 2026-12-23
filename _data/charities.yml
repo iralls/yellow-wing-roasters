@@ -4,3 +4,8 @@
   url: "https://tapcancerout.org/"
   donate_url: "https://tapcancerout.org/donate/"
   logo: "tap-cancer-out-logo.png"
+- month: "2026-11"
+  month_label: "November 2026"
+  name: "Electronic Frontier Foundation (EFF)"
+  url: "https://www.eff.org/"
+  logo: "eff-logo.svg"
