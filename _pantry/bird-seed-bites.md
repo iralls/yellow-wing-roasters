@@ -8,7 +8,7 @@ order: 1
 permalink: /pantry/bird-seed-bites/
 mascot_file: chocolate-bites.png
 mascot_alt: "Chocolate Quinoa and Espresso Bites"
-price: 12
+price: 15
 size: "8oz"
 descriptor: "chocolate quinoa and espresso bites"
 intro: "Crisped quinoa and freshly ground espresso formed into crunchy dark chocolate squares. An energizing treat inspired by wild bird seed treats."
