@@ -35,7 +35,6 @@
         {% for item in cfg.nav %}
           <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="is-active"{% endif %}>{{ item.label }}</a>
         {% endfor %}
-        <a href="{{ cfg.cart.url | relative_url }}" class="ywr-header__cart-mobile{% if page.url == cfg.cart.url %} is-active{% endif %}">{{ cfg.cart.label }} (<span class="ywr-cart-count">0</span>)</a>
       </nav>
     </div>
   </header>
