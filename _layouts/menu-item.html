@@ -20,7 +20,7 @@ layout: default
   {% assign is_subscribable = false %}
 {% endif %}
 
-<main class="ctd-wrap">
+<main class="ctd-wrap{% unless page.category == 'custom' or page.category == 'gift' or page.no_order or is_orderable == false %}{% if page.price %} ctd-wrap--has-dock{% endif %}{% endunless %}">
   {% if page.category or p_status_info.badge %}
     <p class="ywr-kicker">
       {{ page.category }}{% if page.category and p_status_info.badge %} &middot; {% endif %}{% if p_status_info.badge %}{{ p_status_info.badge }}{% endif %}
@@ -103,7 +103,7 @@ layout: default
       </div>
       {% endunless %}
 
-      <div style="margin-top:1.75rem;">
+      <div class="ctd-atc-inline" style="margin-top:1.75rem;">
         <button type="button" class="ywr-btn" id="ywrAtcBtn">Add to Cart</button>
       </div>
     {% endif %}
@@ -149,32 +149,64 @@ layout: default
 
 {% unless page.category == 'custom' or page.category == 'gift' or page.no_order or is_orderable == false %}
 {% if page.price %}
+<div class="ywr-mobile-atc-dock" aria-label="Quick add to cart">
+  <div class="ywr-mobile-atc-dock__inner">
+    <div class="ywr-mobile-atc-dock__info">
+      <span class="ywr-mobile-atc-dock__price" id="ywrDockPrice">
+        {% if page.price[default_bag_size] %}
+          ${{ page.temporary_price[default_bag_size] | default: page.price[default_bag_size] }}
+        {% else %}
+          {% assign first_char = page.price | slice: 0, 1 %}
+          {% assign p_str = page.price | append: "" %}
+          {% if first_char == "$" or p_str contains " " %}{{ page.price }}{% else %}${{ page.price }}{% endif %}
+        {% endif %}
+      </span>
+      <span class="ywr-mobile-atc-dock__meta" id="ywrDockMeta">
+        {% if page.price[default_bag_size] %}{{ default_bag_size }}{% elsif page.size %}{{ page.size }}{% endif %}{% unless page.category == 'pantry' %} &middot; {{ default_grind }}{% endunless %}
+      </span>
+    </div>
+    <button type="button" class="ywr-btn" id="ywrDockAtcBtn">Add to Cart</button>
+  </div>
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var priceEl = document.getElementById('ywrPrice');
   var origEl = document.getElementById('ywrOrigPrice');
   var sizeLabel = document.getElementById('ywrSizeLabel');
   var atcBtn = document.getElementById('ywrAtcBtn');
+  var dockPriceEl = document.getElementById('ywrDockPrice');
+  var dockMetaEl = document.getElementById('ywrDockMeta');
+  var dockAtcBtn = document.getElementById('ywrDockAtcBtn');
   var isSub = {{ is_sub | jsonify }};
   var purchaseOption = 'onetime';
   var activeSize = {% if page.price[default_bag_size] %}{{ default_bag_size | jsonify }}{% elsif page.size %}{{ page.size | jsonify }}{% else %}{{ page.shop_meta | default: "" | jsonify }}{% endif %};
   var activeGrind = {% if page.category == 'pantry' %}null{% else %}{{ default_grind | jsonify }}{% endif %};
   var subFrequency = {% if is_sub %}{{ page.frequencies[0] | jsonify }}{% elsif page.subscription %}{{ page.subscription.frequencies[0] | jsonify }}{% else %}null{% endif %};
 
+  function syncDockMeta() {
+    if (!dockMetaEl) return;
+    var itemIsSub = isSub || purchaseOption === 'subscribe';
+    var sizePart = itemIsSub ? ('/mo · ' + activeSize) : activeSize;
+    dockMetaEl.textContent = activeGrind ? (sizePart + ' · ' + activeGrind) : sizePart;
+  }
+
   function updatePriceDisplay() {
     var activeBtn = document.querySelector('#ywrSizes .rd-opt.is-active');
     var reg = activeBtn.dataset.reg;
     var sale = activeBtn.dataset.sale;
     var itemIsSub = isSub || purchaseOption === 'subscribe';
+    var shownPrice = (!itemIsSub && sale) ? ('$' + sale) : ('$' + reg);
     if (!itemIsSub && sale) {
       origEl.textContent = '$' + reg;
       origEl.style.display = 'inline';
-      priceEl.textContent = '$' + sale;
     } else {
       origEl.style.display = 'none';
-      priceEl.textContent = '$' + reg;
     }
+    priceEl.textContent = shownPrice;
     sizeLabel.textContent = itemIsSub ? ('/mo · ' + activeSize) : activeSize;
+    if (dockPriceEl) dockPriceEl.textContent = shownPrice;
+    syncDockMeta();
   }
 
   document.querySelectorAll('#ywrPurchaseOpts .rd-opt').forEach(function (btn) {
@@ -200,6 +232,7 @@ document.addEventListener('DOMContentLoaded', function () {
       document.querySelectorAll('#ywrGrinds .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
       btn.classList.add('is-active');
       activeGrind = btn.dataset.grind;
+      syncDockMeta();
     });
   });
 
@@ -224,16 +257,25 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       var added = window.ywrAddToCart(item, 1);
       if (added) {
-        var prev = atcBtn.textContent;
-        atcBtn.textContent = 'Added to Cart!';
-        atcBtn.disabled = true;
-        setTimeout(function () {
-          atcBtn.textContent = prev;
-          atcBtn.disabled = false;
-        }, 1400);
+        [atcBtn, dockAtcBtn].forEach(function (b) {
+          if (!b) return;
+          var prev = b.textContent;
+          b.textContent = 'Added to Cart!';
+          b.disabled = true;
+          setTimeout(function () {
+            b.textContent = prev;
+            b.disabled = false;
+          }, 1400);
+        });
       } else {
         console.error('ywrAddToCart failed for item:', item);
       }
+    });
+  }
+
+  if (dockAtcBtn && atcBtn) {
+    dockAtcBtn.addEventListener('click', function () {
+      atcBtn.click();
     });
   }
 });
