@@ -672,6 +672,14 @@ img { display: block; max-width: 100%; }
 .order-summary-line { display: flex; justify-content: space-between; padding: 0.4rem 0; font-size: 0.9rem; }
 .order-summary-total { border-top: 1px solid var(--ywr-rule); margin-top: 0.5rem; padding-top: 0.75rem; font-weight: 600; font-size: 1rem; }
 
+@media (max-width: 720px) {
+  .ywr-form-input,
+  .ywr-form-textarea { font-size: 1rem; }
+  .ywr-cart-card { padding: 1.25rem; }
+  .order-radio-label { min-height: 44px; }
+  .order-cart-card-remove { width: 36px; height: 36px; font-size: 1.15rem; }
+}
+
 /* Compatibility styles for existing .hst-* forms & drawers inside Ma layouts */
 .hst-form {
   text-align: left;
