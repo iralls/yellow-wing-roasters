@@ -156,10 +156,28 @@ permalink: /shop-fairplay/
       display: none !important;
     }
 
+    html {
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    body {
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ywr-header {
+      flex-shrink: 0;
+    }
+
     .fp-page {
       padding: 0;
       min-height: 0;
-      height: calc(100dvh - 60px);
+      flex: 1;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -212,11 +230,16 @@ permalink: /shop-fairplay/
       flex: 1;
       min-height: 0;
       display: flex;
-      flex-direction: column;
-      gap: 0;
-      overflow-y: auto;
-      scroll-snap-type: y mandatory;
+      flex-direction: row;
+      align-items: center;
+      gap: 1rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
       -webkit-overflow-scrolling: touch;
+      padding: 1rem 9vw;
+      background: #f2ede0;
       scrollbar-width: none;
     }
 
@@ -225,32 +248,104 @@ permalink: /shop-fairplay/
     }
 
     .fp-grid-item {
-      flex: 0 0 100%;
-      height: 100%;
-      scroll-snap-align: start;
+      flex: 0 0 82vw;
+      max-width: 340px;
+      scroll-snap-align: center;
       scroll-snap-stop: always;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.75rem;
-      padding: 1rem 1.25rem 1.25rem;
       box-sizing: border-box;
     }
 
     .fp-card {
-      width: min(86vw, 350px);
-      max-height: 74dvh;
+      width: 100%;
+      max-height: 100%;
+      aspect-ratio: 5 / 7;
+      touch-action: pan-x;
+    }
+
+    .fp-now-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem calc(0.85rem + env(safe-area-inset-bottom));
+      background: var(--fp-card-front);
+      border-top: 1px solid var(--fp-border);
+      flex-shrink: 0;
+    }
+
+    .fp-now-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .fp-now-title {
+      font-family: 'Amatic SC', var(--ywr-display, cursive, sans-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--fp-ink);
+      margin: 0 0 0.15rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fp-now-meta {
+      font-size: 0.76rem;
+      color: var(--fp-muted);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fp-now-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .fp-now-flip {
+      appearance: none;
+      border: 1px solid var(--fp-border);
+      background: var(--fp-bg);
+      color: var(--fp-ink);
+      border-radius: 9999px;
+      padding: 0.55rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      min-height: 42px;
+      cursor: pointer;
+    }
+
+    .fp-now-order {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      background: var(--fp-accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0.55rem 1rem;
+      min-height: 42px;
+      white-space: nowrap;
     }
 
     .fp-mobile-cue {
-      display: block;
-      font-family: 'Figtree', var(--font-sans, sans-serif);
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--fp-muted);
-      letter-spacing: 0.04em;
+      display: none;
     }
+  }
+
+  .fp-now-bar {
+    display: none;
   }
 
   .fp-mobile-cue {
@@ -329,6 +424,25 @@ permalink: /shop-fairplay/
   .fp-card-back {
     transform: rotateY(180deg);
     background-color: var(--fp-card-back);
+  }
+
+  @media (max-width: 720px) {
+    .fp-card-front {
+      transform: rotateX(0deg);
+    }
+
+    .fp-card-back {
+      transform: rotateX(180deg);
+    }
+
+    .fp-card:focus-visible .fp-card-inner,
+    .fp-card.is-flipped .fp-card-inner {
+      transform: rotateX(180deg);
+    }
+
+    .fp-card.is-flipped.is-flip-down .fp-card-inner {
+      transform: rotateX(-180deg);
+    }
   }
 
   .fp-card-back-header {
@@ -490,13 +604,13 @@ permalink: /shop-fairplay/
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0.5rem 0.75rem;
+    padding: 0.25rem 0.5rem;
     min-height: 0;
   }
 
   .fp-card-img {
-    width: 82%;
-    height: 76%;
+    width: 86%;
+    height: 84%;
     object-fit: contain;
   }
 
@@ -619,7 +733,12 @@ permalink: /shop-fairplay/
         {% assign level_info = site.data.roast_levels[r.roast_level] %}
         {% assign cat_slug = r.category | downcase %}
 
-        <li class="fp-grid-item{% if alt_mod == 0 %} is-alt{% endif %}" data-category="{{ cat_slug }}">
+        <li class="fp-grid-item{% if alt_mod == 0 %} is-alt{% endif %}"
+            data-category="{{ cat_slug }}"
+            data-title="{{ r.card_title | default: r.title | escape }}"
+            data-meta="{% if level_info %}{{ level_info.layman }}{% endif %}{% if level_info and r.tasting_notes %} · {% endif %}{{ r.tasting_notes | escape }}"
+            data-price="${{ r.temporary_price['12oz'] | default: r.price['12oz'] }}"
+            data-url="{{ r.url | relative_url }}">
           <a href="{{ r.url | relative_url }}" class="fp-card">
             <div class="fp-card-inner">
               <div class="fp-card-face fp-card-front">
@@ -736,15 +855,60 @@ permalink: /shop-fairplay/
     <ul class="fp-grid" id="fp-shop-grid" aria-label="Yellow Wing Roasters Cards">
       {{ cards_markup }}
     </ul>
+
+    <div class="fp-now-bar" id="fpNowBar" aria-live="polite">
+      <div class="fp-now-info">
+        <p class="fp-now-title" id="fpNowTitle"></p>
+        <p class="fp-now-meta" id="fpNowMeta"></p>
+      </div>
+      <div class="fp-now-actions">
+        <button type="button" class="fp-now-flip" id="fpNowFlip">Flip</button>
+        <a href="#" class="fp-now-order" id="fpNowOrder">Order &rarr;</a>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     var buttons = document.querySelectorAll('.fp-filter-btn');
-    var items = document.querySelectorAll('#fp-shop-grid .fp-grid-item');
+    var gridEl = document.getElementById('fp-shop-grid');
+    var items = Array.prototype.slice.call(document.querySelectorAll('#fp-shop-grid .fp-grid-item'));
     var statusEl = document.getElementById('fp-count-status');
+    var nowTitle = document.getElementById('fpNowTitle');
+    var nowMeta = document.getElementById('fpNowMeta');
+    var nowOrder = document.getElementById('fpNowOrder');
     var total = items.length;
+    var activeItem = null;
+
+    function getVisibleItems() {
+      return items.filter(function (item) { return !item.hasAttribute('hidden'); });
+    }
+
+    function syncNowBar() {
+      var visible = getVisibleItems();
+      if (!visible.length || !gridEl.clientWidth) return;
+      var center = gridEl.scrollLeft + gridEl.clientWidth / 2;
+      var bestIdx = 0;
+      var bestDist = Infinity;
+      visible.forEach(function (item, idx) {
+        var itemCenter = item.offsetLeft + item.offsetWidth / 2;
+        var d = Math.abs(itemCenter - center);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = idx;
+        }
+      });
+      activeItem = visible[bestIdx];
+      nowTitle.textContent = activeItem.getAttribute('data-title');
+      nowMeta.textContent = (bestIdx + 1) + '/' + visible.length + ' · ' + activeItem.getAttribute('data-meta');
+      nowOrder.textContent = 'Order · ' + activeItem.getAttribute('data-price') + ' →';
+      nowOrder.setAttribute('href', activeItem.getAttribute('data-url'));
+    }
+
+    syncNowBar();
+    gridEl.addEventListener('scroll', syncNowBar, { passive: true });
+    window.addEventListener('resize', syncNowBar);
 
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -769,14 +933,30 @@ permalink: /shop-fairplay/
         } else {
           statusEl.textContent = 'Showing ' + shown + ' of ' + total + ' cards';
         }
-        document.getElementById('fp-shop-grid').scrollTop = 0;
+        gridEl.scrollLeft = 0;
+        syncNowBar();
       });
+    });
+
+    document.getElementById('fpNowFlip').addEventListener('click', function () {
+      if (activeItem) {
+        activeItem.querySelector('.fp-card').classList.toggle('is-flipped');
+      }
     });
 
     document.querySelectorAll('#fp-shop-grid .fp-card').forEach(function (card) {
       var startX = 0;
       var startY = 0;
       var justSwiped = false;
+
+      var flipHint = card.querySelector('.fp-flip-hint');
+      if (flipHint) {
+        flipHint.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          card.classList.toggle('is-flipped');
+        });
+      }
 
       card.addEventListener('touchstart', function (e) {
         if (e.touches.length !== 1) return;
@@ -789,7 +969,9 @@ permalink: /shop-fairplay/
         if (e.changedTouches.length !== 1) return;
         var dx = e.changedTouches[0].clientX - startX;
         var dy = e.changedTouches[0].clientY - startY;
-        if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (Math.abs(dy) > 30 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+          var willFlip = !card.classList.contains('is-flipped');
+          card.classList.toggle('is-flip-down', willFlip && dy > 0);
           card.classList.toggle('is-flipped');
           justSwiped = true;
         }
