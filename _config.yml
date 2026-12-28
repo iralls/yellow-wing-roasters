@@ -29,11 +29,6 @@ nestlings_beans:
     roast_level: 3
     notes: "clean, smooth, nutty-chocolate"
     description: "Clean, smooth, and rich with low acidity and a sweet nutty-chocolate profile — approachable solo or as a blend base."
-  - name: "Bolivia Organic de Apolo"
-    region: "Apolo, La Paz"
-    roast_level: 4
-    notes: "dark chocolate, citrus, brown sugar"
-    description: "High-grown organic Bolivian lot with sweet dark chocolate, gentle citric brightness, and a smooth, creamy body."
   - name: "Ethiopian Guji Natural Org. Gr. 1"
     region: "Shakiso, Guji Zone"
     roast_level: 2
