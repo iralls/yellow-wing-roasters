@@ -256,11 +256,12 @@ permalink: /shop-hester/
       Small-batch coffees, tasting flights, and house pantry goods from our roastery in Massachusetts.
     </p>
 
+    {% assign active_pantry = site.pantry | where: "published", true | sort: "order" %}
     <div class="hester-filters">
       <a href="#coffees" class="hester-filter-btn is-active">All Coffees</a>
       <a href="#flights" class="hester-filter-btn">Flights</a>
       <a href="#custom" class="hester-filter-btn">Custom</a>
-      <a href="#pantry" class="hester-filter-btn">Pantry</a>
+      {% if active_pantry.size > 0 %}<a href="#pantry" class="hester-filter-btn">Pantry</a>{% endif %}
       <a href="#gifts" class="hester-filter-btn">Gifts</a>
     </div>
   </div>

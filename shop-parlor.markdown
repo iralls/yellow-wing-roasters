@@ -221,11 +221,12 @@ permalink: /shop-parlor/
   <!-- ── Header ── -->
   <div class="parlor-header">
     <h1 class="parlor-title">Shop Coffee</h1>
+    {% assign active_pantry = site.pantry | where: "published", true | sort: "order" %}
     <nav class="parlor-nav-anchors" aria-label="Category navigation">
       <a href="#coffees" class="parlor-nav-anchor is-active">Coffees</a>
       <a href="#flights" class="parlor-nav-anchor">Flights</a>
       <a href="#custom" class="parlor-nav-anchor">Custom</a>
-      <a href="#pantry" class="parlor-nav-anchor">Pantry</a>
+      {% if active_pantry.size > 0 %}<a href="#pantry" class="parlor-nav-anchor">Pantry</a>{% endif %}
       <a href="#gifts" class="parlor-nav-anchor">Gifts</a>
     </nav>
   </div>

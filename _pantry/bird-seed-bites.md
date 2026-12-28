@@ -2,7 +2,7 @@
 title: "Bird Seed Bites"
 subtitle: "Chocolate Quinoa & Espresso Bites"
 slug: bird-seed-bites
-published: true
+published: false
 category: pantry
 order: 1
 permalink: /pantry/bird-seed-bites/
