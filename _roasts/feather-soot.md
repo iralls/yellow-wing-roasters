@@ -6,7 +6,7 @@ order: 2
 roast_level: 5
 descriptor: rich and chocolatey
 tasting_notes: creamy, sweet milk chocolate
-brewing_method: French Press, Moka Pot, Drip
+brewing_method: French Press, Drip, Moka Pot
 mascot: canary
 mascot_file: audubon-canary-transparent.png
 best_seller: true
