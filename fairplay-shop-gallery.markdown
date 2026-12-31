@@ -75,13 +75,11 @@ subscriptions_url: /subscriptions-fairplay-gallery/
     text-decoration: none;
     color: inherit;
     padding: 0.5rem 0.75rem 1.25rem;
-    border-bottom: 1px solid #ece7db;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.2s ease;
   }
 
   .fpg-link:hover {
     transform: translateY(-4px);
-    border-bottom-color: var(--roast-color);
   }
 
   .fpg-art {

@@ -75,13 +75,11 @@ coffees_url: /shop-fairplay-gallery/
     text-decoration: none;
     color: inherit;
     padding: 0.5rem 0.75rem 1.25rem;
-    border-bottom: 1px solid #ece7db;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.2s ease;
   }
 
   .fpg-link:hover {
     transform: translateY(-4px);
-    border-bottom-color: var(--roast-color);
   }
 
   .fpg-art {
@@ -184,7 +182,7 @@ coffees_url: /shop-fairplay-gallery/
         {% endcase %}
 
         <li class="fpg-item" style="--roast-color: {{ roast_color }};">
-          <a href="{{ r.url | relative_url }}" class="fpg-link">
+          <a href="{{ '/fairplay-item-yoto/?sub=' | append: r.slug | relative_url }}" class="fpg-link">
             <div class="fpg-art">
               <img src="{{ bird_src }}" alt="{{ r.title | escape }}" loading="lazy" decoding="async">
             </div>

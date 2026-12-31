@@ -28,7 +28,7 @@ subscriptions_url: /subscriptions-fairplay-shell-circles/
     --ring-r: min(36vw, 320px);
   }
 
-  /* Subtle dashed orbital ring behind the birds */
+  /* Roast-level gradient orbital ring (Light -> Dark clockwise from 12 o'clock) */
   .fprg-orbit {
     position: absolute;
     top: 50%;
@@ -37,7 +37,17 @@ subscriptions_url: /subscriptions-fairplay-shell-circles/
     height: calc(var(--ring-r) * 2);
     transform: translate(-50%, -50%);
     border-radius: 50%;
-    border: 1.5px dashed #ded8c8;
+    background: conic-gradient(
+      from 0deg,
+      #e6d09c 0deg,
+      #c98a09 120deg,
+      #8c4a27 230deg,
+      #2c1e14 335deg,
+      #e6d09c 360deg
+    );
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+    opacity: 0.75;
     pointer-events: none;
   }
 
@@ -110,16 +120,16 @@ subscriptions_url: /subscriptions-fairplay-shell-circles/
   }
 
   .fprg-medallion {
+    position: relative;
     width: clamp(86px, 11vw, 114px);
     height: clamp(86px, 11vw, 114px);
     border-radius: 50%;
     background-color: var(--roast-bg);
-    border: 2px solid color-mix(in srgb, var(--roast-color) 40%, #ded8c8);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0.65rem;
-    transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, border-color 0.2s ease;
+    padding: 0.75rem;
+    transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease;
   }
 
   .fprg-link:hover .fprg-medallion,
@@ -127,7 +137,28 @@ subscriptions_url: /subscriptions-fairplay-shell-circles/
     width: clamp(96px, 12.2vw, 126px);
     height: clamp(96px, 12.2vw, 126px);
     margin: -5px 0;
-    border-color: var(--roast-color);
+  }
+
+  .fprg-arc {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    pointer-events: none;
+  }
+
+  .fprg-arc-track {
+    fill: none;
+    stroke: color-mix(in srgb, var(--roast-color) 20%, #ded8c8);
+    stroke-width: 3;
+  }
+
+  .fprg-arc-fill {
+    fill: none;
+    stroke: var(--roast-color);
+    stroke-width: 3.5;
+    stroke-linecap: round;
   }
 
   .fprg-medallion img {
@@ -193,7 +224,7 @@ subscriptions_url: /subscriptions-fairplay-shell-circles/
   }
 </style>
 
-{% assign all_roasts = site.roasts | sort: "order" %}
+{% assign all_roasts = site.roasts | sort: "roast_level" %}
 {% assign active_count = 0 %}
 {% for r in all_roasts %}
   {% unless r.status == "flown_south" or r.status == "archived" or r.status == "incubating" %}
@@ -247,14 +278,20 @@ subscriptions_url: /subscriptions-fairplay-shell-circles/
             {% when "turkey" %}{% assign roast_bg = "#f3eae2" %}{% assign roast_color = "#7d4626" %}
           {% endcase %}
 
+          {% assign roast_lvl = r.roast_level | default: 3 %}
+          {% assign arc_len = roast_lvl | times: 60.32 %}
           <li class="fprg-node" style="--i: {{ idx }}; --roast-bg: {{ roast_bg }}; --roast-color: {{ roast_color }};">
             <a href="{{ '/fairplay-item-yoto/?roast=' | append: r.slug | relative_url }}"
                class="fprg-link"
-               data-kicker="{{ r.category | escape }}{% if level_info %} · {{ level_info.layman | escape }}{% endif %}"
+               data-kicker="{{ r.category | escape }}{% if level_info %} · {{ level_info.layman | escape }} ({{ roast_lvl }}/5){% endif %}"
                data-title="{{ r.card_title | default: r.title | escape }}"
                data-sub="{{ r.tasting_notes | escape }} · ${{ r.temporary_price['12oz'] | default: r.price['12oz'] }}"
                data-color="{{ roast_color }}">
               <span class="fprg-medallion">
+                <svg class="fprg-arc" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle class="fprg-arc-track" cx="50" cy="50" r="48"/>
+                  <circle class="fprg-arc-fill" cx="50" cy="50" r="48" stroke-dasharray="{{ arc_len }} 302"/>
+                </svg>
                 <img src="{{ bird_src }}" alt="{{ r.title | escape }}" loading="lazy" decoding="async">
               </span>
               <span class="fprg-label">{{ r.card_title | default: r.title }}</span>

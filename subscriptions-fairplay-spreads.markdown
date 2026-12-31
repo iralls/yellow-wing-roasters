@@ -159,7 +159,7 @@ coffees_url: /shop-fairplay-spreads/
           {% when "rubber-duck-club" %}{% assign roast_bg = "#e9f2e9" %}{% assign roast_color = "#49734e" %}
         {% endcase %}
         <li class="fpsp-item" style="--roast-color: {{ roast_color }};">
-          <a href="{{ r.url | relative_url }}" class="fpsp-link">
+          <a href="{{ '/fairplay-item-yoto/?sub=' | append: r.slug | relative_url }}" class="fpsp-link">
             <div class="fpsp-art">
               <img src="{{ bird_src }}" alt="{{ r.title | escape }}" loading="lazy" decoding="async">
             </div>

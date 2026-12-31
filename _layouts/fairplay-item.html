@@ -488,6 +488,46 @@ document.addEventListener('DOMContentLoaded', function () {
         ]
       },
     {% endfor %}
+    {% for sub in site.subscriptions %}
+      {% assign sfp = "/images/ywr-birds-fairplay/" | append: sub.slug | append: "-transparent.png" %}
+      {% assign shas = site.static_files | where: "path", sfp | size %}
+      {% if shas > 0 %}{% assign sbird = sfp | relative_url %}{% else %}{% assign sbird = "/images/" | append: sub.mascot_file | relative_url %}{% endif %}
+      {% assign sbg = "#f8f6f0" %}{% assign scol = "#c98a09" %}
+      {% case sub.slug %}
+        {% when "the-migrator" %}{% assign sbg = "#e6eff4" %}{% assign scol = "#3b658f" %}
+        {% when "wingshot-collective" %}{% assign sbg = "#f2ebe4" %}{% assign scol = "#7a533c" %}
+        {% when "fledglings" %}{% assign sbg = "#fbf1d4" %}{% assign scol = "#9c6d0a" %}
+        {% when "murmurations" %}{% assign sbg = "#eaedf0" %}{% assign scol = "#4e5964" %}
+        {% when "runts-rations" %}{% assign sbg = "#fbeae3" %}{% assign scol = "#b34d2c" %}
+        {% when "rubber-duck-club" %}{% assign sbg = "#e9f2e9" %}{% assign scol = "#49734e" %}
+      {% endcase %}
+      {{ sub.slug | jsonify }}: {
+        isSubscription: true,
+        slug: {{ sub.slug | jsonify }},
+        title: {{ sub.title | jsonify }},
+        category: "subscription",
+        roastLevel: 0,
+        roastLayman: {{ sub.subtitle | jsonify }},
+        notes: "Monthly · Pause or cancel anytime",
+        desc: {{ sub.content | strip_html | strip | jsonify }},
+        origins: "",
+        process: "",
+        brewing: "",
+        funFact: {{ sub.fun_fact | jsonify }},
+        birdSrc: {{ sbird | jsonify }},
+        roastPhoto: null,
+        mascotFile: {{ sub.mascot_file | jsonify }},
+        bg: {{ sbg | jsonify }},
+        color: {{ scol | jsonify }},
+        sizes: [
+          {% for sz_id in sub.sizes %}
+            {% if sub.price[sz_id] %}
+              { id: {{ sz_id | jsonify }}, label: {{ sz_id | jsonify }}, price: {{ sub.price[sz_id] | jsonify }} },
+            {% endif %}
+          {% endfor %}
+        ]
+      },
+    {% endfor %}
   };
 
   var currentRoast = {
@@ -557,7 +597,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  var roastParam = new URLSearchParams(window.location.search).get('roast');
+  var params = new URLSearchParams(window.location.search);
+  var roastParam = params.get('roast') || params.get('sub');
   if (roastParam && ROASTS_CATALOG[roastParam]) {
     var rd = ROASTS_CATALOG[roastParam];
     currentRoast = rd;
@@ -575,17 +616,23 @@ document.addEventListener('DOMContentLoaded', function () {
       thumbsWrap.setAttribute('hidden', '');
     }
     setMedia(0);
-    document.getElementById('fpiKicker').textContent = rd.category + (rd.roastLayman ? ' · ' + rd.roastLayman : '');
+    document.getElementById('fpiKicker').textContent = (rd.isSubscription ? 'Monthly Subscription' : rd.category) + (rd.roastLayman ? ' · ' + rd.roastLayman : '');
     document.getElementById('fpiTitle').textContent = rd.title;
     document.getElementById('fpiNotes').textContent = rd.notes || '';
     document.getElementById('fpiDesc').textContent = rd.desc || '';
-    var dotsHtml = '';
-    for (var i = 1; i <= 5; i++) {
-      dotsHtml += '<span class="fpi-dot' + (i <= rd.roastLevel ? ' is-filled' : '') + '"></span>';
-    }
     var dotsEl = document.getElementById('fpiDots');
-    dotsEl.innerHTML = dotsHtml;
-    dotsEl.setAttribute('aria-label', 'Roast level ' + rd.roastLevel + ' of 5');
+    if (rd.roastLevel > 0) {
+      var dotsHtml = '';
+      for (var i = 1; i <= 5; i++) {
+        dotsHtml += '<span class="fpi-dot' + (i <= rd.roastLevel ? ' is-filled' : '') + '"></span>';
+      }
+      dotsEl.innerHTML = dotsHtml;
+      dotsEl.setAttribute('aria-label', 'Roast level ' + rd.roastLevel + ' of 5');
+      dotsEl.style.display = '';
+    } else {
+      dotsEl.innerHTML = '';
+      dotsEl.style.display = 'none';
+    }
 
     var specsHtml = '';
     if (rd.origins) specsHtml += '<div><dt>Origins</dt><dd>' + rd.origins + '</dd></div>';
@@ -629,7 +676,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   atcBtn.addEventListener('click', function () {
-    var added = window.ywrAddToCart({
+    var payload = {
       type: currentRoast.category,
       slug: currentRoast.slug,
       title: currentRoast.title,
@@ -637,7 +684,9 @@ document.addEventListener('DOMContentLoaded', function () {
       grind: activeGrind,
       price: activePrice,
       mascot: currentRoast.mascotFile
-    }, qty);
+    };
+    if (currentRoast.isSubscription) payload.frequency = 'Monthly';
+    var added = window.ywrAddToCart(payload, qty);
     if (added) {
       var orig = atcBtn.innerHTML;
       atcBtn.textContent = 'Added to Cart!';

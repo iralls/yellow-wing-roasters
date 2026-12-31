@@ -149,7 +149,7 @@ coffees_url: /shop-fairplay-bands/
           {% when "rubber-duck-club" %}{% assign roast_bg = "#e9f2e9" %}{% assign roast_color = "#49734e" %}
         {% endcase %}
     <section class="fpb-band" style="--roast-color: {{ roast_color }};">
-      <a href="{{ r.url | relative_url }}" class="fpb-link">
+      <a href="{{ '/fairplay-item-yoto/?sub=' | append: r.slug | relative_url }}" class="fpb-link">
         <div class="fpb-art">
           <img src="{{ bird_src }}" alt="{{ r.title | escape }}" loading="lazy" decoding="async">
         </div>

@@ -234,7 +234,7 @@ coffees_url: /shop-fairplay-shell-circles/
         {% endcase %}
 
           <li class="fprg-node" style="--i: {{ idx }}; --roast-bg: {{ roast_bg }}; --roast-color: {{ roast_color }};">
-            <a href="{{ r.url | relative_url }}"
+            <a href="{{ '/fairplay-item-yoto/?sub=' | append: r.slug | relative_url }}"
                class="fprg-link"
                data-kicker="{{ r.category | escape }}{% if level_info %} · {{ level_info.layman | escape }}{% endif %}"
                data-title="{{ r.card_title | default: r.title | escape }}"

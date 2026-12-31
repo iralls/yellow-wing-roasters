@@ -1,0 +1,373 @@
+---
+layout: null
+title: "Yellow Wing Roasters"
+permalink: /splash-ring-preview/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ page.title }}</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon.png' | relative_url }}">
+  <link rel="preload" href="{{ '/fonts/figtree-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/fonts/amatic-sc-latin-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Figtree';
+      src: url('{{ "/fonts/figtree-latin.woff2" | relative_url }}') format('woff2');
+      font-weight: 400 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Amatic SC';
+      src: url('{{ "/fonts/amatic-sc-latin-700.woff2" | relative_url }}') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    .ywr-sr {
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      overflow: hidden;
+      background-color: #f8f6f0;
+      color: #191918;
+      font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .ywr-sr__branch {
+      position: absolute;
+      right: -5%;
+      bottom: -2rem;
+      width: min(56vw, 620px);
+      height: auto;
+      opacity: 0.14;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .ywr-sr__stage {
+      position: relative;
+      width: min(92vw, 760px);
+      height: min(92vw, 760px);
+      --ring-r: min(33vw, 275px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .ywr-sr__orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: calc(var(--ring-r) * 2);
+      height: calc(var(--ring-r) * 2);
+      transform: translate(-50%, -50%) scale(0.94);
+      border-radius: 50%;
+      border: 1.5px dashed #ded8c8;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.5s ease, transform 1.5s ease;
+    }
+
+    .ywr-sr.is-revealed .ywr-sr__orbit {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .ywr-sr__center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 21rem;
+      pointer-events: none;
+      animation: srFadeIn 0.6s ease both;
+    }
+
+    @keyframes srFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .ywr-sr__feather {
+      width: 52px;
+      height: auto;
+      margin-bottom: 0.9rem;
+    }
+
+    .ywr-sr__title {
+      font-family: 'Amatic SC', cursive, sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      margin: 0 0 0.5rem;
+    }
+
+    .ywr-sr__tagline {
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #66635b;
+      margin: 0;
+      transition: color 0.2s ease;
+    }
+
+    .ywr-sr__ring {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      pointer-events: none;
+    }
+
+    .ywr-sr.is-revealed .ywr-sr__ring {
+      pointer-events: auto;
+    }
+
+    .ywr-sr__node {
+      --roast-bg: #fcfbfa;
+      --roast-color: #c98a09;
+      --angle: calc(var(--i) * 360deg / var(--total) - 90deg);
+      position: absolute;
+      top: calc(50% + var(--ring-r) * sin(var(--angle)));
+      left: calc(50% + var(--ring-r) * cos(var(--angle)));
+      transform: translate(-50%, -50%) scale(0.94);
+      opacity: 0;
+      transition: opacity 1.6s ease, transform 1.6s ease;
+      z-index: 3;
+    }
+
+    .ywr-sr.is-revealed .ywr-sr__node {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .ywr-sr__node:hover {
+      z-index: 10;
+    }
+
+    .ywr-sr__link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      width: 120px;
+    }
+
+    .ywr-sr__medallion {
+      width: clamp(82px, 10.5vw, 108px);
+      height: clamp(82px, 10.5vw, 108px);
+      border-radius: 50%;
+      background-color: var(--roast-bg);
+      border: 2px solid color-mix(in srgb, var(--roast-color) 40%, #ded8c8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem;
+      transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ywr-sr__link:hover .ywr-sr__medallion,
+    .ywr-sr__link:focus-visible .ywr-sr__medallion {
+      width: clamp(92px, 11.7vw, 120px);
+      height: clamp(92px, 11.7vw, 120px);
+      margin: -6px 0;
+      border-color: var(--roast-color);
+    }
+
+    .ywr-sr__medallion img {
+      max-width: 86%;
+      max-height: 86%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .ywr-sr__label {
+      margin-top: 0.35rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 9999px;
+      background: rgba(248, 246, 240, 0.92);
+      font-family: 'Amatic SC', cursive, sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: #191918;
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ywr-sr__center,
+      .ywr-sr__orbit,
+      .ywr-sr__ring,
+      .ywr-sr__medallion {
+        animation: none;
+        transition: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .ywr-sr {
+        align-items: flex-start;
+        padding: 3rem 1.25rem;
+        overflow-y: auto;
+      }
+      .ywr-sr__stage {
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .ywr-sr__orbit {
+        display: none;
+      }
+      .ywr-sr__ring {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem 1rem;
+        width: 100%;
+      }
+      .ywr-sr__node {
+        position: static;
+        transform: none;
+        display: flex;
+        justify-content: center;
+      }
+      .ywr-sr__link {
+        width: 100%;
+      }
+      .ywr-sr__medallion {
+        width: 112px;
+        height: 112px;
+      }
+      .ywr-sr__link:hover .ywr-sr__medallion {
+        width: 118px;
+        height: 118px;
+        margin: -3px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="ywr-sr" id="ywrSplashRing">
+    <img src="{{ '/images/fairplay-branch-transparent.png' | relative_url }}" alt="" class="ywr-sr__branch" aria-hidden="true">
+
+    <div class="ywr-sr__stage">
+      <div class="ywr-sr__orbit" aria-hidden="true"></div>
+
+      <div class="ywr-sr__center">
+        <img src="{{ '/images/test-feather-gold.png' | relative_url }}" alt="Yellow Wing Roasters" class="ywr-sr__feather">
+        <h1 class="ywr-sr__title">Yellow Wing Roasters</h1>
+        <p class="ywr-sr__tagline" id="ywrSrTagline">Wake up with a chirp</p>
+      </div>
+
+      <ul class="ywr-sr__ring" style="--total: 7;">
+        <li class="ywr-sr__node" style="--i: 0; --roast-bg: #fbeae3; --roast-color: #b34d2c;">
+          <a href="{{ '/shop-fairplay-shell-circles/' | relative_url }}" class="ywr-sr__link" data-note="Small-batch roasts, delivered free" data-color="#b34d2c">
+            <span class="ywr-sr__medallion"><img src="{{ '/images/ywr-birds-fairplay/robin-transparent.png' | relative_url }}" alt="Coffees"></span>
+            <span class="ywr-sr__label">Coffees</span>
+          </a>
+        </li>
+        <li class="ywr-sr__node" style="--i: 1; --roast-bg: #e6eff4; --roast-color: #3b658f;">
+          <a href="{{ '/subscriptions-fairplay-shell-circles/' | relative_url }}" class="ywr-sr__link" data-note="Monthly clubs · Pause anytime" data-color="#3b658f">
+            <span class="ywr-sr__medallion"><img src="{{ '/images/ywr-birds-fairplay/the-migrator-transparent.png' | relative_url }}" alt="Subscriptions"></span>
+            <span class="ywr-sr__label">Subscriptions</span>
+          </a>
+        </li>
+        <li class="ywr-sr__node" style="--i: 2; --roast-bg: #fbf1d4; --roast-color: #9c6d0a;">
+          <a href="{{ '/flights/' | relative_url }}" class="ywr-sr__link" data-note="Compare four coffees side by side" data-color="#9c6d0a">
+            <span class="ywr-sr__medallion"><img src="{{ '/images/audubon-peck-your-own-transparent.png' | relative_url }}" alt="Tasting Flights"></span>
+            <span class="ywr-sr__label">Tasting Flights</span>
+          </a>
+        </li>
+        <li class="ywr-sr__node" style="--i: 3; --roast-bg: #e9f2e9; --roast-color: #49734e;">
+          <a href="{{ '/custom/' | relative_url }}" class="ywr-sr__link" data-note="Build your own blend & roast" data-color="#49734e">
+            <span class="ywr-sr__medallion"><img src="{{ '/images/build-a-bird-transparent.png' | relative_url }}" alt="Custom Roasting"></span>
+            <span class="ywr-sr__label">Custom Roasting</span>
+          </a>
+        </li>
+        <li class="ywr-sr__node" style="--i: 4; --roast-bg: #fae6e2; --roast-color: #b33425;">
+          <a href="{{ '/gift/' | relative_url }}" class="ywr-sr__link" data-note="Digital gift codes & subscriptions" data-color="#b33425">
+            <span class="ywr-sr__medallion"><img src="{{ '/images/ywr-birds-fairplay/cardinal-transparent.png' | relative_url }}" alt="Gifts"></span>
+            <span class="ywr-sr__label">Gifts</span>
+          </a>
+        </li>
+        <li class="ywr-sr__node" style="--i: 5; --roast-bg: #f4ede6; --roast-color: #8c6b4d;">
+          <a href="{{ '/about/' | relative_url }}" class="ywr-sr__link" data-note="Small-batch roaster in Guilford, CT" data-color="#8c6b4d">
+            <span class="ywr-sr__medallion"><img src="{{ '/images/albatross-family-transparent.png' | relative_url }}" alt="About Us"></span>
+            <span class="ywr-sr__label">About Us</span>
+          </a>
+        </li>
+        <li class="ywr-sr__node" style="--i: 6; --roast-bg: #e8eff6; --roast-color: #3b658f;">
+          <a href="{{ '/cart/' | relative_url }}" class="ywr-sr__link" data-note="View your bag & checkout" data-color="#3b658f">
+            <span class="ywr-sr__medallion"><img src="{{ '/images/ywr-birds-fairplay/bluebird-transparent.png' | relative_url }}" alt="Cart"></span>
+            <span class="ywr-sr__label">Cart</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.getElementById('ywrSplashRing');
+      var stage = document.querySelector('.ywr-sr__stage');
+      var tagline = document.getElementById('ywrSrTagline');
+      var defaultTagline = tagline.textContent;
+      var revealed = false;
+
+      function reveal() {
+        if (revealed) return;
+        revealed = true;
+        root.classList.add('is-revealed');
+      }
+
+      stage.addEventListener('mouseenter', reveal, { once: true });
+      stage.addEventListener('mousemove', reveal, { once: true, passive: true });
+      window.addEventListener('touchstart', reveal, { once: true, passive: true });
+      window.addEventListener('keydown', reveal, { once: true });
+
+      document.querySelectorAll('.ywr-sr__link').forEach(function (link) {
+        function onEnter() {
+          reveal();
+          tagline.textContent = link.dataset.note;
+          tagline.style.color = link.dataset.color;
+        }
+        function onLeave() {
+          tagline.textContent = defaultTagline;
+          tagline.style.color = '';
+        }
+        link.addEventListener('mouseenter', onEnter);
+        link.addEventListener('focus', onEnter);
+        link.addEventListener('mouseleave', onLeave);
+        link.addEventListener('blur', onLeave);
+      });
+    })();
+  </script>
+</body>
+</html>

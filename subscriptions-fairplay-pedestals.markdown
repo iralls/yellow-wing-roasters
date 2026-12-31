@@ -175,7 +175,7 @@ coffees_url: /shop-fairplay-pedestals/
           {% when "rubber-duck-club" %}{% assign roast_bg = "#e9f2e9" %}{% assign roast_color = "#49734e" %}
         {% endcase %}
         <li class="fppd-item" data-category="{{ cat_slug }}" style="--roast-bg: {{ roast_bg }}; --roast-color: {{ roast_color }};">
-          <a href="{{ r.url | relative_url }}" class="fppd-link">
+          <a href="{{ '/fairplay-item-yoto/?sub=' | append: r.slug | relative_url }}" class="fppd-link">
             <div class="fppd-stage">
               <span class="fppd-pedestal" aria-hidden="true"></span>
               <img src="{{ bird_src }}" alt="{{ r.title | escape }}" loading="lazy" decoding="async">
