@@ -9,6 +9,7 @@ tasting_notes: milk chocolate, caramel, smooth body
 brewing_method: Pour-over, Espresso, Drip, French Press
 mascot: robin
 mascot_file: american-robin-transparent.png
+roast_photo: /images/early-bird-beans.jpg
 price:
   8oz: 10
   12oz: 12

@@ -1,0 +1,657 @@
+---
+layout: fairplay-shell
+---
+
+{% if page.collection == "roasts" %}
+  {% assign r = page %}
+{% else %}
+  {% assign r = site.roasts | where: "slug", "morning-ease" | first %}
+{% endif %}
+{% assign default_bag_size = site.data.bag_sizes | where: "default", true | map: "id" | first %}
+{% assign default_grind = site.data.grind_levels | where: "default", true | map: "value" | first %}
+{% assign level_info = site.data.roast_levels[r.roast_level] %}
+
+{% assign fp_path = "/images/ywr-birds-fairplay/" | append: r.mascot | append: "-transparent.png" %}
+{% assign has_fp = site.static_files | where: "path", fp_path | size %}
+{% if has_fp > 0 %}
+  {% assign bird_src = fp_path | relative_url %}
+{% else %}
+  {% assign bird_src = "/images/ywr-birds-minimal/" | append: r.mascot | append: "-transparent.png" | relative_url %}
+{% endif %}
+
+{% assign roast_bg = "#f8f6f0" %}
+{% assign roast_color = "#c98a09" %}
+{% case r.mascot %}
+  {% when "black-capped-chickadee" %}
+    {% if r.slug == "brazil-natural" %}
+      {% assign roast_bg = "#eef2e6" %}{% assign roast_color = "#556b43" %}
+    {% else %}
+      {% assign roast_bg = "#f5ede2" %}{% assign roast_color = "#946438" %}
+    {% endif %}
+  {% when "bluebird" %}{% assign roast_bg = "#e8eff6" %}{% assign roast_color = "#3b658f" %}
+  {% when "canary" %}{% assign roast_bg = "#fbf1d4" %}{% assign roast_color = "#9c6d0a" %}
+  {% when "cardinal" %}{% assign roast_bg = "#fae6e2" %}{% assign roast_color = "#b33425" %}
+  {% when "chimney-swift" %}{% assign roast_bg = "#f2ebe4" %}{% assign roast_color = "#7a533c" %}
+  {% when "common-grackle" %}{% assign roast_bg = "#e6e7ed" %}{% assign roast_color = "#32374a" %}
+  {% when "grey-catbird" %}{% assign roast_bg = "#eaedf0" %}{% assign roast_color = "#4e5964" %}
+  {% when "hummingbird" %}{% assign roast_bg = "#e9f2e9" %}{% assign roast_color = "#49734e" %}
+  {% when "mourning-dove" %}{% assign roast_bg = "#f4ede6" %}{% assign roast_color = "#8c6b4d" %}
+  {% when "osprey" %}{% assign roast_bg = "#f7efda" %}{% assign roast_color = "#8f6518" %}
+  {% when "robin" %}{% assign roast_bg = "#fbeae3" %}{% assign roast_color = "#b34d2c" %}
+  {% when "kingfisher" %}{% assign roast_bg = "#e6f1f5" %}{% assign roast_color = "#2e6b82" %}
+  {% when "goldfinch" %}{% assign roast_bg = "#fbf3da" %}{% assign roast_color = "#9c6d0a" %}
+  {% when "baltimore-oriole" %}{% assign roast_bg = "#fcebe0" %}{% assign roast_color = "#bd5617" %}
+  {% when "rose-breasted-grosbeak" %}{% assign roast_bg = "#f9e7ea" %}{% assign roast_color = "#9e3344" %}
+  {% when "turkey" %}{% assign roast_bg = "#f3eae2" %}{% assign roast_color = "#7d4626" %}
+{% endcase %}
+
+<style>
+  .fpi-page {
+    --roast-bg: {{ roast_bg }};
+    --roast-color: {{ roast_color }};
+    background: #fcfbfa;
+    color: #191918;
+    font-family: 'Figtree', var(--font-sans, sans-serif);
+    padding: 1.5rem 1.25rem 5rem;
+  }
+
+  .fpi-wrap {
+    max-width: 66rem;
+    margin: 0 auto;
+  }
+
+  .fpi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  @media (min-width: 768px) {
+    .fpi-page {
+      padding: 2.25rem 1.5rem 6rem;
+    }
+    .fpi-grid {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  .fpi-media {
+    background: var(--roast-bg);
+    border: 1px solid color-mix(in srgb, var(--roast-color) 28%, #ded8c8);
+    border-radius: 1.25rem;
+    padding: 2.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(280px, 60vw, 420px);
+    overflow: hidden;
+  }
+
+  .fpi-media img {
+    max-width: 86%;
+    max-height: 340px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .fpi-media.is-photo {
+    padding: 0;
+    height: clamp(280px, 60vw, 420px);
+  }
+
+  .fpi-media.is-photo img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+  }
+
+  .fpi-thumbs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 0.85rem;
+  }
+
+  .fpi-thumbs[hidden] {
+    display: none;
+  }
+
+  .fpi-thumb-btn {
+    appearance: none;
+    width: 64px;
+    height: 64px;
+    padding: 6px;
+    border-radius: 0.75rem;
+    border: 2px solid #ded8c8;
+    background: var(--roast-bg);
+    cursor: pointer;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .fpi-thumb-btn:hover {
+    border-color: var(--roast-color);
+  }
+
+  .fpi-thumb-btn.is-active {
+    border-color: var(--roast-color);
+    box-shadow: 0 0 0 1px var(--roast-color);
+  }
+
+  .fpi-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .fpi-thumb-btn.is-photo-thumb {
+    padding: 0;
+  }
+
+  .fpi-thumb-btn.is-photo-thumb img {
+    object-fit: cover;
+  }
+
+  .fpi-kicker {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--roast-color);
+    margin: 0 0 0.4rem;
+  }
+
+  .fpi-title {
+    font-family: 'Amatic SC', cursive, sans-serif;
+    font-size: clamp(2.6rem, 6vw, 3.75rem);
+    font-weight: 700;
+    line-height: 0.98;
+    text-transform: uppercase;
+    margin: 0 0 0.65rem;
+  }
+
+  .fpi-roast-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .fpi-dots {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .fpi-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--roast-color);
+  }
+
+  .fpi-dot.is-filled {
+    background: var(--roast-color);
+  }
+
+  .fpi-notes {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #191918;
+  }
+
+  .fpi-desc {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: #4b4741;
+    margin: 0 0 1.5rem;
+  }
+
+  .fpi-specs {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0 0 1.75rem;
+    padding: 1rem 0;
+    border-top: 1px solid #ece7db;
+    border-bottom: 1px solid #ece7db;
+    font-size: 0.85rem;
+  }
+
+  .fpi-specs div {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .fpi-specs dt {
+    font-weight: 800;
+    color: #191918;
+    min-width: 5.25rem;
+    flex-shrink: 0;
+  }
+
+  .fpi-specs dd {
+    margin: 0;
+    color: #66635b;
+  }
+
+  .fpi-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #66635b;
+    margin: 0 0 0.5rem;
+  }
+
+  .fpi-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .fpi-pill {
+    appearance: none;
+    background: #fcfbfa;
+    color: #191918;
+    border: 1px solid #ded8c8;
+    border-radius: 9999px;
+    padding: 0.55rem 1.05rem;
+    min-height: 42px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .fpi-pill:hover {
+    border-color: var(--roast-color);
+  }
+
+  .fpi-pill.is-active {
+    background: var(--roast-color);
+    border-color: var(--roast-color);
+    color: #fcfbfa;
+  }
+
+  .fpi-buy-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 1.5rem;
+  }
+
+  .fpi-qty {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #ded8c8;
+    border-radius: 9999px;
+    background: #f8f6f0;
+    height: 48px;
+    padding: 0 0.25rem;
+  }
+
+  .fpi-qty-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #191918;
+    width: 38px;
+    height: 38px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 9999px;
+  }
+
+  .fpi-qty-btn:hover {
+    color: var(--roast-color);
+  }
+
+  .fpi-qty-val {
+    min-width: 1.75rem;
+    text-align: center;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .fpi-atc {
+    flex: 1;
+    appearance: none;
+    border: 0;
+    border-radius: 9999px;
+    height: 48px;
+    padding: 0 1.5rem;
+    background: #191918;
+    color: #fcfbfa;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .fpi-atc:hover {
+    background: var(--roast-color);
+    transform: translateY(-1px);
+  }
+
+  .fpi-atc:disabled {
+    opacity: 0.8;
+    cursor: default;
+    transform: none;
+  }
+</style>
+
+<main class="fpi-page">
+  <div class="fpi-wrap">
+    <div class="fpi-grid">
+      <div class="fpi-gallery">
+        <div class="fpi-media" id="fpiMediaStage">
+          <img src="{{ bird_src }}" alt="{{ r.title | escape }}" id="fpiBirdImg">
+        </div>
+        <div class="fpi-thumbs" id="fpiThumbs"{% unless r.roast_photo %} hidden{% endunless %}>
+          <button type="button" class="fpi-thumb-btn is-active" id="fpiThumbBird" aria-label="View bird illustration">
+            <img src="{{ bird_src }}" alt="{{ r.title | escape }} bird illustration" id="fpiThumbBirdImg">
+          </button>
+          <button type="button" class="fpi-thumb-btn is-photo-thumb" id="fpiThumbPhoto" aria-label="View roasted coffee">
+            <img src="{% if r.roast_photo %}{{ r.roast_photo | relative_url }}{% endif %}" alt="{{ r.title | escape }} roasted coffee" id="fpiThumbPhotoImg">
+          </button>
+        </div>
+      </div>
+
+      <div class="fpi-info">
+        <p class="fpi-kicker" id="fpiKicker">{{ r.category }}{% if level_info %} &middot; {{ level_info.layman }}{% endif %}</p>
+        <h1 class="fpi-title" id="fpiTitle">{{ r.title }}</h1>
+
+        <div class="fpi-roast-row">
+          <span class="fpi-dots" id="fpiDots" role="img" aria-label="Roast level {{ r.roast_level }} of 5">
+            {% for i in (1..5) %}
+              <span class="fpi-dot{% if i <= r.roast_level %} is-filled{% endif %}"></span>
+            {% endfor %}
+          </span>
+          <span class="fpi-notes" id="fpiNotes">{{ r.tasting_notes }}</span>
+        </div>
+
+        <p class="fpi-desc" id="fpiDesc">{{ r.description }}</p>
+
+        <dl class="fpi-specs" id="fpiSpecs">
+          {% if r.origins %}<div><dt>Origins</dt><dd>{{ r.origins | join: ", " }}</dd></div>{% endif %}
+          {% if r.processing_method %}<div><dt>Process</dt><dd>{{ r.processing_method }}</dd></div>{% endif %}
+          {% if r.brewing_method %}<div><dt>Brewing</dt><dd>{{ r.brewing_method }}</dd></div>{% endif %}
+          {% if r.fun_fact %}<div><dt>Bird Note</dt><dd>{{ r.fun_fact }}</dd></div>{% endif %}
+        </dl>
+
+        <p class="fpi-label">Bag Size</p>
+        <div class="fpi-pills" id="fpiSizes" role="group" aria-label="Bag size">
+          {% for sz in site.data.bag_sizes %}
+            {% if r.price[sz.id] %}
+              <button type="button"
+                      class="fpi-pill{% if sz.id == default_bag_size %} is-active{% endif %}"
+                      data-size="{{ sz.id }}"
+                      data-price="{{ r.temporary_price[sz.id] | default: r.price[sz.id] }}">
+                {{ sz.label }} &middot; ${{ r.temporary_price[sz.id] | default: r.price[sz.id] }}
+              </button>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <p class="fpi-label">Grind</p>
+        <div class="fpi-pills" id="fpiGrinds" role="group" aria-label="Grind">
+          {% for gr in site.data.grind_levels %}
+            <button type="button"
+                    class="fpi-pill{% if gr.value == default_grind %} is-active{% endif %}"
+                    data-grind="{{ gr.value }}">
+              {{ gr.label }}
+            </button>
+          {% endfor %}
+        </div>
+
+        <div class="fpi-buy-row">
+          <div class="fpi-qty">
+            <button type="button" class="fpi-qty-btn" id="fpiMinus" aria-label="Decrease quantity">&minus;</button>
+            <span class="fpi-qty-val" id="fpiQty">1</span>
+            <button type="button" class="fpi-qty-btn" id="fpiPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <button type="button" class="fpi-atc" id="fpiAtc">
+            Add to Cart &middot; $<span id="fpiPrice">{{ r.temporary_price[default_bag_size] | default: r.price[default_bag_size] }}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var ROASTS_CATALOG = {
+    {% for item in site.roasts %}
+      {% if item.status == "flown_south" or item.status == "archived" or item.status == "incubating" %}{% continue %}{% endif %}
+      {% assign ilvl = site.data.roast_levels[item.roast_level] %}
+      {% assign ifp = "/images/ywr-birds-fairplay/" | append: item.mascot | append: "-transparent.png" %}
+      {% assign ihas = site.static_files | where: "path", ifp | size %}
+      {% if ihas > 0 %}{% assign ibird = ifp | relative_url %}{% else %}{% assign ibird = "/images/ywr-birds-minimal/" | append: item.mascot | append: "-transparent.png" | relative_url %}{% endif %}
+      {% assign ibg = "#f8f6f0" %}{% assign icol = "#c98a09" %}
+      {% case item.mascot %}
+        {% when "black-capped-chickadee" %}
+          {% if item.slug == "brazil-natural" %}{% assign ibg = "#eef2e6" %}{% assign icol = "#556b43" %}{% else %}{% assign ibg = "#f5ede2" %}{% assign icol = "#946438" %}{% endif %}
+        {% when "bluebird" %}{% assign ibg = "#e8eff6" %}{% assign icol = "#3b658f" %}
+        {% when "canary" %}{% assign ibg = "#fbf1d4" %}{% assign icol = "#9c6d0a" %}
+        {% when "cardinal" %}{% assign ibg = "#fae6e2" %}{% assign icol = "#b33425" %}
+        {% when "chimney-swift" %}{% assign ibg = "#f2ebe4" %}{% assign icol = "#7a533c" %}
+        {% when "common-grackle" %}{% assign ibg = "#e6e7ed" %}{% assign icol = "#32374a" %}
+        {% when "grey-catbird" %}{% assign ibg = "#eaedf0" %}{% assign icol = "#4e5964" %}
+        {% when "hummingbird" %}{% assign ibg = "#e9f2e9" %}{% assign icol = "#49734e" %}
+        {% when "mourning-dove" %}{% assign ibg = "#f4ede6" %}{% assign icol = "#8c6b4d" %}
+        {% when "osprey" %}{% assign ibg = "#f7efda" %}{% assign icol = "#8f6518" %}
+        {% when "robin" %}{% assign ibg = "#fbeae3" %}{% assign icol = "#b34d2c" %}
+        {% when "kingfisher" %}{% assign ibg = "#e6f1f5" %}{% assign icol = "#2e6b82" %}
+        {% when "goldfinch" %}{% assign ibg = "#fbf3da" %}{% assign icol = "#9c6d0a" %}
+        {% when "baltimore-oriole" %}{% assign ibg = "#fcebe0" %}{% assign icol = "#bd5617" %}
+        {% when "rose-breasted-grosbeak" %}{% assign ibg = "#f9e7ea" %}{% assign icol = "#9e3344" %}
+        {% when "turkey" %}{% assign ibg = "#f3eae2" %}{% assign icol = "#7d4626" %}
+      {% endcase %}
+      {{ item.slug | jsonify }}: {
+        slug: {{ item.slug | jsonify }},
+        title: {{ item.title | jsonify }},
+        category: {{ item.category | jsonify }},
+        roastLevel: {{ item.roast_level | jsonify }},
+        roastLayman: {{ ilvl.layman | jsonify }},
+        notes: {{ item.tasting_notes | jsonify }},
+        desc: {{ item.description | jsonify }},
+        origins: {{ item.origins | join: ", " | jsonify }},
+        process: {{ item.processing_method | jsonify }},
+        brewing: {{ item.brewing_method | jsonify }},
+        funFact: {{ item.fun_fact | jsonify }},
+        birdSrc: {{ ibird | jsonify }},
+        roastPhoto: {% if item.roast_photo %}{{ item.roast_photo | relative_url | jsonify }}{% else %}null{% endif %},
+        mascotFile: {{ item.mascot_file | jsonify }},
+        bg: {{ ibg | jsonify }},
+        color: {{ icol | jsonify }},
+        sizes: [
+          {% for sz in site.data.bag_sizes %}
+            {% if item.price[sz.id] %}
+              { id: {{ sz.id | jsonify }}, label: {{ sz.label | jsonify }}, price: {{ item.temporary_price[sz.id] | default: item.price[sz.id] | jsonify }} },
+            {% endif %}
+          {% endfor %}
+        ]
+      },
+    {% endfor %}
+  };
+
+  var currentRoast = {
+    slug: {{ r.slug | jsonify }},
+    title: {{ r.title | jsonify }},
+    category: {{ r.category | jsonify }},
+    birdSrc: {{ bird_src | jsonify }},
+    roastPhoto: {% if r.roast_photo %}{{ r.roast_photo | relative_url | jsonify }}{% else %}null{% endif %},
+    mascotFile: {{ r.mascot_file | jsonify }}
+  };
+  var activeMediaIdx = 0;
+  var mediaStage = document.getElementById('fpiMediaStage');
+  var mainImg = document.getElementById('fpiBirdImg');
+  var thumbsWrap = document.getElementById('fpiThumbs');
+  var thumbBirdBtn = document.getElementById('fpiThumbBird');
+  var thumbPhotoBtn = document.getElementById('fpiThumbPhoto');
+  var thumbBirdImg = document.getElementById('fpiThumbBirdImg');
+  var thumbPhotoImg = document.getElementById('fpiThumbPhotoImg');
+
+  function setMedia(idx) {
+    activeMediaIdx = idx;
+    if (idx === 1 && currentRoast.roastPhoto) {
+      mainImg.src = currentRoast.roastPhoto;
+      mainImg.alt = currentRoast.title + ' roasted coffee';
+      mediaStage.classList.add('is-photo');
+      thumbBirdBtn.classList.remove('is-active');
+      thumbPhotoBtn.classList.add('is-active');
+    } else {
+      mainImg.src = currentRoast.birdSrc;
+      mainImg.alt = currentRoast.title;
+      mediaStage.classList.remove('is-photo');
+      thumbBirdBtn.classList.add('is-active');
+      thumbPhotoBtn.classList.remove('is-active');
+    }
+  }
+
+  thumbBirdBtn.addEventListener('click', function () { setMedia(0); });
+  thumbPhotoBtn.addEventListener('click', function () { setMedia(1); });
+
+  var swipeStartX = 0;
+  mediaStage.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 1) swipeStartX = e.touches[0].clientX;
+  }, { passive: true });
+  mediaStage.addEventListener('touchend', function (e) {
+    if (!currentRoast.roastPhoto || e.changedTouches.length !== 1) return;
+    var dx = e.changedTouches[0].clientX - swipeStartX;
+    if (dx < -35 && activeMediaIdx === 0) setMedia(1);
+    else if (dx > 35 && activeMediaIdx === 1) setMedia(0);
+  }, { passive: true });
+  var activeSize = {{ default_bag_size | jsonify }};
+  var activeGrind = {{ default_grind | jsonify }};
+  var activePrice = {{ r.temporary_price[default_bag_size] | default: r.price[default_bag_size] | jsonify }};
+  var qty = 1;
+  var qtyEl = document.getElementById('fpiQty');
+  var priceEl = document.getElementById('fpiPrice');
+  var atcBtn = document.getElementById('fpiAtc');
+
+  function bindSizePills() {
+    document.querySelectorAll('#fpiSizes .fpi-pill').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('#fpiSizes .fpi-pill').forEach(function (b) { b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        activeSize = btn.dataset.size;
+        activePrice = parseFloat(btn.dataset.price);
+        sync();
+      });
+    });
+  }
+
+  var roastParam = new URLSearchParams(window.location.search).get('roast');
+  if (roastParam && ROASTS_CATALOG[roastParam]) {
+    var rd = ROASTS_CATALOG[roastParam];
+    currentRoast = rd;
+    var pageEl = document.querySelector('.fpi-page');
+    pageEl.style.setProperty('--roast-bg', rd.bg);
+    pageEl.style.setProperty('--roast-color', rd.color);
+    document.title = rd.title + ' — Yellow Wing Roasters';
+    thumbBirdImg.src = rd.birdSrc;
+    thumbBirdImg.alt = rd.title + ' bird illustration';
+    if (rd.roastPhoto) {
+      thumbPhotoImg.src = rd.roastPhoto;
+      thumbPhotoImg.alt = rd.title + ' roasted coffee';
+      thumbsWrap.removeAttribute('hidden');
+    } else {
+      thumbsWrap.setAttribute('hidden', '');
+    }
+    setMedia(0);
+    document.getElementById('fpiKicker').textContent = rd.category + (rd.roastLayman ? ' · ' + rd.roastLayman : '');
+    document.getElementById('fpiTitle').textContent = rd.title;
+    document.getElementById('fpiNotes').textContent = rd.notes || '';
+    document.getElementById('fpiDesc').textContent = rd.desc || '';
+    var dotsHtml = '';
+    for (var i = 1; i <= 5; i++) {
+      dotsHtml += '<span class="fpi-dot' + (i <= rd.roastLevel ? ' is-filled' : '') + '"></span>';
+    }
+    var dotsEl = document.getElementById('fpiDots');
+    dotsEl.innerHTML = dotsHtml;
+    dotsEl.setAttribute('aria-label', 'Roast level ' + rd.roastLevel + ' of 5');
+
+    var specsHtml = '';
+    if (rd.origins) specsHtml += '<div><dt>Origins</dt><dd>' + rd.origins + '</dd></div>';
+    if (rd.process) specsHtml += '<div><dt>Process</dt><dd>' + rd.process + '</dd></div>';
+    if (rd.brewing) specsHtml += '<div><dt>Brewing</dt><dd>' + rd.brewing + '</dd></div>';
+    if (rd.funFact) specsHtml += '<div><dt>Bird Note</dt><dd>' + rd.funFact + '</dd></div>';
+    document.getElementById('fpiSpecs').innerHTML = specsHtml;
+
+    if (rd.sizes && rd.sizes.length) {
+      var defMatch = rd.sizes.find(function (s) { return s.id === activeSize; }) || rd.sizes[0];
+      activeSize = defMatch.id;
+      activePrice = parseFloat(defMatch.price);
+      document.getElementById('fpiSizes').innerHTML = rd.sizes.map(function (s) {
+        return '<button type="button" class="fpi-pill' + (s.id === activeSize ? ' is-active' : '') + '" data-size="' + s.id + '" data-price="' + s.price + '">' + s.label + ' · $' + s.price + '</button>';
+      }).join('');
+    }
+  }
+
+  function sync() {
+    qtyEl.textContent = qty;
+    priceEl.textContent = activePrice * qty;
+  }
+
+  sync();
+  bindSizePills();
+
+  document.querySelectorAll('#fpiGrinds .fpi-pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#fpiGrinds .fpi-pill').forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      activeGrind = btn.dataset.grind;
+    });
+  });
+
+  document.getElementById('fpiMinus').addEventListener('click', function () {
+    if (qty > 1) { qty -= 1; sync(); }
+  });
+
+  document.getElementById('fpiPlus').addEventListener('click', function () {
+    qty += 1; sync();
+  });
+
+  atcBtn.addEventListener('click', function () {
+    var added = window.ywrAddToCart({
+      type: currentRoast.category,
+      slug: currentRoast.slug,
+      title: currentRoast.title,
+      size: activeSize,
+      grind: activeGrind,
+      price: activePrice,
+      mascot: currentRoast.mascotFile
+    }, qty);
+    if (added) {
+      var orig = atcBtn.innerHTML;
+      atcBtn.textContent = 'Added to Cart!';
+      atcBtn.disabled = true;
+      setTimeout(function () {
+        atcBtn.innerHTML = orig;
+        atcBtn.disabled = false;
+        priceEl = document.getElementById('fpiPrice');
+        sync();
+      }, 1400);
+    } else {
+      console.error('ywrAddToCart failed for ' + currentRoast.slug);
+    }
+  });
+});
+</script>

@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {% seo %}
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon.png' | relative_url }}">
+  <link rel="preload" href="{{ '/fonts/figtree-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/fonts/amatic-sc-latin-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <style>
+    /* Fair Play Unified Shell (Header, Promo, Footer) */
+    body.fp-shell-body {
+      --fp-bg: #fcfbfa;
+      --fp-surface: #f8f6f0;
+      --fp-border: #ded8c8;
+      --fp-ink: #191918;
+      --fp-muted: #66635b;
+      --fp-accent: #c98a09;
+      --fp-coral: #e06242;
+      background-color: var(--fp-bg);
+      color: var(--fp-ink);
+      font-family: 'Figtree', var(--font-sans, sans-serif);
+      margin: 0;
+    }
+
+    /* Header */
+    .fp-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      flex-shrink: 0;
+      background: rgba(252, 251, 250, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--fp-border);
+    }
+
+    .fp-header__inner {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .fp-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--fp-ink);
+    }
+
+    .fp-logo img {
+      height: 44px;
+      width: auto;
+    }
+
+    .fp-logo__text {
+      font-family: 'Amatic SC', cursive, sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+    }
+
+    .fp-nav {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--fp-border);
+    }
+
+    .fp-nav.is-open {
+      display: flex;
+    }
+
+    .fp-nav a {
+      text-decoration: none;
+      color: var(--fp-ink);
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 0.5rem 0.25rem;
+      border-bottom: 2px solid transparent;
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .fp-nav a:hover {
+      color: var(--fp-accent);
+    }
+
+    .fp-nav a.is-active {
+      color: var(--fp-accent);
+      border-bottom-color: var(--fp-accent);
+    }
+
+    .fp-header__actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .fp-cart-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.48rem 1rem;
+      min-height: 40px;
+      border-radius: 9999px;
+      background: var(--fp-surface);
+      border: 1px solid var(--fp-border);
+      color: var(--fp-ink);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .fp-cart-pill:hover {
+      border-color: var(--fp-accent);
+      color: var(--fp-accent);
+    }
+
+    .fp-menu-btn {
+      appearance: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      border: 1px solid var(--fp-border);
+      background: var(--fp-surface);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .fp-menu-btn span {
+      display: block;
+      width: 16px;
+      height: 2px;
+      background: var(--fp-ink);
+      border-radius: 2px;
+    }
+
+    @media (min-width: 768px) {
+      .fp-header__inner {
+        flex-wrap: nowrap;
+      }
+      .fp-menu-btn {
+        display: none;
+      }
+      .fp-nav {
+        order: 2;
+        display: flex;
+        width: auto;
+        flex-direction: row;
+        align-items: center;
+        padding-top: 0;
+        border-top: 0;
+        gap: 1.5rem;
+      }
+      .fp-header__actions {
+        order: 3;
+      }
+      .fp-nav a {
+        min-height: 36px;
+        padding: 0.35rem 0.1rem;
+      }
+    }
+
+    /* Promo Bar */
+    .fp-promo {
+      flex-shrink: 0;
+      background: var(--fp-surface);
+      border-bottom: 1px solid var(--fp-border);
+      padding: 0.55rem 1.25rem;
+    }
+
+    .fp-promo__inner {
+      max-width: 72rem;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.85rem;
+      font-size: 0.82rem;
+      color: var(--fp-ink);
+    }
+
+    .fp-promo__badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--fp-coral);
+      color: #ffffff;
+      padding: 0.18rem 0.6rem;
+      border-radius: 9999px;
+    }
+
+    .fp-promo__link {
+      font-weight: 700;
+      color: var(--fp-accent);
+      text-decoration: none;
+    }
+
+    .fp-promo__link:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .fp-footer {
+      background: var(--fp-surface);
+      border-top: 1px solid var(--fp-border);
+      padding: 3rem 1.25rem 3.5rem;
+      color: var(--fp-ink);
+    }
+
+    .fp-footer__inner {
+      max-width: 72rem;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 720px) {
+      .fp-footer__inner {
+        grid-template-columns: 1fr 1fr 1.4fr;
+        gap: 2.5rem;
+      }
+    }
+
+    .fp-footer__heading {
+      font-family: 'Amatic SC', cursive, sans-serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1;
+      margin: 0 0 0.85rem;
+      color: var(--fp-ink);
+    }
+
+    .fp-footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .fp-footer__links a {
+      text-decoration: none;
+      color: var(--fp-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .fp-footer__links a:hover {
+      color: var(--fp-accent);
+    }
+
+    .fp-footer__desc {
+      margin: 0 0 0.9rem;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--fp-muted);
+    }
+
+    .fp-footer__form {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .fp-footer__input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      border: 1px solid var(--fp-border);
+      background: var(--fp-bg);
+      color: var(--fp-ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .fp-footer__btn {
+      appearance: none;
+      padding: 0.55rem 1.15rem;
+      border-radius: 9999px;
+      border: 0;
+      background: var(--fp-ink);
+      color: #fcfbfa;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fp-footer__btn:hover {
+      background: var(--fp-accent);
+    }
+
+    .fp-footer__social {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid var(--fp-border);
+      background: var(--fp-bg);
+      color: var(--fp-ink);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .fp-footer__social:hover {
+      border-color: var(--fp-accent);
+      color: var(--fp-accent);
+    }
+  </style>
+</head>
+<body class="fp-shell-body">
+  {% assign cfg = site.data.site %}
+
+  <header class="fp-header">
+    <div class="fp-header__inner">
+      <a href="{{ '/' | relative_url }}" class="fp-logo">
+        <img src="{{ '/images/test-feather-gold.png' | relative_url }}" alt="{{ site.title }}">
+        <span class="fp-logo__text">{{ cfg.brand.top }} {{ cfg.brand.bottom }}</span>
+      </a>
+
+      <div class="fp-header__actions">
+        <a href="{{ cfg.cart.url | relative_url }}" class="fp-cart-pill">
+          {{ cfg.cart.label }} (<span id="ywr-cart-count" class="ywr-cart-count">0</span>)
+        </a>
+        <button type="button" class="fp-menu-btn" id="fpMenuToggle" aria-label="Menu" aria-expanded="false" aria-controls="fpHeaderNav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <nav class="fp-nav" id="fpHeaderNav" aria-label="Primary Navigation">
+        {% for item in cfg.nav %}
+          {% assign nav_url = item.url %}
+          {% if item.label == "Coffees" and page.coffees_url %}
+            {% assign nav_url = page.coffees_url %}
+          {% elsif item.label == "Subscriptions" and page.subscriptions_url %}
+            {% assign nav_url = page.subscriptions_url %}
+          {% endif %}
+          <a href="{{ nav_url | relative_url }}"{% if page.url == nav_url %} class="is-active"{% endif %}>{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  {% if cfg.promo.enabled %}
+    <div class="fp-promo">
+      <div class="fp-promo__inner">
+        <span class="fp-promo__badge">{{ cfg.promo.kicker }}</span>
+        <span>{{ cfg.promo.text }}{% if cfg.promo.dates and cfg.promo.dates != "" %} &middot; {{ cfg.promo.dates }}{% endif %}</span>
+        <a href="{{ cfg.promo.cta_url | relative_url }}" class="fp-promo__link">{{ cfg.promo.cta_label }}</a>
+      </div>
+    </div>
+  {% endif %}
+
+  {{ content }}
+
+  <footer class="fp-footer">
+    <div class="fp-footer__inner">
+      <div class="fp-footer__links">
+        <h2 class="fp-footer__heading">{{ cfg.footer.explore.heading }}</h2>
+        {% for link in cfg.footer.explore.links %}
+          <a href="{{ link.url | relative_url }}">{{ link.label }}</a>
+        {% endfor %}
+      </div>
+      <div class="fp-footer__links">
+        <h2 class="fp-footer__heading">{{ cfg.footer.info.heading }}</h2>
+        {% for link in cfg.footer.info.links %}
+          <a href="{{ link.url | relative_url }}">{{ link.label }}</a>
+        {% endfor %}
+      </div>
+      <div>
+        <h2 class="fp-footer__heading">{{ cfg.footer.updates.heading }}</h2>
+        <p class="fp-footer__desc">{{ cfg.footer.updates.description }}</p>
+        <form action="{{ site.google_forms.pigeon_post.url }}" method="POST" class="fp-footer__form" id="pigeon-post-form">
+          <input id="pigeon-post-email" type="email" name="{{ site.google_forms.pigeon_post.entries.email }}" placeholder="your@email.com" aria-label="Email address" autocomplete="email" required class="fp-footer__input">
+          <button type="submit" class="fp-footer__btn" id="pigeon-post-submit">Sign Up</button>
+        </form>
+        <div class="ywr-pigeon-status" id="pigeon-post-status" role="status" aria-live="polite"></div>
+        <a href="{{ cfg.footer.updates.instagram_url }}" target="_blank" rel="noopener noreferrer" class="fp-footer__social">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          <span>{{ cfg.footer.updates.instagram_handle }}</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ '/js/cart.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script src="{{ '/js/form-submit.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof initYWRCart === 'function') {
+        initYWRCart({
+          ROASTS_URL: {{ '/shop/' | relative_url | jsonify }},
+          ORDER_URL: {{ '/cart/' | relative_url | jsonify }},
+          IMAGES_BASE: {{ '/images/' | relative_url | jsonify }}
+        });
+      }
+      if (typeof initPigeonPostForm === 'function') initPigeonPostForm();
+      var mBtn = document.getElementById('fpMenuToggle');
+      var mNav = document.getElementById('fpHeaderNav');
+      if (mBtn && mNav) {
+        mBtn.addEventListener('click', function () {
+          var open = mNav.classList.toggle('is-open');
+          mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

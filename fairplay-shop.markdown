@@ -698,26 +698,12 @@ permalink: /shop-fairplay/
 <div class="fp-page">
   <div class="fp-container">
     <header class="fp-hero">
-      <p class="fp-kicker">The Roast Deck</p>
-      <h1 class="fp-title">Yellow Wing Roasters Cards</h1>
+      <p class="fp-kicker">Small-Batch Coffee</p>
+      <h1 class="fp-title">Shop Coffees</h1>
       <p class="fp-subtitle">
-        Small-batch roasts dealt as collectible bird cards. Filter by suit, pick your bird, and choose your bag size and grind.
+        Roasted to order in Guilford, CT and delivered free locally. Pick a roast to choose your bag size and grind.
       </p>
     </header>
-
-    <div class="fp-filter-box">
-      <h2 class="fp-filter-heading">Roast Checklist</h2>
-      <div class="fp-filters" role="group" aria-label="Filter cards by category">
-        <button type="button" class="fp-filter-btn is-active" data-filter="all">All Cards</button>
-        <button type="button" class="fp-filter-btn" data-filter="single origin">Single Origin</button>
-        <button type="button" class="fp-filter-btn" data-filter="blend">Blend</button>
-        <button type="button" class="fp-filter-btn" data-filter="seasonal">Seasonal</button>
-      </div>
-    </div>
-
-    <p class="fp-helper-note">
-      Click on a card to pick your bag size, grind, and roast details.
-    </p>
 
     {% assign all_roasts = site.roasts | sort: "order" %}
     {% assign visible_index = 0 %}
@@ -738,8 +724,8 @@ permalink: /shop-fairplay/
             data-title="{{ r.card_title | default: r.title | escape }}"
             data-meta="{% if level_info %}{{ level_info.layman }}{% endif %}{% if level_info and r.tasting_notes %} · {% endif %}{{ r.tasting_notes | escape }}"
             data-price="${{ r.temporary_price['12oz'] | default: r.price['12oz'] }}"
-            data-url="{{ r.url | relative_url }}">
-          <a href="{{ r.url | relative_url }}" class="fp-card">
+            data-url="{{ '/fairplay-item-yoto/?roast=' | append: r.slug | relative_url }}">
+          <a href="{{ '/fairplay-item-yoto/?roast=' | append: r.slug | relative_url }}" class="fp-card">
             <div class="fp-card-inner">
               <div class="fp-card-face fp-card-front">
                 <span class="fp-suit fp-suit--tl" aria-hidden="true">{{ r.category }}</span>
@@ -753,13 +739,25 @@ permalink: /shop-fairplay/
                 </div>
 
                 <div class="fp-card-art">
-                  <img
-                    src="{{ '/images/ywr-birds-natural/' | append: r.mascot | append: '-transparent.png' | relative_url }}"
-                    alt="{{ r.card_title | default: r.title }} ({{ r.mascot | replace: '-', ' ' }}) illustration"
-                    class="fp-card-img"
-                    loading="lazy"
-                    decoding="async"
-                  >
+                  {% assign fp_path = "/images/ywr-birds-fairplay/" | append: r.mascot | append: "-transparent.png" %}
+                  {% assign has_fp = site.static_files | where: "path", fp_path | size %}
+                  {% if has_fp > 0 %}
+                    <img
+                      src="{{ fp_path | relative_url }}"
+                      alt="{{ r.card_title | default: r.title }} ({{ r.mascot | replace: '-', ' ' }}) illustration"
+                      class="fp-card-img"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  {% else %}
+                    <img
+                      src="{{ '/images/ywr-birds-minimal/' | append: r.mascot | append: '-transparent.png' | relative_url }}"
+                      alt="{{ r.card_title | default: r.title }} ({{ r.mascot | replace: '-', ' ' }}) illustration"
+                      class="fp-card-img"
+                      loading="lazy"
+                      decoding="async"
+                    >
+                  {% endif %}
                 </div>
 
                 <div class="fp-card-footer">
@@ -848,11 +846,7 @@ permalink: /shop-fairplay/
       {% endfor %}
     {% endcapture %}
 
-    <p class="fp-count-status" id="fp-count-status" role="status">
-      Showing all {{ visible_index }} cards
-    </p>
-
-    <ul class="fp-grid" id="fp-shop-grid" aria-label="Yellow Wing Roasters Cards">
+    <ul class="fp-grid" id="fp-shop-grid" aria-label="Shop Coffees">
       {{ cards_markup }}
     </ul>
 
@@ -871,14 +865,11 @@ permalink: /shop-fairplay/
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    var buttons = document.querySelectorAll('.fp-filter-btn');
     var gridEl = document.getElementById('fp-shop-grid');
     var items = Array.prototype.slice.call(document.querySelectorAll('#fp-shop-grid .fp-grid-item'));
-    var statusEl = document.getElementById('fp-count-status');
     var nowTitle = document.getElementById('fpNowTitle');
     var nowMeta = document.getElementById('fpNowMeta');
     var nowOrder = document.getElementById('fpNowOrder');
-    var total = items.length;
     var activeItem = null;
 
     function getVisibleItems() {
@@ -909,34 +900,6 @@ permalink: /shop-fairplay/
     syncNowBar();
     gridEl.addEventListener('scroll', syncNowBar, { passive: true });
     window.addEventListener('resize', syncNowBar);
-
-    buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var filter = btn.getAttribute('data-filter');
-        buttons.forEach(function (b) { b.classList.remove('is-active'); });
-        btn.classList.add('is-active');
-
-        var shown = 0;
-        items.forEach(function (item) {
-          var cat = item.getAttribute('data-category');
-          if (filter === 'all' || cat === filter) {
-            item.removeAttribute('hidden');
-            shown += 1;
-            item.classList.toggle('is-alt', shown % 2 === 0);
-          } else {
-            item.setAttribute('hidden', '');
-          }
-        });
-
-        if (filter === 'all') {
-          statusEl.textContent = 'Showing all ' + total + ' cards';
-        } else {
-          statusEl.textContent = 'Showing ' + shown + ' of ' + total + ' cards';
-        }
-        gridEl.scrollLeft = 0;
-        syncNowBar();
-      });
-    });
 
     document.getElementById('fpNowFlip').addEventListener('click', function () {
       if (activeItem) {
@@ -984,5 +947,10 @@ permalink: /shop-fairplay/
         }
       });
     });
+
+    var logoImg = document.querySelector('.ywr-header__logo img');
+    if (logoImg) {
+      logoImg.src = '{{ "/images/test-feather-gold.png" | relative_url }}';
+    }
   });
 </script>

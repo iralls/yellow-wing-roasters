@@ -738,8 +738,8 @@ permalink: /shop-fairplay-cute/
             data-title="{{ r.card_title | default: r.title | escape }}"
             data-meta="{% if level_info %}{{ level_info.layman }}{% endif %}{% if level_info and r.tasting_notes %} · {% endif %}{{ r.tasting_notes | escape }}"
             data-price="${{ r.temporary_price['12oz'] | default: r.price['12oz'] }}"
-            data-url="{{ r.url | relative_url }}">
-          <a href="{{ r.url | relative_url }}" class="fp-card">
+            data-url="{{ '/fairplay-item-yoto/?roast=' | append: r.slug | relative_url }}">
+          <a href="{{ '/fairplay-item-yoto/?roast=' | append: r.slug | relative_url }}" class="fp-card">
             <div class="fp-card-inner">
               <div class="fp-card-face fp-card-front">
                 <span class="fp-suit fp-suit--tl" aria-hidden="true">{{ r.category }}</span>

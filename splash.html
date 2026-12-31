@@ -1,0 +1,154 @@
+---
+layout: null
+title: "Yellow Wing Roasters — Enter"
+permalink: /splash-preview/
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{{ page.title }}</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ '/images/favicon.png' | relative_url }}">
+  <link rel="preload" href="{{ '/fonts/figtree-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/fonts/amatic-sc-latin-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Figtree';
+      src: url('{{ "/fonts/figtree-latin.woff2" | relative_url }}') format('woff2');
+      font-weight: 400 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Amatic SC';
+      src: url('{{ "/fonts/amatic-sc-latin-700.woff2" | relative_url }}') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    .ywr-splash {
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      overflow: hidden;
+      background-color: #f8f6f0;
+      color: #191918;
+      font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .ywr-splash__branch {
+      position: absolute;
+      right: -5%;
+      bottom: -2rem;
+      width: min(56vw, 620px);
+      height: auto;
+      opacity: 0.16;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .ywr-splash__center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 32rem;
+      animation: splashIn 0.65s ease both;
+    }
+
+    @keyframes splashIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ywr-splash__center {
+        animation: none;
+      }
+    }
+
+    .ywr-splash__feather {
+      width: 58px;
+      height: auto;
+      margin-bottom: 1.25rem;
+    }
+
+    .ywr-splash__title {
+      font-family: 'Amatic SC', cursive, sans-serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 8vw, 4.75rem);
+      line-height: 0.96;
+      letter-spacing: 0.03em;
+      margin: 0 0 0.75rem;
+    }
+
+    .ywr-splash__tagline {
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      margin: 0 0 2.25rem;
+    }
+
+    .ywr-splash__enter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 2.35rem;
+      border-radius: 9999px;
+      background: #191918;
+      color: #fcfbfa;
+      border: 1.5px solid #191918;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .ywr-splash__enter:hover {
+      background: #c98a09;
+      border-color: #c98a09;
+      transform: translateY(-2px);
+    }
+
+    .ywr-splash__enter:focus-visible {
+      outline: 2px solid #c98a09;
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="ywr-splash">
+    <img src="{{ '/images/fairplay-branch-transparent.png' | relative_url }}" alt="" class="ywr-splash__branch" aria-hidden="true">
+
+    <div class="ywr-splash__center">
+      <img src="{{ '/images/test-feather-gold.png' | relative_url }}" alt="Yellow Wing Roasters" class="ywr-splash__feather">
+      <h1 class="ywr-splash__title">Yellow Wing Roasters</h1>
+      <p class="ywr-splash__tagline">Wake up with a chirp</p>
+      <a href="{{ '/shop-fairplay-shell/' | relative_url }}" class="ywr-splash__enter">Enter</a>
+    </div>
+  </main>
+</body>
+</html>
