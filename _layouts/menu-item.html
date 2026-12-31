@@ -20,7 +20,14 @@ layout: default
   {% assign is_subscribable = false %}
 {% endif %}
 
-<main class="ctd-wrap">
+{% assign has_order_dock = false %}
+{% unless page.category == 'custom' or page.category == 'gift' or page.no_order or is_orderable == false %}
+  {% if page.price %}
+    {% assign has_order_dock = true %}
+  {% endif %}
+{% endunless %}
+
+<main class="ctd-wrap{% if has_order_dock %} ctd-wrap--has-dock{% endif %}">
   {% if page.category or p_status_info.badge %}
     <p class="ywr-kicker">
       {{ page.category }}{% if page.category and p_status_info.badge %} &middot; {% endif %}{% if p_status_info.badge %}{{ p_status_info.badge }}{% endif %}
@@ -147,14 +154,38 @@ layout: default
   {% endif %}
 </main>
 
-{% unless page.category == 'custom' or page.category == 'gift' or page.no_order or is_orderable == false %}
-{% if page.price %}
+{% if has_order_dock %}
+<div class="ywr-sticky-atc" id="ywrStickyAtc">
+  <div class="ywr-sticky-atc__info">
+    <span class="ywr-sticky-atc__price" id="ywrStickyPrice">
+      {%- if page.price[default_bag_size] -%}
+        ${{ page.temporary_price[default_bag_size] | default: page.price[default_bag_size] }}
+      {%- else -%}
+        {%- assign first_char = page.price | slice: 0, 1 -%}
+        {%- assign p_str = page.price | append: "" -%}
+        {%- if first_char == "$" or p_str contains " " -%}{{ page.price }}{%- else -%}${{ page.price }}{%- endif -%}
+      {%- endif -%}
+    </span>
+    <span class="ywr-sticky-atc__meta" id="ywrStickyMeta">
+      {%- if page.price[default_bag_size] -%}
+        {%- if is_sub -%}/mo &middot; {% endif -%}{{ default_bag_size }}{% unless page.category == 'pantry' %} &middot; {{ default_grind }}{% endunless %}
+      {%- else -%}
+        {{ page.size | default: page.shop_meta }}
+      {%- endif -%}
+    </span>
+  </div>
+  <button type="button" class="ywr-btn ywr-sticky-atc__btn" id="ywrStickyAtcBtn">Add to Cart</button>
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var priceEl = document.getElementById('ywrPrice');
   var origEl = document.getElementById('ywrOrigPrice');
   var sizeLabel = document.getElementById('ywrSizeLabel');
   var atcBtn = document.getElementById('ywrAtcBtn');
+  var stickyPrice = document.getElementById('ywrStickyPrice');
+  var stickyMeta = document.getElementById('ywrStickyMeta');
+  var stickyAtcBtn = document.getElementById('ywrStickyAtcBtn');
   var isSub = {{ is_sub | jsonify }};
   var purchaseOption = 'onetime';
   var activeSize = {% if page.price[default_bag_size] %}{{ default_bag_size | jsonify }}{% elsif page.size %}{{ page.size | jsonify }}{% else %}{{ page.shop_meta | default: "" | jsonify }}{% endif %};
@@ -166,15 +197,18 @@ document.addEventListener('DOMContentLoaded', function () {
     var reg = activeBtn.dataset.reg;
     var sale = activeBtn.dataset.sale;
     var itemIsSub = isSub || purchaseOption === 'subscribe';
+    var displayPrice = (!itemIsSub && sale) ? ('$' + sale) : ('$' + reg);
     if (!itemIsSub && sale) {
       origEl.textContent = '$' + reg;
       origEl.style.display = 'inline';
-      priceEl.textContent = '$' + sale;
+      priceEl.textContent = displayPrice;
     } else {
       origEl.style.display = 'none';
-      priceEl.textContent = '$' + reg;
+      priceEl.textContent = displayPrice;
     }
     sizeLabel.textContent = itemIsSub ? ('/mo · ' + activeSize) : activeSize;
+    stickyPrice.textContent = displayPrice;
+    stickyMeta.textContent = (itemIsSub ? '/mo · ' : '') + activeSize + (activeGrind ? ' · ' + activeGrind : '');
   }
 
   document.querySelectorAll('#ywrPurchaseOpts .rd-opt').forEach(function (btn) {
@@ -200,43 +234,47 @@ document.addEventListener('DOMContentLoaded', function () {
       document.querySelectorAll('#ywrGrinds .rd-opt').forEach(function (b) { b.classList.remove('is-active'); });
       btn.classList.add('is-active');
       activeGrind = btn.dataset.grind;
+      stickyMeta.textContent = (isSub || purchaseOption === 'subscribe' ? '/mo · ' : '') + activeSize + ' · ' + activeGrind;
     });
   });
 
-  if (atcBtn) {
-    atcBtn.addEventListener('click', function () {
-      var activeBtn = document.querySelector('#ywrSizes .rd-opt.is-active');
-      var itemIsSub = isSub || purchaseOption === 'subscribe';
-      var unitPrice = activeBtn
-        ? (itemIsSub ? parseFloat(activeBtn.dataset.reg) : parseFloat(activeBtn.dataset.sale || activeBtn.dataset.reg))
-        : parseFloat({{ page.price | jsonify }});
-      var item = {
-        type: itemIsSub ? 'subscription' : {{ page.category | jsonify }},
-        slug: {{ page.slug | jsonify }},
-        title: {{ page.title | jsonify }},
-        size: activeSize,
-        grind: activeGrind,
-        price: unitPrice,
-        mascot: {{ page.mascot_file | jsonify }}
-      };
-      if (itemIsSub) {
-        item.frequency = subFrequency;
-      }
-      var added = window.ywrAddToCart(item, 1);
-      if (added) {
-        var prev = atcBtn.textContent;
-        atcBtn.textContent = 'Added to Cart!';
-        atcBtn.disabled = true;
-        setTimeout(function () {
-          atcBtn.textContent = prev;
-          atcBtn.disabled = false;
-        }, 1400);
-      } else {
-        console.error('ywrAddToCart failed for item:', item);
-      }
-    });
+  function handleAddToCart() {
+    var activeBtn = document.querySelector('#ywrSizes .rd-opt.is-active');
+    var itemIsSub = isSub || purchaseOption === 'subscribe';
+    var unitPrice = activeBtn
+      ? (itemIsSub ? parseFloat(activeBtn.dataset.reg) : parseFloat(activeBtn.dataset.sale || activeBtn.dataset.reg))
+      : parseFloat({{ page.price | jsonify }});
+    var item = {
+      type: itemIsSub ? 'subscription' : {{ page.category | jsonify }},
+      slug: {{ page.slug | jsonify }},
+      title: {{ page.title | jsonify }},
+      size: activeSize,
+      grind: activeGrind,
+      price: unitPrice,
+      mascot: {{ page.mascot_file | jsonify }}
+    };
+    if (itemIsSub) {
+      item.frequency = subFrequency;
+    }
+    var added = window.ywrAddToCart(item, 1);
+    if (added) {
+      [atcBtn, stickyAtcBtn].forEach(function (btn) {
+        btn.textContent = 'Added to Cart!';
+        btn.disabled = true;
+      });
+      setTimeout(function () {
+        [atcBtn, stickyAtcBtn].forEach(function (btn) {
+          btn.textContent = 'Add to Cart';
+          btn.disabled = false;
+        });
+      }, 1400);
+    } else {
+      console.error('ywrAddToCart failed for item:', item);
+    }
   }
+
+  atcBtn.addEventListener('click', handleAddToCart);
+  stickyAtcBtn.addEventListener('click', handleAddToCart);
 });
 </script>
 {% endif %}
-{% endunless %}
